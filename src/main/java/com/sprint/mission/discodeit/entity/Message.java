@@ -1,0 +1,50 @@
+package com.sprint.mission.discodeit.entity;
+import java.util.UUID;
+
+public class Message {
+    private final UUID id;
+    private final Long createdAt;
+    private Long updateAt;
+
+    private String content;
+    private final UUID channelId;
+    private final UUID authorId;
+
+    public Message(String content, UUID channelId, UUID authorId) {
+        this.id = UUID.randomUUID();
+        this.createdAt = System.currentTimeMillis();
+        this.content = content;
+        this.channelId = channelId;
+        this.authorId = authorId;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+    public Long getCreatedAt() {
+        return createdAt;
+    }
+    public Long getUpdateAt() {
+        return updateAt;
+    }
+    public String getContent() {
+        return content;
+    }
+    public UUID getChannelId() {
+        return channelId;
+    }
+    public UUID getAuthorId() {
+        return authorId;
+    }
+    public void update(String content) {
+        this.content = content;
+        this.updateAt = System.currentTimeMillis();
+    }
+    @Override
+    public String toString() {
+        return "Message{id=" + id
+                + ", Content='" + content
+                + "', ChannelId=" + channelId
+                + ", authorId=" + authorId + "}";
+    }
+}
