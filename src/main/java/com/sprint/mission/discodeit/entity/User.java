@@ -1,11 +1,14 @@
 package com.sprint.mission.discodeit.entity;
 
+import java.io.Serializable;
 import java.util.UUID;
 
-public class User {
+public class User implements Serializable {
     private final UUID id;
     private final Long createdAt;
-    private Long updateAt;
+    private Long updatedAt;
+
+    private static final long serialVersionUID = 1L;
 
     private String userName;
 
@@ -13,7 +16,7 @@ public class User {
     {
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
-        this.updateAt = this.createdAt;
+        this.updatedAt = this.createdAt;
 
         this.userName = userName;
     }
@@ -21,7 +24,7 @@ public class User {
     public void update(String userName)
     {
         this.userName = userName;
-        this.updateAt = System.currentTimeMillis();
+        this.updatedAt = System.currentTimeMillis();
     }
 
     public UUID getUserId() { return this.id;}

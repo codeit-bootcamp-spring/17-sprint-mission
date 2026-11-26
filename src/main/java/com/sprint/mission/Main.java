@@ -9,6 +9,8 @@ import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
+import java.nio.file.Files;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -59,6 +61,15 @@ public class Main {
 
         System.out.println(messageService.findByChannel(channel2.getChannelId()));
 
+        System.out.println(message1.getText());
+
+        messageService.update(message1.getId(), "Bye");
+
+        System.out.println(messageService.findByChannel(channel2.getChannelId()));
+
+        messageService.delete(message1.getId());
+
+        System.out.println(messageService.findByChannel(channel2.getChannelId()));
 
 
     }
