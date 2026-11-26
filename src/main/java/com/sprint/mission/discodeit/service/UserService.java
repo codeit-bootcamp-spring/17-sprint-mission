@@ -11,5 +11,6 @@ public interface UserService {
     User find(UUID userId);
     List<User> findAll();
     User update (UUID userId, String username, String email, String password);
-    void delete(UUID userID);
+    //여기서 userId 는 수정 할수 없고 유저를 찾기위한 대상 이다 바뀌지 않는다.
+    void delete(UUID userId);
 }
