@@ -7,7 +7,7 @@ public class User {
     private final Long createdAt;
     private Long updateAt;
 
-    private final String userName;
+    private String userName;
 
     public User(String userName)
     {
@@ -18,15 +18,16 @@ public class User {
         this.userName = userName;
     }
 
-    public void update()
+    public void update(String userName)
     {
+        this.userName = userName;
         this.updateAt = System.currentTimeMillis();
     }
 
     public UUID getUserId() { return this.id;}
     public Long getCreatedAt() {return this.createdAt;}
 
-    public String getName() {return this.userName;}
+    public String getUserName() {return userName;}
 
 
 

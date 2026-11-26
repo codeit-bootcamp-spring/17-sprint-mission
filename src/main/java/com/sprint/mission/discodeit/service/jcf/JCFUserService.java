@@ -3,10 +3,7 @@ package com.sprint.mission.discodeit.service.jcf;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.entity.User;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 
 public class JCFUserService implements UserService {
@@ -29,26 +26,36 @@ public class JCFUserService implements UserService {
     }
 
     @Override
-    public User findById()
+    public User findById(UUID userId)
     {
-        throw new RuntimeException();
+        User user =  data.get(userId);
+
+        if (user != null)
+            return user;
+
+        throw new NoSuchElementException("사용자를 찾을 수 없습니다" + userId);
     }
 
     @Override
     public List<User> findByAll()
     {
-        throw new RuntimeException();
+        return new ArrayList<>(data.values());
     }
 
     @Override
-    public User update()
+    public User update(UUID userId, String userName)
     {
-        throw new RuntimeException();
+        User user =  findById(userId);
+
+        user.update(userName);
+
+        return user;
     }
 
     @Override
-    public void delete()
+    public void delete(UUID userId)
     {
-
+        findById(userId);
+        data.remove(userId);
     }
 }
