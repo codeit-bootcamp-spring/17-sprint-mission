@@ -2,9 +2,11 @@ package com.sprint.mission;
 
 
 import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
+import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -16,6 +18,7 @@ public class Main {
         // 유저 CRUD
 
         User user1 = userService.create("marujk9828");
+        User user2 = userService.create("kingkong13");
 
         System.out.println(user1.getUserName());
 
@@ -33,15 +36,30 @@ public class Main {
 
         JCFChannelService channelService = new JCFChannelService();
 
-        Channel channel1 = channelService.create("channel1");
-        Channel channel2 = channelService.create("channel2");
+        Channel channel1 = channelService.create(Channel.ChannelType.DM, "channel1");
+        Channel channel2 = channelService.create(Channel.ChannelType.PRIVATE, "channel2");
 
         System.out.println(channel1.getChannelName());
 
         System.out.println(channelService.findByAll());
 
+        channelService.update(channel2.getChannelId(), "FunChannel", Channel.ChannelType.PUBLIC);
+
+        System.out.println(channel2.getChannelName());
+
         channelService.delete(channel1.getChannelId());
 
         System.out.println(channelService.findByAll());
+
+        // 메시지 CRUD
+
+        JCFMessageService messageService = new JCFMessageService(userService, channelService);
+
+        Message message1 = messageService.create(user2.getUserId(), channel2.getChannelId(), "Hello");
+
+        System.out.println(messageService.findByChannel(channel2.getChannelId()));
+
+
+
     }
 }

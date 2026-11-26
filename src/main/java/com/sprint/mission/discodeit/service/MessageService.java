@@ -3,15 +3,18 @@ package com.sprint.mission.discodeit.service;
 import com.sprint.mission.discodeit.entity.Message;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface MessageService {
-    Message create();
+    Message create(UUID userId,UUID channelId, String text);
 
-    Message findById();
+    Message findById(UUID msgId);
 
-    List<Message> findByAll();
+    List<Message> findByChannel(UUID channelId);
 
-    Message update();
+    List<Message> findByUser(UUID userId);
 
-    void delete();
+    Message update(UUID msgId, String text);
+
+    void delete(UUID msgId);
 }

@@ -7,15 +7,19 @@ public class Message {
     private final Long createdAt;
     private Long updatedAt;
 
+    private final UUID userId;
+    private final UUID channelId;
     private String text;
 
-    public Message(String text)
+    public Message(String text, UUID userId, UUID channelId)
     {
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = this.createdAt;
 
         this.text = text;
+        this.userId = userId;
+        this.channelId = channelId;
     }
 
     public void update(String text)
@@ -25,6 +29,8 @@ public class Message {
     }
 
     public UUID getId() {return this.id;}
+    public UUID getChannelId() {return this.channelId;}
+    public UUID getUserId() {return this.userId;}
     public Long getCreatedAt() {return this.createdAt;}
     public String getText() { return this.text; }
 
