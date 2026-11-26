@@ -4,6 +4,7 @@ import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.util.FileIoHelper;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -37,25 +38,39 @@ public class FileUserService implements UserService{
     @Override
     public User findById(UUID userId)
     {
+        Path path = getFilePath(userId);
+
+        if (!Files.exists(path))
+            throw new NoSuchElementException();
+
+        return  FileIoHelper.loadOne(path);
 
     }
 
     @Override
     public List<User> findByAll()
     {
-        throw new NoSuchElementException();
+        return FileIoHelper.load(directory);
     }
 
     @Override
     public User update(UUID userId, String userName)
     {
-        throw new NoSuchElementException();
+        User user = findById(userId);
+
+        user.update(userName);
+
+        FileIoHelper.save(getFilePath(userId), user);
+
+        return user;
     }
 
     @Override
     public void delete(UUID userId)
     {
-        throw new NoSuchElementException();
+        findById(userId);
+
+        FileIoHelper.delete(getFilePath(userId));
     }
 
 }

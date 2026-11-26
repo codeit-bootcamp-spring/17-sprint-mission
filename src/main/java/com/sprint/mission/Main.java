@@ -5,6 +5,8 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
+import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
@@ -15,7 +17,7 @@ import java.nio.file.Files;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        JCFUserService userService = new JCFUserService();
+       /* JCFUserService userService = new JCFUserService();
 
         // 유저 CRUD
 
@@ -70,7 +72,20 @@ public class Main {
         messageService.delete(message1.getId());
 
         System.out.println(messageService.findByChannel(channel2.getChannelId()));
+*/
 
+        UserService userService = new FileUserService();
+
+        User u1 = userService.create("woody");
+        User u2 = userService.create("buzz");
+
+        System.out.println(userService.findByAll());
+
+        userService.update(u1.getUserId(), "woody2");
+        System.out.println(userService.findById(u1.getUserId()).getUserName());   // woody2
+
+        userService.delete(u2.getUserId());
+        System.out.println(userService.findByAll());
 
     }
 }
