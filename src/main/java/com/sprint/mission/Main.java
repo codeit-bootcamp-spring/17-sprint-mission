@@ -1,7 +1,10 @@
 package com.sprint.mission;
 
 
+import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.service.ChannelService;
+import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -9,6 +12,8 @@ import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 public class Main {
     public static void main(String[] args) {
         JCFUserService userService = new JCFUserService();
+
+        // 유저 CRUD
 
         User user1 = userService.create("marujk9828");
 
@@ -23,5 +28,20 @@ public class Main {
         userService.delete(user1.getUserId());
 
         System.out.println(userService.findByAll());
+
+        // 채널 CRUD
+
+        JCFChannelService channelService = new JCFChannelService();
+
+        Channel channel1 = channelService.create("channel1");
+        Channel channel2 = channelService.create("channel2");
+
+        System.out.println(channel1.getChannelName());
+
+        System.out.println(channelService.findByAll());
+
+        channelService.delete(channel1.getChannelId());
+
+        System.out.println(channelService.findByAll());
     }
 }

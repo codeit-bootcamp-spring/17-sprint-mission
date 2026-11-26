@@ -3,43 +3,57 @@ package com.sprint.mission.discodeit.service.jcf;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.service.ChannelService;
 
-import java.util.List;
+import java.util.*;
 
 public class JCFChannelService implements ChannelService {
-    private final List<Channel> data;
+    private final Map<UUID, Channel> data;
 
-    public JCFChannelService(List<Channel> data)
+    public JCFChannelService()
     {
-        this.data = data;
+        data = new HashMap<>();
     }
 
     @Override
-    public Channel create()
+    public Channel create(String channelName)
     {
-        throw new RuntimeException();
+        Channel channel = new Channel(channelName);
+        data.put(channel.getChannelId(), channel);
+
+        return channel;
     }
 
     @Override
-    public Channel findById()
+    public Channel findById(UUID channelId)
     {
-        throw new RuntimeException();
+        Channel channel = data.get(channelId);
+
+        if (channel != null)
+            return channel;
+
+        throw new NoSuchElementException("채널을 찾을 수 없습니다" + channelId);
+
     }
 
     @Override
     public List<Channel> findByAll()
     {
-        throw new RuntimeException();
+        return new ArrayList<>(data.values());
     }
 
     @Override
-    public Channel update()
+    public Channel update(UUID channelId, String channelName)
     {
-        throw new RuntimeException();
+        Channel channel = findById(channelId);
+        channel.update(channelName);
+
+        return channel;
     }
 
     @Override
-    public void delete()
+    public void delete(UUID channelId)
     {
+        Channel channel = findById(channelId);
 
+        data.remove(channelId);
     }
 }

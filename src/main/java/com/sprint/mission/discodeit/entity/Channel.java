@@ -9,19 +9,26 @@ public class Channel {
 
     private Long updatedAt;
 
-    public Channel()
+    private String channelName;
+
+    public Channel(String channelName)
     {
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = this.createdAt;
+
+        this.channelName = channelName;
     }
 
-    public UUID getId() {return this.id;}
+    public UUID getChannelId() {return this.id;}
     public Long getCreatedAt() {return this.createdAt;}
+    public String getChannelName() {return this.channelName;}
 
-    public void update()
+    public void update(String channelName)
     {
         this.updatedAt = System.currentTimeMillis();
+
+        this.channelName = channelName;
     }
 
 
