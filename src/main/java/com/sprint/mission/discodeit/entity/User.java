@@ -27,10 +27,10 @@ public class User {
     public Long getUpdatedAt() { return updatedAt; }
     public String getUserName() { return userName; }
     public String getEmail() { return email; }
-    public String getPssword() { return password; }
+    public String getPassword() { return password; }
 
     // update 메서드 정의
-    public void update(String userName, String emaill, String password) {
+    public void update(String userName, String email, String password) {
         this.userName = userName;
         this.email = email;
         this.password = password;
