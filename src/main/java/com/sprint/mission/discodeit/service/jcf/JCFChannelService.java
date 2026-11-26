@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.service.jcf;
 
 
 import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.ChannelService;
 
 import java.util.ArrayList;
@@ -25,10 +26,10 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel find(UUID Id) {
-        Channel channel = data.get(Id);
+    public Channel find(UUID id) {
+        Channel channel = data.get(id);
         if (channel == null) {
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id= " +Id );
+            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id= " +id );
         }
         return channel;
     }
@@ -39,17 +40,17 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel update(UUID Id, String type, String name, String description) {
-        Channel channel = find(Id);
+    public Channel update(UUID id, String type, String name, String description) {
+        Channel channel = find(id);
         channel.update(type, name, description);
         return channel;
     }
     @Override
-    public void delete(UUID Id) {
-        if (!data.containsKey(Id)) {
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id= " + Id);
+    public void delete(UUID id) {
+        if (!data.containsKey(id)) {
+            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id= " + id);
         }
-        data.remove(Id);
+        data.remove(id);
     }
 }
 

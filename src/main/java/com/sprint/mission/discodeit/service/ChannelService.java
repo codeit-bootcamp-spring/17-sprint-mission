@@ -8,9 +8,9 @@ import java.util.UUID;
 
 public interface ChannelService {
     Channel create(String type, String name, String description); //생성
-    Channel find(UUID Id);
+    Channel find(UUID id);
     List<Channel> findAll();
     Channel update (UUID id, String type, String name, String description);
     //여기서 id 는 채널 고유의 id 이고 수정이 목적이 아니라 어떤 채널을 찾기 위한 대상
-    void delete(UUID Id);
+    void delete(UUID id);
 }
