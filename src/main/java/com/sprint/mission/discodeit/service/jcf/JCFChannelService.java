@@ -8,14 +8,12 @@ import java.util.*;
 public class JCFChannelService implements ChannelService {
     private final Map<UUID, Channel> data;
 
-    public JCFChannelService()
-    {
+    public JCFChannelService() {
         data = new HashMap<>();
     }
 
     @Override
-    public Channel create(Channel.ChannelType channelType, String channelName)
-    {
+    public Channel create(Channel.ChannelType channelType, String channelName) {
         Channel channel = new Channel(channelType, channelName);
         data.put(channel.getChannelId(), channel);
 
@@ -23,8 +21,7 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel findById(UUID channelId)
-    {
+    public Channel findById(UUID channelId) {
         Channel channel = data.get(channelId);
 
         if (channel != null)
@@ -35,14 +32,12 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public List<Channel> findByAll()
-    {
+    public List<Channel> findByAll() {
         return new ArrayList<>(data.values());
     }
 
     @Override
-    public Channel update(UUID channelId, String channelName, Channel.ChannelType channelType)
-    {
+    public Channel update(UUID channelId, String channelName, Channel.ChannelType channelType) {
         Channel channel = findById(channelId);
         channel.update(channelName, channelType);
 
@@ -50,8 +45,7 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public void delete(UUID channelId)
-    {
+    public void delete(UUID channelId) {
         Channel channel = findById(channelId);
 
         data.remove(channelId);

@@ -3,7 +3,6 @@ package com.sprint.mission.discodeit.entity;
 import java.util.UUID;
 
 
-
 public class Channel {
 
     public enum ChannelType {PUBLIC, PRIVATE, DM}
@@ -17,8 +16,7 @@ public class Channel {
     private String channelName;
     private ChannelType channelType;
 
-    public Channel(ChannelType channelType, String channelName)
-    {
+    public Channel(ChannelType channelType, String channelName) {
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = this.createdAt;
@@ -27,19 +25,28 @@ public class Channel {
         this.channelType = channelType;
     }
 
-    public UUID getChannelId() {return this.id;}
-    public Long getCreatedAt() {return this.createdAt;}
-    public String getChannelName() {return this.channelName;}
-    public ChannelType getChannelType() {return this.channelType;}
+    public UUID getChannelId() {
+        return this.id;
+    }
 
-    public void update(String channelName, ChannelType channelType)
-    {
+    public Long getCreatedAt() {
+        return this.createdAt;
+    }
+
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+    public ChannelType getChannelType() {
+        return this.channelType;
+    }
+
+    public void update(String channelName, ChannelType channelType) {
         this.updatedAt = System.currentTimeMillis();
 
         this.channelName = channelName;
         this.channelType = channelType;
     }
-
 
 
 }

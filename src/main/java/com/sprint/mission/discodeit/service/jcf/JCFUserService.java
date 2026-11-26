@@ -10,14 +10,12 @@ public class JCFUserService implements UserService {
 
     private final Map<UUID, User> data;
 
-    public JCFUserService()
-    {
+    public JCFUserService() {
         this.data = new HashMap<>();
     }
 
     @Override
-    public User create(String userName)
-    {
+    public User create(String userName) {
         User user = new User(userName);
 
         data.put(user.getUserId(), user);
@@ -26,9 +24,8 @@ public class JCFUserService implements UserService {
     }
 
     @Override
-    public User findById(UUID userId)
-    {
-        User user =  data.get(userId);
+    public User findById(UUID userId) {
+        User user = data.get(userId);
 
         if (user != null)
             return user;
@@ -37,15 +34,13 @@ public class JCFUserService implements UserService {
     }
 
     @Override
-    public List<User> findByAll()
-    {
+    public List<User> findByAll() {
         return new ArrayList<>(data.values());
     }
 
     @Override
-    public User update(UUID userId, String userName)
-    {
-        User user =  findById(userId);
+    public User update(UUID userId, String userName) {
+        User user = findById(userId);
 
         user.update(userName);
 
@@ -53,8 +48,7 @@ public class JCFUserService implements UserService {
     }
 
     @Override
-    public void delete(UUID userId)
-    {
+    public void delete(UUID userId) {
         findById(userId);
         data.remove(userId);
     }

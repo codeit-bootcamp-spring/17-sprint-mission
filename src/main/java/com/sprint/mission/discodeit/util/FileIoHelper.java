@@ -61,7 +61,7 @@ public class FileIoHelper {
         {
                 return stream
                         .filter(path -> path.toString().endsWith(".ser"))
-                        .map(path -> FileIoHelper.<T>loadOne(path))
+                        .map(FileIoHelper::<T>loadOne)
                         .toList();
         } catch (IOException e) {
             throw new RuntimeException(e);

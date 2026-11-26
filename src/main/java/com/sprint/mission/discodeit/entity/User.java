@@ -12,8 +12,7 @@ public class User implements Serializable {
 
     private String userName;
 
-    public User(String userName)
-    {
+    public User(String userName) {
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = this.createdAt;
@@ -21,18 +20,22 @@ public class User implements Serializable {
         this.userName = userName;
     }
 
-    public void update(String userName)
-    {
+    public void update(String userName) {
         this.userName = userName;
         this.updatedAt = System.currentTimeMillis();
     }
 
-    public UUID getUserId() { return this.id;}
-    public Long getCreatedAt() {return this.createdAt;}
+    public UUID getUserId() {
+        return this.id;
+    }
 
-    public String getUserName() {return userName;}
+    public Long getCreatedAt() {
+        return this.createdAt;
+    }
 
-
+    public String getUserName() {
+        return userName;
+    }
 
 
 }
