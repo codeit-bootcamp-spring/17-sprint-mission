@@ -13,9 +13,11 @@ public class Channel {
     private String name;
     private String description;
 
-    public Channel(UUID id, Long createdAt, String type, String name, String description) {
+    public Channel(String type, String name, String description) {
+        // 생성자 매개변수 삭제
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
+
         this.type = type;
         this.name = name;
         this.description = description;
@@ -25,6 +27,7 @@ public class Channel {
     public String getType() {return type; }
     public String getName() { return name; }
     public String getDescription() { return description; }
+    public Long getUpdatedAt() {return updatedAt; }
 
     public enum ChannelType {
         PUBLIC, PRIVATE
