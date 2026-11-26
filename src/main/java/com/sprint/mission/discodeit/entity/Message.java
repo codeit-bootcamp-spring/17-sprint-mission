@@ -32,4 +32,9 @@ public class Message {
         this.updatedAt = System.currentTimeMillis();
     }
 
+    @Override
+    public String toString() {
+        return "Message{id= " +id + ", ChannelId= '" + channelId +"', content='" +content + "'}";
+    }
+
 }

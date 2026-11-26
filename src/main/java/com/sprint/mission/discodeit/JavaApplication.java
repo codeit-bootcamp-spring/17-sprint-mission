@@ -1,6 +1,77 @@
 package com.sprint.mission.discodeit;
 
+import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.jcf.JCFUserService;
+
+import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.service.ChannelService;
+import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
+
+import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.service.MessageService;
+import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
+
 public class JavaApplication {
     public static void main(String[] args) {
+        UserService userService = new JCFUserService();
+        ChannelService channelService = new JCFChannelService();
+        MessageService messageService = new JCFMessageService();
+
+        // 사용자 등록
+        User lec =userService.create("lec", "lec@codeit.com", "lec16");
+        userService.create("ham", "ham@codeit.com", "ham44");
+
+        // 조회
+        System.out.println("회원 조회: " + userService.find(lec.getId()));
+        System.out.println("전체 조회: " + userService.findAll().size() + "명");
+
+        // 수정 후 조회
+        userService.update(lec.getId(), "lec16", "lec@codeit.com", "newlec1");
+        System.out.println("수정 후: " + userService.find(lec.getId()));
+
+        // 삭제 후 조회
+        userService.delete(lec.getId());
+        System.out.println("삭제 후: " + userService.findAll().size() + "명");
+        try {
+            userService.find(lec.getId());
+        } catch (IllegalArgumentException e) {
+            System.out.println("삭제 확인: " + e.getMessage());
+        }
+
+        System.out.println("===========  채널 CRUD  ===========");
+
+
+
+        Channel F1 = channelService.create("친목", "F1", "world Champion nor");
+        channelService.create("친목", "lions", "baseball");
+
+        System.out.println("채널 조회: " + channelService.find(F1.getId()));
+        System.out.println("채널 개수: " + channelService.findAll().size() + "개");
+
+        channelService.update(F1.getId(), "친목", "F1", "world Champion ant");
+        System.out.println("수정 후: " + channelService.find(F1.getId()));
+
+        channelService.delete(F1.getId());
+        System.out.println("삭제 후: " + channelService.findAll().size() + "개");
+        try{
+            channelService.find(F1.getId());
+        } catch (IllegalArgumentException e) {
+            System.out.println("삭제 확인: " + e.getMessage());
+        }
+
+        System.out.println("==========  메시지 CRUD  ==========");
+
+        User ham = userService.create("ham", "ham@codeit.com", "ham44");
+        Channel lions = channelService.create("친목", "lions", "baseball");
+
+
+        Message mg1 = messageService.create("hello", lions.getId(), ham.getId());
+        messageService.create("My name is ham", lions.getId(), ham.getId());
+
+        System.out.println("메시지 조회: ");
+
+
+    }
 
 }
