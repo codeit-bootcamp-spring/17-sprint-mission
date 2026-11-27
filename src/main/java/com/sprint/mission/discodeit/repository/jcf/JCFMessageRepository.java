@@ -10,46 +10,25 @@ import java.util.stream.Collectors;
 
 public class JCFMessageRepository implements MessageRepository {
     private final Map<UUID, Message> data;
-    private final UserService userService;
-    private final ChannelService channelService;
 
-    public JCFMessageRepository(UserService userService, ChannelService channelService){
+
+    public JCFMessageRepository(){
         data = new HashMap<>();
-        this.userService = userService;
-        this.channelService = channelService;
+
     }
 
-    public Message create(UUID userId, UUID channelId, String text){
-        userService.findById(userId);
-        channelService.findById(channelId);
+    public Message save(Message message){
+         data.put(message.getId(), message);
 
-        Message message = new Message(text, userId, channelId);
-        data.put(message.getId(), message);
-
-        return message;
+         return message;
     }
 
     public Optional<Message> findById(UUID msgId){
-
         return Optional.ofNullable(data.get(msgId));
     }
 
-    public List<Message> findByChannel(UUID channelId){
-        channelService.findById(channelId);
-
-        return data.values().stream()
-                .filter(m -> m.getChannelId().equals(channelId))
-                .sorted(Comparator.comparing(Message::getCreatedAt))
-                .collect(Collectors.toCollection(ArrayList::new));
-    }
-
-    public List<Message> findByUser(UUID userId){
-        userService.findById(userId);
-
-        return data.values().stream()
-                .filter(m -> m.getUserId().equals(userId))
-                .sorted(Comparator.comparing(Message::getCreatedAt))
-                .collect(Collectors.toCollection(ArrayList::new));
+    public List<Message> findAll(){
+        return new ArrayList<>(data.values());
     }
 
     public void delete(UUID msgId){

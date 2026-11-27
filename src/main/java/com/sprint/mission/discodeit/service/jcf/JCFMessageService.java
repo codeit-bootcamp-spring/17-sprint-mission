@@ -9,10 +9,12 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class JCFMessageService implements MessageService {
+    private final UserService userService;
+    private final ChannelService channelService;
 
-
-    public JCFMessageService() {
-
+    public JCFMessageService(UserService userService, ChannelService channelService) {
+        this.userService = userService;
+        this.channelService = channelService;
     }
 
     @Override

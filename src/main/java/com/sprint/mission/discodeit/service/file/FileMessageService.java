@@ -11,15 +11,11 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 
 public class FileMessageService implements MessageService {
-    private final FileRepository<Message> repository;
-    private final FileUserService userService;
-    private final FileChannelService channelService;
 
-    public FileMessageService(FileUserService userService, FileChannelService channelService)
+
+    public FileMessageService()
     {
-        this.repository = new FileRepository<Message>(Paths.get(System.getProperty("user.dir"), "data", "Messages"));
-        this.userService = userService;
-        this.channelService = channelService;
+
     }
 
 

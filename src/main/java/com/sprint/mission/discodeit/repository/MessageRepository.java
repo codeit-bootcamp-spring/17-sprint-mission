@@ -7,13 +7,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface MessageRepository {
-    Message create(UUID userId, UUID channelId, String text);
+    Message save(Message message);
 
     Optional<Message> findById(UUID msgId);
 
-    List<Message> findByChannel(UUID channelId);
-
-    List<Message> findByUser(UUID userId);
+    List<Message> findAll();
 
     void delete(UUID msgId);
+
 }
