@@ -8,10 +8,10 @@ import java.util.*;
 
 public class JCFUserService implements UserService {
 
-    private final Map<UUID, User> data;
+
 
     public JCFUserService() {
-        this.data = new HashMap<>();
+
     }
 
     @Override
