@@ -20,8 +20,8 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public Optional<User> findById(UUID id){
-         return Optional.ofNullable(data.get(id));
+    public Optional<User> findById(UUID userId){
+         return Optional.ofNullable(data.get(userId));
     }
 
     @Override
@@ -30,8 +30,8 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public void delete(UUID id){
-        data.remove(id);
+    public void delete(UUID userId){
+        data.remove(userId);
     }
 
 }

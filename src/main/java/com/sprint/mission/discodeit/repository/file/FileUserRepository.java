@@ -26,19 +26,19 @@ public class FileUserRepository implements UserRepository {
         return user;
     }
 
-    public Optional<User> findById(UUID id){
-        if (repository.isExists(id))
+    public Optional<User> findById(UUID userId){
+        if (repository.isExists(userId))
             return Optional.empty();
 
-        return Optional.of(repository.findById(id));
+        return Optional.of(repository.findById(userId));
     }
 
     public List<User> findAll(){
         return repository.findAll();
     }
 
-    public void delete(UUID id){
-        repository.delete(id);
+    public void delete(UUID userId){
+        repository.delete(userId);
     }
 
 }
