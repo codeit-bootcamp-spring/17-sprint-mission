@@ -50,6 +50,7 @@ public class JCFMessageService implements MessageService {
                 .collect(Collectors.toList());
     }
 
+    @Override
     public List<Message> findByUser(UUID userId) {
         userService.findById(userId);
 
