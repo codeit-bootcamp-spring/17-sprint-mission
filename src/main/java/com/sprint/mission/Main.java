@@ -10,9 +10,15 @@ import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
 import com.sprint.mission.discodeit.repository.file.FileMessageRepository;
 import com.sprint.mission.discodeit.repository.file.FileUserRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.basic.BasicChannelService;
+import com.sprint.mission.discodeit.service.basic.BasicMessageService;
+import com.sprint.mission.discodeit.service.basic.BasicUserService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileMessageService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
@@ -85,8 +91,8 @@ public class Main {
         System.out.println(messageService.findByChannel(channel2.getChannelId()));
 */
         // 유저서비스 인스턴스 생성
-        UserRepository userRepository = new FileUserRepository();
-        FileUserService userService = new FileUserService(userRepository);
+        UserRepository userRepository = new JCFUserRepository();
+        BasicUserService userService = new BasicUserService(userRepository);
 
         // woody라는 유저1 생성
         // buzz라는 유저2 생성
@@ -109,9 +115,9 @@ public class Main {
         System.out.println(userService.findByAll());
 
 
-        ChannelRepository channelRepository = new FileChannelRepository();
+        ChannelRepository channelRepository = new JCFChannelRepository();
         // 채널서비스 인스턴스 생성
-        FileChannelService channelService = new FileChannelService(channelRepository);
+        BasicChannelService channelService = new BasicChannelService(channelRepository);
 
         // 채널타입 PUBLIC이고 채널이름은 codeit인 채널1 생성
         // 채널타입 PRIVATE이고 채널이름은 myChannel인 채널2 생성
@@ -132,9 +138,9 @@ public class Main {
         System.out.println(channelService.findByAll());
 
 
-        MessageRepository messageRepository = new FileMessageRepository();
+        MessageRepository messageRepository = new JCFMessageRepository();
         // 메시지서비스 인스턴스 생성
-        MessageService messageService = new FileMessageService(messageRepository, userService, channelService);
+        BasicMessageService messageService = new BasicMessageService(messageRepository, userService, channelService);
 
         // 채널2에 유저1이 작성한 메시지 1 생성
         // 채널2에 유저1이 작성한 메시지 2 생성
