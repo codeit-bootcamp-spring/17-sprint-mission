@@ -11,6 +11,8 @@ import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
+import java.util.UUID;
+
 public class JavaApplication {
     public static void main(String[] args) {
         UserService userService = new JCFUserService();
@@ -40,14 +42,33 @@ public class JavaApplication {
             System.out.println("삭제 확인: " + e.getMessage());
         }
         // 5. 채널 등록
-        Channel firstChannel = channelService.create(ChannelType.PRIVATE,"firstC","첫번째로 생성된 채널입니다.");
-        Channel secondChannel = channelService.create(ChannelType.PRIVATE,"secondC","두번째로 생성된 채널입니다.");
+        Channel firstChannel = channelService.create(ChannelType.PRIVATE, "firstC", "첫번째로 생성된 채널입니다.");
+        Channel secondChannel = channelService.create(ChannelType.PRIVATE, "secondC", "두번째로 생성된 채널입니다.");
         // 6. 메세지 생성
-        Message firstMessage = messageService.create(firstChannel.getId(),mr_potato.getId(),"안녕!");
-        Message secondMessage = messageService.create(firstChannel.getId(),mr_potato.getId(),"나는 포테이토야!");
+        Message firstMessage = messageService.create(firstChannel.getId(), mr_potato.getId(), "안녕!");
+        Message secondMessage = messageService.create(firstChannel.getId(), mr_potato.getId(), "나는 포테이토야!");
         System.out.println("메세지 1건 조회: " + messageService.find(firstMessage.getId()));
         System.out.println("메세지 다건 조회: " + messageService.findAll());
 
+        // 7. 존재하지않는 사용자, 채널 예외 테스트
+        //7-1 사용자 존재X, 채널 존재O
+        try {
+            Message exceptionMessage = messageService.create(firstChannel.getId(), UUID.randomUUID(), "사용자 존재X, 채널 존재O");
+
+        System.out.println("예외가 발생하지 않음");
+            } catch (IllegalArgumentException e){
+            System.out.println("테스트 성공: " + e.getMessage());
+
+        }
+        //7-2 사용자 존재O, 채널 존재X
+        try {
+            Message exceptionMessage = messageService.create(UUID.randomUUID(), mr_potato.getId(),"사용자 존재O, 채널 존재X");
+
+            System.out.println("예외가 발생하지 않음");
+        } catch (IllegalArgumentException e){
+            System.out.println("테스트 성공: " + e.getMessage());
+
+        }
 
 
     }
