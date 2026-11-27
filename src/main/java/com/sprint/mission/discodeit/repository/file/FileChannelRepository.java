@@ -23,8 +23,8 @@ public class FileChannelRepository implements ChannelRepository {
     }
 
     public Optional<Channel> findById(UUID channelId) {
-       if (repository.isExists(channelId))
-           return Optional.empty();
+        if (!repository.isExists(channelId))
+            return Optional.empty();
 
         return Optional.of(repository.findById(channelId));
     }

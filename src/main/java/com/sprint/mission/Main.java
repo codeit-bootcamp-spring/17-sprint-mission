@@ -5,8 +5,10 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
+import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
+import com.sprint.mission.discodeit.repository.file.FileMessageRepository;
 import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
@@ -130,8 +132,9 @@ public class Main {
         System.out.println(channelService.findByAll());
 
 
+        MessageRepository messageRepository = new FileMessageRepository();
         // 메시지서비스 인스턴스 생성
-        MessageService messageService = new FileMessageService(userService, channelService);
+        MessageService messageService = new FileMessageService(messageRepository, userService, channelService);
 
         // 채널2에 유저1이 작성한 메시지 1 생성
         // 채널2에 유저1이 작성한 메시지 2 생성

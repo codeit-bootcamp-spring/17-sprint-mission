@@ -12,26 +12,26 @@ public class JCFMessageRepository implements MessageRepository {
     private final Map<UUID, Message> data;
 
 
-    public JCFMessageRepository(){
+    public JCFMessageRepository() {
         data = new HashMap<>();
 
     }
 
-    public Message save(Message message){
-         data.put(message.getId(), message);
+    public Message save(Message message) {
+        data.put(message.getId(), message);
 
-         return message;
+        return message;
     }
 
-    public Optional<Message> findById(UUID msgId){
+    public Optional<Message> findById(UUID msgId) {
         return Optional.ofNullable(data.get(msgId));
     }
 
-    public List<Message> findAll(){
+    public List<Message> findAll() {
         return new ArrayList<>(data.values());
     }
 
-    public void delete(UUID msgId){
+    public void delete(UUID msgId) {
         data.remove(msgId);
     }
 }

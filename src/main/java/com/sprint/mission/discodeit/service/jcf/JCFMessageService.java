@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.service.jcf;
 
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -9,10 +10,13 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class JCFMessageService implements MessageService {
+    private final MessageRepository messageRepository;
     private final UserService userService;
     private final ChannelService channelService;
 
-    public JCFMessageService(UserService userService, ChannelService channelService) {
+    public JCFMessageService(MessageRepository messageRepository,
+                             UserService userService, ChannelService channelService) {
+        this.messageRepository = messageRepository;
         this.userService = userService;
         this.channelService = channelService;
     }
@@ -23,26 +27,24 @@ public class JCFMessageService implements MessageService {
         channelService.findById(channelId);
 
         Message message = new Message(text, userId, channelId);
-        data.put(message.getId(), message);
+        messageRepository.save(message);
 
         return message;
     }
 
     @Override
     public Message findById(UUID msgId) {
-        Message message = data.get(msgId);
 
-        if (message != null)
-            return message;
+        return messageRepository.findById(msgId)
+                .orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다" + msgId));
 
-        throw new NoSuchElementException("메시지를 찾을 수 없습니다" + msgId);
     }
 
     @Override
     public List<Message> findByChannel(UUID channelId) {
         channelService.findById(channelId);
 
-        return data.values().stream()
+        return messageRepository.findAll().stream()
                 .filter(m -> m.getChannelId().equals(channelId))
                 .sorted(Comparator.comparing(Message::getCreatedAt))
                 .collect(Collectors.toList());
@@ -52,7 +54,7 @@ public class JCFMessageService implements MessageService {
     public List<Message> findByUser(UUID userId) {
         userService.findById(userId);
 
-        return data.values().stream()
+        return messageRepository.findAll().stream()
                 .filter(m -> m.getUserId().equals(userId))
                 .sorted(Comparator.comparing(Message::getCreatedAt))
                 .collect(Collectors.toList());
@@ -63,12 +65,15 @@ public class JCFMessageService implements MessageService {
         Message message = findById(msgId);
         message.update(text);
 
+        messageRepository.save(message);
+
         return message;
     }
 
     @Override
     public void delete(UUID msgId) {
         findById(msgId);
-        data.remove(msgId);
+
+        messageRepository.delete(msgId);
     }
 }

@@ -8,26 +8,26 @@ import java.util.*;
 public class JCFChannelRepository implements ChannelRepository {
     private final Map<UUID, Channel> data;
 
-    public JCFChannelRepository(){
+    public JCFChannelRepository() {
         data = new HashMap<>();
     }
 
 
-    public Channel save(Channel channel){
+    public Channel save(Channel channel) {
         data.put(channel.getChannelId(), channel);
 
         return channel;
     }
 
-    public Optional<Channel> findById(UUID channelId){
+    public Optional<Channel> findById(UUID channelId) {
         return Optional.ofNullable(data.get(channelId));
     }
 
-    public List<Channel> findAll(){
+    public List<Channel> findAll() {
         return new ArrayList<>(data.values());
     }
 
-    public void delete(UUID channelId){
+    public void delete(UUID channelId) {
         data.remove(channelId);
     }
 }
