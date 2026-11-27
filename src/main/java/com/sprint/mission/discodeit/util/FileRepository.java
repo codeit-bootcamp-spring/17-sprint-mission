@@ -71,7 +71,7 @@ public class FileRepository<T> {
             return stream
                     .filter(path -> path.toString().endsWith(".ser"))
                     .map(this::read)
-                    .toList();
+                    .collect(Collectors.toCollection(ArrayList::new));
 
         } catch (IOException e) {
             throw new RuntimeException(e);

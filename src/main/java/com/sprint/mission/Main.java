@@ -4,6 +4,8 @@ package com.sprint.mission;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -79,7 +81,8 @@ public class Main {
         System.out.println(messageService.findByChannel(channel2.getChannelId()));
 */
         // 유저서비스 인스턴스 생성
-        FileUserService userService = new FileUserService();
+        UserRepository userRepository = new FileUserRepository();
+        FileUserService userService = new FileUserService(userRepository);
 
         // woody라는 유저1 생성
         // buzz라는 유저2 생성

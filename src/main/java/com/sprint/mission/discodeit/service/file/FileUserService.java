@@ -1,6 +1,8 @@
 package com.sprint.mission.discodeit.service.file;
 
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.util.FileIoHelper;
 import com.sprint.mission.discodeit.util.FileRepository;
@@ -13,13 +15,13 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 
 public class FileUserService implements UserService {
-    private final FileRepository<User> repository;
+    private final UserRepository userRepository;
 
-    public FileUserService() {
+    public FileUserService(UserRepository userRepository) {
         /*this.directory = Paths.get(System.getProperty("user.dir"), "data", "users");
         FileIoHelper.init(directory);*/
+        this.userRepository = userRepository;
 
-        this.repository = new FileRepository<User>(Paths.get(System.getProperty("user.dir"), "data", "users"));
     }
 
    /* private Path getFilePath(UUID userId)
@@ -31,22 +33,20 @@ public class FileUserService implements UserService {
     public User create(String userName) {
         User user = new User(userName);
 
-        repository.save(user.getUserId(), user);
+        userRepository.save(user);
 
         return user;
     }
 
     @Override
     public User findById(UUID userId) {
-        if (!repository.isExists(userId))
-            throw new NoSuchElementException("사용자를 찾을 수 없습니다." + userId);
-
-        return repository.findById(userId);
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다" + userId));
     }
 
     @Override
     public List<User> findByAll() {
-        return repository.findAll();
+        return userRepository.findAll();
     }
 
     @Override
@@ -55,7 +55,7 @@ public class FileUserService implements UserService {
 
         user.update(userName);
 
-        repository.save(userId, user);
+        userRepository.save(user);
 
         return user;
     }
@@ -64,7 +64,7 @@ public class FileUserService implements UserService {
     public void delete(UUID userId) {
         findById(userId);
 
-        repository.delete(userId);
+        userRepository.delete(userId);
     }
 
 }
