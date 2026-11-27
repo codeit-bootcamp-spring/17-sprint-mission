@@ -4,7 +4,9 @@ package com.sprint.mission;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
 import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
@@ -105,8 +107,9 @@ public class Main {
         System.out.println(userService.findByAll());
 
 
+        ChannelRepository channelRepository = new FileChannelRepository();
         // 채널서비스 인스턴스 생성
-        FileChannelService channelService = new FileChannelService();
+        FileChannelService channelService = new FileChannelService(channelRepository);
 
         // 채널타입 PUBLIC이고 채널이름은 codeit인 채널1 생성
         // 채널타입 PRIVATE이고 채널이름은 myChannel인 채널2 생성

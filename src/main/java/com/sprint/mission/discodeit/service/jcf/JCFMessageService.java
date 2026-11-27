@@ -9,14 +9,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class JCFMessageService implements MessageService {
-    private final Map<UUID, Message> data;
-    private final UserService userService;
-    private final ChannelService channelService;
 
-    public JCFMessageService(UserService userService, ChannelService channelService) {
-        data = new HashMap<>();
-        this.userService = userService;
-        this.channelService = channelService;
+
+    public JCFMessageService() {
+
     }
 
     @Override
