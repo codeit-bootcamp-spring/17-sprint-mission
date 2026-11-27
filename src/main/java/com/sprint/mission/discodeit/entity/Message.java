@@ -12,7 +12,7 @@ public class Message {
     private UUID channelId;
     private UUID authorId;
 
-    public Message(UUID channelId,UUID authorId,String content) {
+    public Message(UUID channelId, UUID authorId, String content) {
         this.content = content;
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
@@ -44,8 +44,16 @@ public class Message {
     public UUID getAuthorId() {
         return authorId;
     }
-    public void update(String content){
+
+    public void update(String content) {
         this.content = content;
         this.updatedAt = System.currentTimeMillis();
     }
+
+    @Override
+    public String toString() {
+        return "User{id=" + id + ", ChannelId='" + channelId + "', authorId'" + authorId + "', content'" + content + "'}";
+    }
+
+
 }
