@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.file;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.util.FileIoHelper;
+import com.sprint.mission.discodeit.util.FileRepository;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,25 +13,27 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 
 public class FileUserService implements UserService{
-    private final Path directory;
+    private final FileRepository<User> repository;
 
     public FileUserService()
     {
-        this.directory = Paths.get(System.getProperty("user.dir"), "data", "users");
-        FileIoHelper.init(directory);
+        /*this.directory = Paths.get(System.getProperty("user.dir"), "data", "users");
+        FileIoHelper.init(directory);*/
+
+        this.repository = new FileRepository<User>(Paths.get(System.getProperty("user.dir"), "data", "users"));
     }
 
-    private Path getFilePath(UUID userId)
+   /* private Path getFilePath(UUID userId)
     {
         return directory.resolve(userId + ".ser");
-    }
+    }*/
 
     @Override
     public User create(String userName)
     {
         User user = new User(userName);
 
-        FileIoHelper.save(getFilePath(user.getUserId()), user);
+        repository.save(user.getUserId(), user);
 
         return user;
     }
@@ -38,19 +41,16 @@ public class FileUserService implements UserService{
     @Override
     public User findById(UUID userId)
     {
-        Path path = getFilePath(userId);
+        if (!repository.isExists(userId))
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다." + userId);
 
-        if (!Files.exists(path))
-            throw new NoSuchElementException();
-
-        return  FileIoHelper.loadOne(path);
-
+        return repository.findById(userId);
     }
 
     @Override
     public List<User> findByAll()
     {
-        return FileIoHelper.load(directory);
+        return repository.findAll();
     }
 
     @Override
@@ -60,7 +60,7 @@ public class FileUserService implements UserService{
 
         user.update(userName);
 
-        FileIoHelper.save(getFilePath(userId), user);
+        repository.save(userId, user);
 
         return user;
     }
@@ -70,7 +70,7 @@ public class FileUserService implements UserService{
     {
         findById(userId);
 
-        FileIoHelper.delete(getFilePath(userId));
+        repository.delete(userId);
     }
 
 }
