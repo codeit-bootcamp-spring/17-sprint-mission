@@ -69,7 +69,20 @@ public class JavaApplication {
         Message mg1 = messageService.create("hello", lions.getId(), ham.getId());
         messageService.create("My name is ham", lions.getId(), ham.getId());
 
-        System.out.println("메시지 조회: ");
+        System.out.println("메시지 조회: " + messageService.find(mg1.getId()));
+        System.out.println("메시지 총 건수: " + messageService.findAll().size());
+
+        messageService.update(mg1.getId(), "hi");
+        System.out.println("수정후: " + messageService.find(mg1.getId()));
+
+        messageService.delete(mg1.getId());
+        System.out.println("삭제 후: " + messageService.findAll().size() + "개");
+        try{
+            messageService.find(mg1.getId());
+        } catch (IllegalArgumentException e) {
+            System.out.println("삭제 확인: " + e.getMessage());
+        }
+
 
 
     }

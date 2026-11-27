@@ -1,7 +1,9 @@
 package com.sprint.mission.discodeit.service.jcf;
 
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
+import com.sprint.mission.discodeit.service.UserService;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,14 +12,22 @@ import java.util.Map;
 import java.util.UUID;
 
 public class JCFMessageService implements MessageService {
-    private final Map<UUID, Message> data; // (key : id , value: message) id 로 메시지를 바로 찾기위해
+    private final Map<UUID, Message> data; // (key : id , value: message) 메시지 고유 id 로 메시지를 바로 찾기위해
+    private final UserService userService;
+    private final ChannelService channelService;
 
-    public JCFMessageService() {
+
+    public JCFMessageService(UserService userService, ChannelService channelService) {
         this.data = new HashMap<>();
+
+        this.userService = userService;
+        this.channelService = channelService;
     }
 
     @Override
     public Message create(String content, UUID channelId, UUID authorId) {
+        // TODO: 채널 서비스와 유저 서비스로 채널과 사용자가 있는지 확인 합니다
+
         Message message = new Message(content, channelId, authorId);
         data.put(message.getId(), message);
         return message;
