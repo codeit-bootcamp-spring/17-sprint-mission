@@ -12,11 +12,10 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
-public class FileUserService implements UserService{
+public class FileUserService implements UserService {
     private final FileRepository<User> repository;
 
-    public FileUserService()
-    {
+    public FileUserService() {
         /*this.directory = Paths.get(System.getProperty("user.dir"), "data", "users");
         FileIoHelper.init(directory);*/
 
@@ -29,8 +28,7 @@ public class FileUserService implements UserService{
     }*/
 
     @Override
-    public User create(String userName)
-    {
+    public User create(String userName) {
         User user = new User(userName);
 
         repository.save(user.getUserId(), user);
@@ -39,8 +37,7 @@ public class FileUserService implements UserService{
     }
 
     @Override
-    public User findById(UUID userId)
-    {
+    public User findById(UUID userId) {
         if (!repository.isExists(userId))
             throw new NoSuchElementException("사용자를 찾을 수 없습니다." + userId);
 
@@ -48,14 +45,12 @@ public class FileUserService implements UserService{
     }
 
     @Override
-    public List<User> findByAll()
-    {
+    public List<User> findByAll() {
         return repository.findAll();
     }
 
     @Override
-    public User update(UUID userId, String userName)
-    {
+    public User update(UUID userId, String userName) {
         User user = findById(userId);
 
         user.update(userName);
@@ -66,8 +61,7 @@ public class FileUserService implements UserService{
     }
 
     @Override
-    public void delete(UUID userId)
-    {
+    public void delete(UUID userId) {
         findById(userId);
 
         repository.delete(userId);

@@ -6,12 +6,15 @@ import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
 import java.nio.file.Files;
+import java.util.List;
+import java.util.UUID;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -86,6 +89,22 @@ public class Main {
 
         userService.delete(u2.getUserId());
         System.out.println(userService.findByAll());
+
+        ChannelService channelService = new FileChannelService();
+
+        Channel ch1 = channelService.create(Channel.ChannelType.PUBLIC,"codeit");
+
+        Channel ch2 = channelService.create(Channel.ChannelType.PRIVATE, "myChannel");
+
+        System.out.println(channelService.findByAll());
+
+        channelService.update(ch2.getChannelId(), "mymyChannel", Channel.ChannelType.PUBLIC);
+
+        channelService.delete(ch1.getChannelId());
+
+        System.out.println(channelService.findByAll());
+
+
 
     }
 }
