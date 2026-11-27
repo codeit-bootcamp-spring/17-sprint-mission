@@ -18,7 +18,7 @@ public class BasicMessageService implements MessageService {
     private final ChannelService channelService;
 
     public BasicMessageService(MessageRepository messageRepository,
-                             UserService userService, ChannelService channelService) {
+                               UserService userService, ChannelService channelService) {
         this.messageRepository = messageRepository;
         this.userService = userService;
         this.channelService = channelService;
