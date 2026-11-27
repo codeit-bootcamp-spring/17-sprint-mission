@@ -16,7 +16,7 @@ public class JavaApplication {
     public static void main(String[] args) {
         UserService userService = new JCFUserService();
         ChannelService channelService = new JCFChannelService();
-        MessageService messageService = new JCFMessageService();
+        MessageService messageService = new JCFMessageService(userService, channelService);
 
         // 사용자 등록
         User lec =userService.create("lec", "lec@codeit.com", "lec16");
@@ -82,6 +82,25 @@ public class JavaApplication {
         } catch (IllegalArgumentException e) {
             System.out.println("삭제 확인: " + e.getMessage());
         }
+
+        //심화!
+        //존재 하는 채널과 사용자의 메시지를 조회
+        Message mg2 = messageService.create("내 채널이 존재 하나요?", lions.getId(), ham.getId());
+
+        System.out.println("조회: " + messageService.find(mg2.getId()));
+
+        try {
+            Message deletedF1mg = messageService.create("삭제된 채널 메시지", F1.getId(), ham.getId());
+            System.out.println("생성됨: " + deletedF1mg);
+        } catch (IllegalArgumentException e) {
+            System.out.println("예외 확인: " + e.getMessage());
+        }
+
+        //생성 조회
+        //Message mg3 = messageService.create("내 채널이 존재 하나요?", lions.getId(), ham.getId());
+
+
+        //System.out.println("조회: " + messageService.find(mg3.getId()));
 
 
 

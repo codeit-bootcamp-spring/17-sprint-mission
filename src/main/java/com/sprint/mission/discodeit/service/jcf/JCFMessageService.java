@@ -1,6 +1,8 @@
 package com.sprint.mission.discodeit.service.jcf;
 
+import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -26,7 +28,17 @@ public class JCFMessageService implements MessageService {
 
     @Override
     public Message create(String content, UUID channelId, UUID authorId) {
-        // TODO: 채널 서비스와 유저 서비스로 채널과 사용자가 있는지 확인 합니다
+        // TODO: 심화!
+
+        Channel channel = channelService.find(channelId);
+        if (channel == null) {
+            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id: " + channelId);
+        }
+
+        User user = userService.find(authorId);
+        if (user == null) {
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id " + authorId);
+        }
 
         Message message = new Message(content, channelId, authorId);
         data.put(message.getId(), message);
