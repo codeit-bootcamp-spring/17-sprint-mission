@@ -31,7 +31,7 @@ public class FileUserService implements UserService{
     }
 
     public Path createFilePath(UUID userId){
-        return directory.resolve(userId.toString().concat(".ser"));
+        return directory.resolve("USER-"+userId.toString().concat(".ser"));
     }
 
     public static <T> void save(Path filePath, T data){
@@ -49,11 +49,14 @@ public class FileUserService implements UserService{
         if (Files.exists(directory)){
             try{
                 List<T> list = Files.list(directory)
+                        .filter(path -> {
+                            return path.getFileName().toString().startsWith("USER-");
+                        })
                         .map(path -> {
                             try(
                                     FileInputStream fis = new FileInputStream(path.toFile());
                                     ObjectInputStream ois = new ObjectInputStream(fis);
-                                    ) {
+                            ) {
                                 Object data = ois.readObject();
                                 return (T) data;
                             } catch (IOException | ClassNotFoundException e){
@@ -62,13 +65,13 @@ public class FileUserService implements UserService{
                         })
                         .toList();
                 return list;
-        } catch (IOException e){
-            throw new RuntimeException(e);}
+            } catch (IOException e){
+                throw new RuntimeException(e);}
         }
         else{
             return new ArrayList<>();
         }
- }
+    }
 
     // CRUD
     @Override

@@ -155,5 +155,6 @@ public class JavaApplication {
         System.out.println("단건 조회: " + fileChannelService.find(fileChannel.getId()));
         System.out.println("다건 조회: " + fileChannelService.findAll());
         System.out.println();
+        System.out.println("다건 조회: " + fileUserService.findAll());
     }
 }
