@@ -7,6 +7,7 @@ import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
+import com.sprint.mission.discodeit.service.file.FileMessageService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
@@ -24,6 +25,7 @@ public class JavaApplication {
 
         FileUserService fileUserService = new FileUserService();
         FileChannelService fileChannelService = new FileChannelService();
+        FileMessageService fileMessageService = new FileMessageService(fileUserService, fileChannelService);
 
         // JCF Service
         // User 1. 등록
@@ -166,10 +168,39 @@ public class JavaApplication {
 
         // File Channel 4. 삭제
         System.out.println("=== FileIO Channel 삭제 테스트 ===");
-        System.out.println("삭제 전: " + fileChannelService.findAll());
+        System.out.println("삭제 전: " + fileChannelService.findAll().size()+"개");
         fileChannelService.delete(fileChannelTest.getId());
         System.out.println("삭제한 채널: " + fileChannelService.find(fileChannelTest.getId()));
-        System.out.println("삭제 후: " + fileChannelService.findAll());
+        System.out.println("삭제 후: " + fileChannelService.findAll().size()+"개");
+        System.out.println();
 
+        // File Message 1. 생성
+        System.out.println("=== FileIO Message 생성 검증 테스트 ===");
+        Message fileMessage = fileMessageService.create("메시지 1 입력", fileChannel.getId(), fileUser.getId());
+        Message fileMessage2 = fileMessageService.create("메시지 2 입력", fileChannel2.getId(), fileUser.getId());
+        Message fileMessageTest = fileMessageService.create("메시지 test 입력", fileChannel2.getId(), fileUser.getId());
+        System.out.println();
+
+        // File Message 2. 조회
+        System.out.println("=== FileIO Message 조회 테스트 ===");
+        System.out.println("단건 조회: " + fileMessageService.find(fileMessage.getId()));
+        System.out.println("다건 조회: " + fileMessageService.findAll().size() + "개");
+        System.out.println("다건 조회: " + fileMessageService.findAll());
+        System.out.println();
+
+        // File Message 3. 수정
+        System.out.println("=== FileIO Message 수정 테스트 ===");
+        System.out.println("수정 전: " + fileMessageService.find(fileMessageTest.getId()));
+        fileMessageService.update(fileMessageTest.getId(), "메시지 수정 테스트", fileChannel.getId());
+        System.out.println("수정 후: " + fileMessageService.find(fileMessageTest.getId()));
+        System.out.println();
+
+        // File Message 4. 삭제
+        System.out.println("=== FileIO Message 삭제 테스트 ===");
+        System.out.println("삭제 전: " + fileMessageService.findAll().size()+"개");
+        fileMessageService.delete(fileMessageTest.getId());
+        System.out.println("삭제한 메시지: " + fileMessageService.find(fileMessageTest.getId()));
+        System.out.println("삭제 후: " + fileMessageService.findAll().size()+"개");
+        System.out.println();
     }
 }

@@ -123,7 +123,7 @@ public class FileUserService implements UserService{
             return user;
 
         } catch (IllegalArgumentException e){
-            System.out.println("수정 실패: " + e.getMessage());
+            System.out.println("사용자 수정 실패: " + e.getMessage());
             return null;
         }
     }

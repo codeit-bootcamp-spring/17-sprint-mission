@@ -1,8 +1,9 @@
 package com.sprint.mission.discodeit.entity;
 
+import java.io.Serializable;
 import java.util.UUID;
 
-public class Message {
+public class Message implements Serializable {
     // 도메인 공통 필드
     final UUID id;
     final Long createdAt;
@@ -43,6 +44,14 @@ public class Message {
 
     public UUID getAuthorId() {
         return authorId;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public void setChannelId(UUID channelId) {
+        this.channelId = channelId;
     }
 
     public void update(String content, UUID channelId){

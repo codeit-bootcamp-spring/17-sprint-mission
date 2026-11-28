@@ -146,7 +146,7 @@ public static <T> List<T> load(Path directory){
             return channel;
 
         } catch (IllegalArgumentException e){
-            System.out.println("수정 실패: " + e.getMessage());
+            System.out.println("채널 수정 실패: " + e.getMessage());
             return null;
         }
     }
