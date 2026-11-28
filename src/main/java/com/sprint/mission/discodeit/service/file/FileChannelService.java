@@ -132,12 +132,33 @@ public static <T> List<T> load(Path directory){
     }
 
     @Override
-    public Channel update(UUID channerId, ChannelType channelType, String channelName, String channelDesc) {
-        return null;
+    public Channel update(UUID channelId, ChannelType channelType, String channelName, String channelDesc) {
+        try{
+            Channel channel = find(channelId);
+            if (channel == null){
+                throw new IllegalArgumentException();
+            }
+            channel.setChannelType(channelType);
+            channel.setChannelName(channelName);
+            channel.setChannelDesc(channelDesc);
+
+            save(createFilePath(channel.getId()), channel);
+            return channel;
+
+        } catch (IllegalArgumentException e){
+            System.out.println("수정 실패: " + e.getMessage());
+            return null;
+        }
     }
 
     @Override
-    public void delete(UUID uuid) {
+    public void delete(UUID channelId) {
+        try{
+            Files.delete(createFilePath(channelId));
+        }
+        catch (IOException e){
+            System.out.println("채널 삭제 실패: " + e.getMessage());
+        }
 
     }
 }

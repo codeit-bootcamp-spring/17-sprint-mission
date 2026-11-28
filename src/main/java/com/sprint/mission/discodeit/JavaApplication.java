@@ -148,13 +148,28 @@ public class JavaApplication {
         // File Channel 1. 생성
         Channel fileChannel = fileChannelService.create(ChannelType.PRIVATE, "비공개 채널1", "비공개 1채널입니다.");
         Channel fileChannel2 = fileChannelService.create(ChannelType.PRIVATE, "비공개 채널2", "비공개 2채널입니다.");
-        Channel fileChannel3 = fileChannelService.create(ChannelType.PUBLIC, "공개 채널1", "공개 1채널입니다.");
+        Channel fileChannelTest = fileChannelService.create(ChannelType.PUBLIC, "공개 채널1", "공개 1채널입니다.");
+
 
         // File Channel 2. 조회
         System.out.println("=== FileIO Channel 조회 테스트 ===");
         System.out.println("단건 조회: " + fileChannelService.find(fileChannel.getId()));
-        System.out.println("다건 조회: " + fileChannelService.findAll());
+        System.out.println("다건 조회: " + fileChannelService.findAll().size() + "개");
         System.out.println();
-        System.out.println("다건 조회: " + fileUserService.findAll());
+
+        // File Channel 3. 수정
+        System.out.println("=== FileIO Channel 수정 테스트 ===");
+        System.out.println("수정 전: " + fileChannelService.find(fileChannelTest.getId()));
+        fileChannelService.update(fileChannelTest.getId(), ChannelType.PRIVATE, "비공개 채널 test", "공개에서 비공개 채널로 변환");
+        System.out.println("수정 후: " + fileChannelService.find(fileChannelTest.getId()));
+        System.out.println();
+
+        // File Channel 4. 삭제
+        System.out.println("=== FileIO Channel 삭제 테스트 ===");
+        System.out.println("삭제 전: " + fileChannelService.findAll());
+        fileChannelService.delete(fileChannelTest.getId());
+        System.out.println("삭제한 채널: " + fileChannelService.find(fileChannelTest.getId()));
+        System.out.println("삭제 후: " + fileChannelService.findAll());
+
     }
 }

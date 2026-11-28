@@ -13,6 +13,6 @@ public interface ChannelService {
     Channel create(ChannelType channelType, String channelName, String channelDesc);
     Channel find(UUID channelId);
     List<Channel> findAll();
-    Channel update(UUID channerId, ChannelType channelType, String channelName, String channelDesc);
-    void delete(UUID channerId);
+    Channel update(UUID channelId, ChannelType channelType, String channelName, String channelDesc);
+    void delete(UUID channelId);
 }

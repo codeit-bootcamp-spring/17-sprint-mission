@@ -46,6 +46,18 @@ public class Channel implements Serializable {
         return channelDesc;
     }
 
+    public void setChannelType(ChannelType channelType) {
+        this.channelType = channelType;
+    }
+
+    public void setChannelName(String channelName) {
+        this.channelName = channelName;
+    }
+
+    public void setChannelDesc(String channelDesc) {
+        this.channelDesc = channelDesc;
+    }
+
     public void update(ChannelType channelType, String channelName, String channelDesc){
         this.channelType = channelType;
         this.channelName = channelName;
