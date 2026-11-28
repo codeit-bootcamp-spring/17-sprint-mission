@@ -6,6 +6,7 @@ import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
+import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
@@ -22,6 +23,7 @@ public class JavaApplication {
         JCFMessageService messageService = new JCFMessageService(userService, channelService);
 
         FileUserService fileUserService = new FileUserService();
+        FileChannelService fileChannelService = new FileChannelService();
 
         // JCF Service
         // User 1. 등록
@@ -41,7 +43,6 @@ public class JavaApplication {
         userService.update(userTest.getId(), "유저1", "qwer12@dd.net", "11111");
         System.out.println("수정 후: " + userService.find(userTest.getId()));
         System.out.println();
-
 
          // User 4. 삭제
         System.out.println("===  JFC User 삭제 테스트 ===");
@@ -115,6 +116,8 @@ public class JavaApplication {
         System.out.println("검증 조회: " + messageService.findAll().size() + "개");
         System.out.println();
 
+        // File IO
+
         // File User 1. 생성
         User fileUser = fileUserService.create("user1", "erer23@dede.com", "1234");
         User fileUserTest = fileUserService.create("userTest", "csf6f@dede.com", "0000");
@@ -139,6 +142,18 @@ public class JavaApplication {
         System.out.println("수정 전: " + fileUserService.find(fileUser.getId()));
         fileUserService.update(fileUser.getId(), "수정한이름", "modify12@ss.com", "mmmmmmm");
         System.out.println("수정 후: " + fileUserService.find(fileUser.getId()));
+        System.out.println();
+
+
+        // File Channel 1. 생성
+        Channel fileChannel = fileChannelService.create(ChannelType.PRIVATE, "비공개 채널1", "비공개 1채널입니다.");
+        Channel fileChannel2 = fileChannelService.create(ChannelType.PRIVATE, "비공개 채널2", "비공개 2채널입니다.");
+        Channel fileChannel3 = fileChannelService.create(ChannelType.PUBLIC, "공개 채널1", "공개 1채널입니다.");
+
+        // File Channel 2. 조회
+        System.out.println("=== FileIO Channel 조회 테스트 ===");
+        System.out.println("단건 조회: " + fileChannelService.find(fileChannel.getId()));
+        System.out.println("다건 조회: " + fileChannelService.findAll());
         System.out.println();
     }
 }

@@ -74,8 +74,6 @@ public class FileUserService implements UserService{
     @Override
     public User create(String userName, String email, String password) {
         User user = new User(userName, email, password);
-        System.out.println(user.getId());
-        System.out.println(createFilePath(user.getId()));
         save(createFilePath(user.getId()), user);
 
         return user;
