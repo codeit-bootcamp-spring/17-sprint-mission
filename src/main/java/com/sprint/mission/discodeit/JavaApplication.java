@@ -23,7 +23,6 @@ public class JavaApplication {
 
         FileUserService fileUserService = new FileUserService();
 
-
         // JCF Service
         // User 1. 등록
         User user = userService.create("유저a", "code12@sss.com", "aaaaa");
@@ -80,9 +79,6 @@ public class JavaApplication {
         System.out.println("삭제 후: " + channelService.findAll().size() + "개");
         System.out.println();
 
-
-        // MessageService 테스트
-
         // Message 1. 생성
         System.out.println("===  JFC Message 생성 테스트 ===");
         Message message = messageService.create("메시지1", channel.getId(), user.getId());
@@ -112,43 +108,37 @@ public class JavaApplication {
         System.out.println();
 
         // Message 검증 테스트
-//        messageService.create("등록되지 않은 사용자: ", channel.getId(), UUID.randomUUID());
-//        messageService.create("등록되지 않은 채널: ", UUID.randomUUID(), user.getId());
-//        messageService.create("메시지 전달3", channel2.getId(), userTest.getId());
-//        System.out.println("검증 조회: " + messageService.findAll().size() + "개");
-//
-//
-//        // File User 1. 생성
-//        User fileUser = fileUserService.create("user1", "erer23@dede.com", "1234");
-//        fileUserService.create("user2", "qqqq1111@dede.com", "0000");
-//
-//        // File User 2. 조회
-//        try{
-//            System.out.println("단건 조회: " + fileUserService.find(fileUser.getId()));
-//        } catch (IllegalArgumentException e){
-//            System.out.println("생성 실패: " + e.getMessage());
-//        }
-//        System.out.println("다건 조회: " + fileUserService.findAll().size() + "명");
-//        System.out.println("삭제 전: " + fileUserService.findAll());
-//
-//        // File User 3. 삭제
-//        fileUserService.delete(fileUser.getId());
-//        try{
-//            fileUserService.delete(fileUser.getId());
-//            System.out.println("삭제한 사용자: " + fileUserService.find(fileUser.getId()));
-//
-//        } catch (IllegalArgumentException e){
-//            System.out.println("삭제 확인: " + e.getMessage());
-//        }
-//        System.out.println("삭제 후: " + fileUserService.findAll().size() + "명");
-//
-//        // File User 4. 수정
-//
-//        fileUserService.update(fileUser.getId(), "수정한이름", "modify12@ss.com", "mmmmmmm");
-//
-//        try{
-//        } catch (IllegalArgumentException e){
-//            System.out.println("조회 실패: " + e.getMessage());
-//        }
+        System.out.println("=== JFC Message 검증 테스트 ===");
+        messageService.create("등록되지 않은 사용자: ", channel.getId(), UUID.randomUUID());
+        messageService.create("등록되지 않은 채널: ", UUID.randomUUID(), user.getId());
+        messageService.create("메시지 전달3", channel.getId(), user.getId());
+        System.out.println("검증 조회: " + messageService.findAll().size() + "개");
+        System.out.println();
+
+        // File User 1. 생성
+        User fileUser = fileUserService.create("user1", "erer23@dede.com", "1234");
+        User fileUserTest = fileUserService.create("userTest", "csf6f@dede.com", "0000");
+        fileUserService.create("user2", "qqqq1111@dede.com", "1234");
+
+        // File User 2. 조회
+        System.out.println("=== FileIO User 조회 테스트 ===");
+        System.out.println("단건 조회: " + fileUserService.find(fileUser.getId()));
+        System.out.println("다건 조회: " + fileUserService.findAll().size() + "명");
+        System.out.println();
+
+        // File User 3. 삭제
+        System.out.println("=== FileIO User 삭제 테스트 ===");
+        System.out.println("삭제 전: " + fileUserService.findAll().size() + "명");
+        fileUserService.delete(fileUserTest.getId());
+        System.out.println("삭제한 사용자: " + fileUserService.find(fileUserTest.getId()));
+        System.out.println("삭제 후: " + fileUserService.findAll().size() + "명");
+        System.out.println();
+
+        // File User 4. 수정
+        System.out.println("=== FileIO User 수정 테스트 ===");
+        System.out.println("수정 전: " + fileUserService.find(fileUser.getId()));
+        fileUserService.update(fileUser.getId(), "수정한이름", "modify12@ss.com", "mmmmmmm");
+        System.out.println("수정 후: " + fileUserService.find(fileUser.getId()));
+        System.out.println();
     }
 }

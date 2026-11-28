@@ -74,6 +74,8 @@ public class FileUserService implements UserService{
     @Override
     public User create(String userName, String email, String password) {
         User user = new User(userName, email, password);
+        System.out.println(user.getId());
+        System.out.println(createFilePath(user.getId()));
         save(createFilePath(user.getId()), user);
 
         return user;
@@ -94,7 +96,8 @@ public class FileUserService implements UserService{
             user =  (User) ois.readObject();
 
         } catch (IOException | ClassNotFoundException e) {
-            throw new IllegalArgumentException("파일을 찾을 수 없습니다." + e.getMessage());
+            System.out.println("사용자 조회 실패: " + e.getMessage());
+            return null;
         }
         return user;
     }
@@ -108,6 +111,9 @@ public class FileUserService implements UserService{
     public User update(UUID userId, String userName, String email, String password) {
         try{
             User user = find(userId);
+            if (user == null){
+                throw new IllegalArgumentException();
+            }
             user.setUserName(userName);
             user.setEmail(email);
             user.setPassword(password);
@@ -116,7 +122,7 @@ public class FileUserService implements UserService{
             return user;
 
         } catch (IllegalArgumentException e){
-            System.out.println("수정 실패: 사용자 조회 실패");
+            System.out.println("수정 실패: " + e.getMessage());
             return null;
         }
     }
@@ -127,7 +133,7 @@ public class FileUserService implements UserService{
             Files.delete(createFilePath(userId));
         }
         catch (IOException e){
-            System.out.println("사용자를 찾을 수 없습니다." + e.getMessage());
+            System.out.println("사용자 삭제 실패: " + e.getMessage());
         }
     }
 }
