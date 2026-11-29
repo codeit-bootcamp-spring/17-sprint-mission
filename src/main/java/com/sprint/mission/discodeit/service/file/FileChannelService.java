@@ -39,7 +39,7 @@ public class FileChannelService implements ChannelService {
     @Override
     public Channel create(ChannelType channelType, String channelName, String channelDesc) {
         Channel channel = new Channel(channelType, channelName, channelDesc);
-        fileChannelRepository.save(createFilePath(channel.getId()), channel);
+        fileChannelRepository.save(channel);
 
         return channel;
     }
@@ -69,7 +69,7 @@ public class FileChannelService implements ChannelService {
             channel.setChannelName(channelName);
             channel.setChannelDesc(channelDesc);
 
-            fileChannelRepository.save(createFilePath(channel.getId()), channel);
+            fileChannelRepository.save(channel);
             return channel;
 
         } catch (IllegalArgumentException e){

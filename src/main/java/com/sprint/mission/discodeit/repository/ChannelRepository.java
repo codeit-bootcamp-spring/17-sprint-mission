@@ -8,7 +8,6 @@ import java.util.UUID;
 
 public interface ChannelRepository {
 
-    <T> void save(Path filePath, T data);
     Channel save(Channel channel);
     Channel findById(UUID channelId);
     List<Channel> findAll();

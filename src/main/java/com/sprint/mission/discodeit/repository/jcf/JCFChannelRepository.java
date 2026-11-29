@@ -14,15 +14,16 @@ public class JCFChannelRepository implements ChannelRepository {
         data = new HashMap<>();
     }
 
-    @Override
-    public <T> void save(Path filePath, T data) {
-
-    }
 
     @Override
     public Channel save(Channel channel) {
         data.put(channel.getId(), channel);
         return channel;
+    }
+
+    @Override
+    public boolean existsById(UUID channelId) {
+        return data.containsKey(channelId);
     }
 
     @Override
@@ -35,10 +36,7 @@ public class JCFChannelRepository implements ChannelRepository {
         return new ArrayList<>(data.values());
     }
 
-    @Override
-    public boolean existsById(UUID channelId) {
-        return data.containsKey(channelId);
-    }
+
 
     @Override
     public void deleteById(UUID channelId) {

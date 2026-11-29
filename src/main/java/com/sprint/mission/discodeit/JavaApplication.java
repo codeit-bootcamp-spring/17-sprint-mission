@@ -4,11 +4,14 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
 import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
+import com.sprint.mission.discodeit.service.basic.BasicChannelService;
 import com.sprint.mission.discodeit.service.basic.BasicUserService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileMessageService;
@@ -34,6 +37,11 @@ public class JavaApplication {
         UserRepository fileUserRepository = new FileUserRepository();
         BasicUserService basicJCFUserService = new BasicUserService(jcfUserRepository);
         BasicUserService basicFileUserService = new BasicUserService(fileUserRepository);
+
+        ChannelRepository jcfChannelRepository = new JCFChannelRepository();
+        ChannelRepository fileChannelRepository = new FileChannelRepository();
+        BasicChannelService basicJCFChannelService = new BasicChannelService(jcfChannelRepository);
+        BasicChannelService basicFileChannelService = new BasicChannelService(fileChannelRepository);
 
 
         //JCF Service
@@ -363,8 +371,8 @@ public class JavaApplication {
         User userJCF = basicJCFUserService.create("basicJFCUserService", "email", "password");
         User userFile = basicFileUserService.create("basicFileUserService", "email", "password");
 
-        System.out.println("JCF 조회: "+basicJCFUserService.find(userJCF.getId()));
-        System.out.println("File 조회: "+basicFileUserService.find(userFile.getId()));
+        System.out.println("JCF 유저 조회: "+basicJCFUserService.find(userJCF.getId()));
+        System.out.println("File 유저 조회: "+basicFileUserService.find(userFile.getId()));
         System.out.println();
 
         basicJCFUserService.update(userJCF.getId(), "JCF 유저 수정", "JCF 유저 수정", "JCF 유저 수정");
@@ -377,6 +385,27 @@ public class JavaApplication {
         System.out.println("JCF 삭제 후: "+basicJCFUserService.findAll());
         basicFileUserService.delete(userFile.getId());
         System.out.println("File 삭제 후: "+basicFileUserService.findAll());
+        System.out.println();
+
+        // BasicChannelService
+        System.out.println("=== Basic Channel ===");
+        Channel channelJCF = basicJCFChannelService.create(ChannelType.PUBLIC, "JFCChannelName", "JFCChannelDesc");
+        Channel channelFile = basicFileChannelService.create(ChannelType.PUBLIC, "FileChannelName", "FileChannelDesc");
+
+        System.out.println("JCF 채널 조회: "+basicJCFChannelService.find(channelJCF.getId()));
+        System.out.println("File 채널 조회: "+basicFileChannelService.find(channelFile.getId()));
+        System.out.println();
+
+        basicJCFChannelService.update(channelJCF.getId(), ChannelType.PRIVATE, "JCF 채널 수정", "JCF 채널 수정");
+        System.out.println("channelJCF"+basicJCFChannelService.find(channelJCF.getId()));
+        basicFileChannelService.update(channelFile.getId(), ChannelType.PRIVATE, "File 채널 수정", "File 채널 수정");
+        System.out.println("channelFile"+basicFileChannelService.find(channelFile.getId()));
+        System.out.println();
+
+        basicJCFChannelService.delete(channelJCF.getId());
+        System.out.println("JCF 삭제 후: "+basicJCFChannelService.findAll());
+        basicFileChannelService.delete(channelFile.getId());
+        System.out.println("File 삭제 후: "+basicFileChannelService.findAll());
     }
 
 }
