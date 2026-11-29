@@ -289,7 +289,6 @@ public class JavaApplication {
         User fileUserRep = fileUserService.create("File 저장소 유저1", "qwe@sfs.com", "1111");
         fileUserService.create("File 저장소 유저2", "dfsf@bbfdv.com", "2222");
         User fileUserRepTest = fileUserService.create("File 저장소 테스트 유저", "test@bbfdv.com", "ttttt");
-        System.out.println();
 
         System.out.println("===  File User Repository 조회 테스트 ===");
         System.out.println("단건 조회: " + fileUserService.find(fileUserRep.getId()));
@@ -302,11 +301,33 @@ public class JavaApplication {
         System.out.println("수정 후: " + fileUserService.find(fileUserRepTest.getId()));
         System.out.println();
 
-        System.out.println("===  JCF User Repository 삭제 테스트 ===");
+        System.out.println("===  File User Repository 삭제 테스트 ===");
         System.out.println("삭제 전: " + fileUserService.findAll().size() + "개");
         fileUserService.delete(fileUserRepTest.getId());
         System.out.println("삭제한 채널: " + fileUserService.find(fileUserRepTest.getId()));
         System.out.println("삭제 후: " + fileUserService.findAll().size() + "개");
+        System.out.println();
+
+        Channel fileChannelRep = fileChannelService.create(ChannelType.PRIVATE, "File 저장소 비공개 채널1", "비공개 채널1입니다.");
+        Channel fileChannelRep2 = fileChannelService.create(ChannelType.PUBLIC, "File 저장소 공개 채널1", "공개 채널1입니다.");
+        Channel fileChannelRepTest = fileChannelService.create(ChannelType.PRIVATE, "File 저장소 테스트 비공개 채널", "테스트 비공개 채널입니다.");
+
+        System.out.println("===  File Channel Repository 조회 테스트 ===");
+        System.out.println("단건 조회: " + fileChannelService.find(fileChannelRep.getId()));
+        System.out.println("다건 조회: " + fileChannelService.findAll());
+        System.out.println();
+
+        System.out.println("===  File Channel Repository 수정 테스트 ===");
+        System.out.println("수정 전: " + fileChannelService.find(fileChannelRepTest.getId()));
+        fileChannelService.update(fileChannelRepTest.getId(), ChannelType.PUBLIC, "File 저장소 테스트 공개 채널로 수정", "테스트 공개 채널입니다.");
+        System.out.println("수정 후: " + fileChannelService.find(fileChannelRepTest.getId()));
+        System.out.println();
+
+        System.out.println("===  File Channel Repository 삭제 테스트 ===");
+        System.out.println("삭제 전: " + fileChannelService.findAll().size() + "개");
+        fileChannelService.delete(fileChannelRepTest.getId());
+        System.out.println("삭제한 채널: " + fileChannelService.find(fileChannelRepTest.getId()));
+        System.out.println("삭제 후: " + fileChannelService.findAll().size() + "개");
         System.out.println();
     }
 }

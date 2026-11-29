@@ -19,23 +19,6 @@ public class FileUserRepository implements UserRepository {
         return directory.resolve("USER-"+userId.toString().concat(".ser"));
     }
 
-    @Override
-    public User save(User user) {
-        return null;
-    }
-
-    @Override
-    public <T> void save(Path filePath, T data) {
-        try(
-                FileOutputStream fos = new FileOutputStream(filePath.toFile());
-                ObjectOutputStream oos = new ObjectOutputStream(fos);
-        ){
-            oos.writeObject(data);
-        } catch (IOException e){
-            throw new RuntimeException(e);
-        }
-    }
-
     public static <T> List<T> load(Path directory){
         if (Files.exists(directory)){
             try{
@@ -65,6 +48,24 @@ public class FileUserRepository implements UserRepository {
     }
 
     @Override
+    public User save(User user) {
+        return null;
+    }
+
+    @Override
+    public <T> void save(Path filePath, T data) {
+        try(
+                FileOutputStream fos = new FileOutputStream(filePath.toFile());
+                ObjectOutputStream oos = new ObjectOutputStream(fos);
+        ){
+            oos.writeObject(data);
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    @Override
     public User findById(UUID userId) {
 
         Path filePath = createFilePath(userId);
@@ -80,7 +81,6 @@ public class FileUserRepository implements UserRepository {
 
         } catch (IOException | ClassNotFoundException e) {
             throw new IllegalArgumentException("사용자 조회 실패: " + e.getMessage());
-            //System.out.println("사용자 조회 실패: " + e.getMessage());
         }
     }
 
