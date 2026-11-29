@@ -1,69 +1,70 @@
 package com.sprint.mission.discodeit.service.jcf;
 
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 
 import java.util.*;
 
 public class JCFUserService implements UserService {
 
-    final Map<UUID, User> data;
+    JCFUserRepository jcfUserRepository;
 
-    public JCFUserService(){
-        data = new HashMap<>();
+    public JCFUserService(JCFUserRepository jcfUserRepository){
+        this.jcfUserRepository = jcfUserRepository;
     }
+
 
     @Override
     public User create(String userName, String email, String password) {
 
         User user = new User(userName, email, password);
-        data.put(user.getId(), user);
+        jcfUserRepository.save(user);
 
         return user;
     }
 
     @Override
     public User find(UUID userId) {
-        User user = data.get(userId);
-        try{
-            if (user == null){
-                throw new IllegalArgumentException();
-            }
-        } catch (IllegalArgumentException e) {
-           System.out.println("사용자 조회 실패: id=" + userId);
+
+        if (!jcfUserRepository.existsById(userId)) {
+            System.out.println("사용자 조회 실패: id=" + userId);
+            return null;
         }
+        User user = jcfUserRepository.findById(userId);
+
         return user;
     }
 
     @Override
     public List<User> findAll() {
-        return new ArrayList<>(data.values());
+        return jcfUserRepository.findAll();
     }
+
 
     @Override
     public User update(UUID userId, String userName, String email, String password) {
-        User user = find(userId);
-        try{
-            if (user == null)
-                throw new IllegalArgumentException();
-            user.update(userName, email, password);
-        } catch (IllegalArgumentException e){
+
+        if (!jcfUserRepository.existsById(userId)){
             System.out.println("사용자 수정 실패: id=" + userId);
+            return null;
         }
+        User user = find(userId);
+        user.setUserName(userName);
+        user.setEmail(email);
+        user.setPassword(password);
+        user = jcfUserRepository.save(user);
+
         return user;
     }
 
     @Override
     public void delete(UUID userId) {
-        User user = data.get(userId);
-        try{
-            if (!data.containsKey(userId)){
-                throw new IllegalArgumentException();
-            }
-        }
-        catch (IllegalArgumentException e){
+
+        if (!jcfUserRepository.existsById(userId)){
             System.out.println("사용자 삭제 실패: id=" + userId);
+            return;
         }
-        data.remove(userId);
+        jcfUserRepository.deleteById(userId);
     }
 }

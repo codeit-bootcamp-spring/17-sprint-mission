@@ -4,6 +4,7 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
@@ -19,7 +20,7 @@ import java.util.UUID;
 public class JavaApplication {
 
     public static void main(String[] args){
-        JCFUserService userService = new JCFUserService();
+        JCFUserService userService = new JCFUserService(new JCFUserRepository());
         JCFChannelService channelService = new JCFChannelService();
         JCFMessageService messageService = new JCFMessageService(userService, channelService);
 
@@ -201,6 +202,34 @@ public class JavaApplication {
         fileMessageService.delete(fileMessageTest.getId());
         System.out.println("삭제한 메시지: " + fileMessageService.find(fileMessageTest.getId()));
         System.out.println("삭제 후: " + fileMessageService.findAll().size()+"개");
+        System.out.println();
+
+        // 레포지토리 저장 로직 구현
+
+        // Repository User 1. 생성
+        User userRep = userService.create("유저a", "code12@sss.com", "aaaaa");
+        User userRep2 = userService.create("유저b", "code34@sss.com", "bbbbb");
+        User userRepTest = userService.create("테스트_유저", "test@sss.com", "ccccc");
+
+        // Repository User 2. 조회
+        System.out.println("===  JFC User Repository 조회 테스트 ===");
+        System.out.println("단건 조회: " + userService.find(userRep.getId()));
+        System.out.println("다건 조회: " + userService.findAll());
+        System.out.println();
+
+        // Repository User 3. 수정
+        System.out.println("===  JFC User Repository 수정 테스트 ===");
+        System.out.println("수정 전: " + userService.find(userRepTest.getId()));
+        userService.update(userRepTest.getId(), "수정_유저", "modTest@com", "modify");
+        System.out.println("수정 후: " + userService.find(userRepTest.getId()));
+        System.out.println();
+
+        // Repository User 4. 삭제
+        System.out.println("===  JFC User Repository 수정 테스트 ===");
+        System.out.println("삭제 전: " + userService.findAll().size());
+        userService.delete(userRepTest.getId());
+        System.out.println("삭제한 메시지: " + userService.find(userRepTest.getId()));
+        System.out.println("삭제 후: " + userService.findAll().size());
         System.out.println();
     }
 }
