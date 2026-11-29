@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.repository.jcf;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 
+import java.nio.file.Path;
 import java.util.*;
 
 public class JCFUserRepository implements UserRepository {
@@ -11,6 +12,11 @@ public class JCFUserRepository implements UserRepository {
 
     public JCFUserRepository(){
         data = new HashMap<>();
+    }
+
+    @Override
+    public <T> void save(Path filePath, T data) {
+
     }
 
     @Override

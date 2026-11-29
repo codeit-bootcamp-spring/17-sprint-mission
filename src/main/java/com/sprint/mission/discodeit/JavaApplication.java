@@ -122,87 +122,87 @@ public class JavaApplication {
 
         // File IO
 
-        // File User 1. 생성
-        User fileUser = fileUserService.create("File 유저1", "erer23@dede.com", "1234");
-        User fileUserTest = fileUserService.create("File 테스트 유저", "csf6f@dede.com", "0000");
-        fileUserService.create("File 유저2", "qqqq1111@dede.com", "1234");
-
-        // File User 2. 조회
-        System.out.println("=== FileIO User 조회 테스트 ===");
-        System.out.println("단건 조회: " + fileUserService.find(fileUser.getId()));
-        System.out.println("다건 조회: " + fileUserService.findAll());
-        System.out.println();
-
-        // File User 3. 삭제
-        System.out.println("=== FileIO User 삭제 테스트 ===");
-        System.out.println("삭제 전: " + fileUserService.findAll().size() + "명");
-        fileUserService.delete(fileUserTest.getId());
-        System.out.println("삭제한 사용자: " + fileUserService.find(fileUserTest.getId()));
-        System.out.println("삭제 후: " + fileUserService.findAll().size() + "명");
-        System.out.println();
-
-        // File User 4. 수정
-        System.out.println("=== FileIO User 수정 테스트 ===");
-        System.out.println("수정 전: " + fileUserService.find(fileUser.getId()));
-        fileUserService.update(fileUser.getId(), "File 테스트 유저 수정", "modify12@ss.com", "mmmmmmm");
-        System.out.println("수정 후: " + fileUserService.find(fileUser.getId()));
-        System.out.println();
-
-
-        // File Channel 1. 생성
-        Channel fileChannel = fileChannelService.create(ChannelType.PRIVATE, "File 비공개 채널1", "비공개 1채널입니다.");
-        Channel fileChannel2 = fileChannelService.create(ChannelType.PRIVATE, "File 비공개 채널2", "비공개 2채널입니다.");
-        Channel fileChannelTest = fileChannelService.create(ChannelType.PUBLIC, "File 테스트 채널", "테스트 채널입니다.");
-
-
-        // File Channel 2. 조회
-        System.out.println("=== FileIO Channel 조회 테스트 ===");
-        System.out.println("단건 조회: " + fileChannelService.find(fileChannel.getId()));
-        System.out.println("다건 조회: " + fileChannelService.findAll());
-        System.out.println();
-
-        // File Channel 3. 수정
-        System.out.println("=== FileIO Channel 수정 테스트 ===");
-        System.out.println("수정 전: " + fileChannelService.find(fileChannelTest.getId()));
-        fileChannelService.update(fileChannelTest.getId(), ChannelType.PRIVATE, "File 테스트 채널 수정", "공개에서 비공개 채널로 수정");
-        System.out.println("수정 후: " + fileChannelService.find(fileChannelTest.getId()));
-        System.out.println();
-
-        // File Channel 4. 삭제
-        System.out.println("=== FileIO Channel 삭제 테스트 ===");
-        System.out.println("삭제 전: " + fileChannelService.findAll().size()+"개");
-        fileChannelService.delete(fileChannelTest.getId());
-        System.out.println("삭제한 채널: " + fileChannelService.find(fileChannelTest.getId()));
-        System.out.println("삭제 후: " + fileChannelService.findAll().size()+"개");
-        System.out.println();
-
-        // File Message 1. 생성
-        System.out.println("=== FileIO Message 생성 검증 테스트 ===");
-        Message fileMessage = fileMessageService.create("File 메시지1", fileChannel.getId(), fileUser.getId());
-        fileMessageService.create("File 메시지2", fileChannel2.getId(), fileUser.getId());
-        Message fileMessageTest = fileMessageService.create("File 테스트 메시지", fileChannel2.getId(), fileUser.getId());
-        System.out.println();
-
-        // File Message 2. 조회
-        System.out.println("=== FileIO Message 조회 테스트 ===");
-        System.out.println("단건 조회: " + fileMessageService.find(fileMessage.getId()));
-        System.out.println("다건 조회: " + fileMessageService.findAll());
-        System.out.println();
-
-        // File Message 3. 수정
-        System.out.println("=== FileIO Message 수정 테스트 ===");
-        System.out.println("수정 전: " + fileMessageService.find(fileMessageTest.getId()));
-        fileMessageService.update(fileMessageTest.getId(), "File 테스트 메시지 수정", fileChannel.getId());
-        System.out.println("수정 후: " + fileMessageService.find(fileMessageTest.getId()));
-        System.out.println();
-
-        // File Message 4. 삭제
-        System.out.println("=== FileIO Message 삭제 테스트 ===");
-        System.out.println("삭제 전: " + fileMessageService.findAll().size()+"개");
-        fileMessageService.delete(fileMessageTest.getId());
-        System.out.println("삭제한 메시지: " + fileMessageService.find(fileMessageTest.getId()));
-        System.out.println("삭제 후: " + fileMessageService.findAll().size()+"개");
-        System.out.println();
+//        // File User 1. 생성
+//        User fileUser = fileUserService.create("File 유저1", "erer23@dede.com", "1234");
+//        User fileUserTest = fileUserService.create("File 테스트 유저", "csf6f@dede.com", "0000");
+//        fileUserService.create("File 유저2", "qqqq1111@dede.com", "1234");
+//
+//        // File User 2. 조회
+//        System.out.println("=== FileIO User 조회 테스트 ===");
+//        System.out.println("단건 조회: " + fileUserService.find(fileUser.getId()));
+//        System.out.println("다건 조회: " + fileUserService.findAll());
+//        System.out.println();
+//
+//        // File User 3. 삭제
+//        System.out.println("=== FileIO User 삭제 테스트 ===");
+//        System.out.println("삭제 전: " + fileUserService.findAll().size() + "명");
+//        fileUserService.delete(fileUserTest.getId());
+//        System.out.println("삭제한 사용자: " + fileUserService.find(fileUserTest.getId()));
+//        System.out.println("삭제 후: " + fileUserService.findAll().size() + "명");
+//        System.out.println();
+//
+//        // File User 4. 수정
+//        System.out.println("=== FileIO User 수정 테스트 ===");
+//        System.out.println("수정 전: " + fileUserService.find(fileUser.getId()));
+//        fileUserService.update(fileUser.getId(), "File 테스트 유저 수정", "modify12@ss.com", "mmmmmmm");
+//        System.out.println("수정 후: " + fileUserService.find(fileUser.getId()));
+//        System.out.println();
+//
+//
+//        // File Channel 1. 생성
+//        Channel fileChannel = fileChannelService.create(ChannelType.PRIVATE, "File 비공개 채널1", "비공개 1채널입니다.");
+//        Channel fileChannel2 = fileChannelService.create(ChannelType.PRIVATE, "File 비공개 채널2", "비공개 2채널입니다.");
+//        Channel fileChannelTest = fileChannelService.create(ChannelType.PUBLIC, "File 테스트 채널", "테스트 채널입니다.");
+//
+//
+//        // File Channel 2. 조회
+//        System.out.println("=== FileIO Channel 조회 테스트 ===");
+//        System.out.println("단건 조회: " + fileChannelService.find(fileChannel.getId()));
+//        System.out.println("다건 조회: " + fileChannelService.findAll());
+//        System.out.println();
+//
+//        // File Channel 3. 수정
+//        System.out.println("=== FileIO Channel 수정 테스트 ===");
+//        System.out.println("수정 전: " + fileChannelService.find(fileChannelTest.getId()));
+//        fileChannelService.update(fileChannelTest.getId(), ChannelType.PRIVATE, "File 테스트 채널 수정", "공개에서 비공개 채널로 수정");
+//        System.out.println("수정 후: " + fileChannelService.find(fileChannelTest.getId()));
+//        System.out.println();
+//
+//        // File Channel 4. 삭제
+//        System.out.println("=== FileIO Channel 삭제 테스트 ===");
+//        System.out.println("삭제 전: " + fileChannelService.findAll().size()+"개");
+//        fileChannelService.delete(fileChannelTest.getId());
+//        System.out.println("삭제한 채널: " + fileChannelService.find(fileChannelTest.getId()));
+//        System.out.println("삭제 후: " + fileChannelService.findAll().size()+"개");
+//        System.out.println();
+//
+//        // File Message 1. 생성
+//        System.out.println("=== FileIO Message 생성 검증 테스트 ===");
+//        Message fileMessage = fileMessageService.create("File 메시지1", fileChannel.getId(), fileUser.getId());
+//        fileMessageService.create("File 메시지2", fileChannel2.getId(), fileUser.getId());
+//        Message fileMessageTest = fileMessageService.create("File 테스트 메시지", fileChannel2.getId(), fileUser.getId());
+//        System.out.println();
+//
+//        // File Message 2. 조회
+//        System.out.println("=== FileIO Message 조회 테스트 ===");
+//        System.out.println("단건 조회: " + fileMessageService.find(fileMessage.getId()));
+//        System.out.println("다건 조회: " + fileMessageService.findAll());
+//        System.out.println();
+//
+//        // File Message 3. 수정
+//        System.out.println("=== FileIO Message 수정 테스트 ===");
+//        System.out.println("수정 전: " + fileMessageService.find(fileMessageTest.getId()));
+//        fileMessageService.update(fileMessageTest.getId(), "File 테스트 메시지 수정", fileChannel.getId());
+//        System.out.println("수정 후: " + fileMessageService.find(fileMessageTest.getId()));
+//        System.out.println();
+//
+//        // File Message 4. 삭제
+//        System.out.println("=== FileIO Message 삭제 테스트 ===");
+//        System.out.println("삭제 전: " + fileMessageService.findAll().size()+"개");
+//        fileMessageService.delete(fileMessageTest.getId());
+//        System.out.println("삭제한 메시지: " + fileMessageService.find(fileMessageTest.getId()));
+//        System.out.println("삭제 후: " + fileMessageService.findAll().size()+"개");
+//        System.out.println();
 
         // 레포지토리 저장 로직 구현
 
@@ -284,6 +284,29 @@ public class JavaApplication {
         messageService.delete(messageRepTest.getId());
         System.out.println("삭제한 채널: " + messageService.find(messageRepTest.getId()));
         System.out.println("삭제 후: " + messageService.findAll().size() + "개");
+        System.out.println();
+
+        User fileUserRep = fileUserService.create("File 저장소 유저1", "qwe@sfs.com", "1111");
+        fileUserService.create("File 저장소 유저2", "dfsf@bbfdv.com", "2222");
+        User fileUserRepTest = fileUserService.create("File 저장소 테스트 유저", "test@bbfdv.com", "ttttt");
+        System.out.println();
+
+        System.out.println("===  File User Repository 조회 테스트 ===");
+        System.out.println("단건 조회: " + fileUserService.find(fileUserRep.getId()));
+        System.out.println("다건 조회: " + fileUserService.findAll());
+        System.out.println();
+
+        System.out.println("===  File User Repository 수정 테스트 ===");
+        System.out.println("수정 전: " + fileUserService.find(fileUserRepTest.getId()));
+        fileUserService.update(fileUserRepTest.getId(), "File 저장소 테스트 유저 수정", "testFinish@bbfdv.com", "test");
+        System.out.println("수정 후: " + fileUserService.find(fileUserRepTest.getId()));
+        System.out.println();
+
+        System.out.println("===  JCF User Repository 삭제 테스트 ===");
+        System.out.println("삭제 전: " + fileUserService.findAll().size() + "개");
+        fileUserService.delete(fileUserRepTest.getId());
+        System.out.println("삭제한 채널: " + fileUserService.find(fileUserRepTest.getId()));
+        System.out.println("삭제 후: " + fileUserService.findAll().size() + "개");
         System.out.println();
     }
 }
