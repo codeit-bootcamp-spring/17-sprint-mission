@@ -4,6 +4,7 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
@@ -14,41 +15,40 @@ import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
-import java.io.IOException;
 import java.util.UUID;
 
 public class JavaApplication {
 
     public static void main(String[] args){
         JCFUserService userService = new JCFUserService(new JCFUserRepository());
-        JCFChannelService channelService = new JCFChannelService();
+        JCFChannelService channelService = new JCFChannelService(new JCFChannelRepository());
         JCFMessageService messageService = new JCFMessageService(userService, channelService);
 
         FileUserService fileUserService = new FileUserService();
         FileChannelService fileChannelService = new FileChannelService();
         FileMessageService fileMessageService = new FileMessageService(fileUserService, fileChannelService);
 
-        // JCF Service
+        //JCF Service
         // User 1. 등록
-        User user = userService.create("유저a", "code12@sss.com", "aaaaa");
-        User userTest = userService.create("유저b", "fdfs34@sss.com", "bbbbb");
-        userService.create("유저c", "hhhfgb@xcs.net", "ccccc");
+        User user = userService.create("JCF 유저1", "code12@sss.com", "aaaaa");
+        User userTest = userService.create("JCF 테스트 유저", "fdfs34@sss.com", "bbbbb");
+        userService.create("JCF 유저2", "hhhfgb@xcs.net", "ccccc");
 
         // User 2. 조회
-        System.out.println("===  JFC User 조회 테스트 ===");
+        System.out.println("===  JCF User 조회 테스트 ===");
         System.out.println("단건 조회:  " + userService.find(user.getId()));
-        System.out.println("다건 조회: " + userService.findAll().size() + "명");
+        System.out.println("다건 조회: " + userService.findAll());
         System.out.println();
 
         // User 3. 수정
-        System.out.println("===  JFC User 수정 테스트 ===");
+        System.out.println("===  JCF User 수정 테스트 ===");
         System.out.println("수정 전: " + userService.find(userTest.getId()));
-        userService.update(userTest.getId(), "유저1", "qwer12@dd.net", "11111");
+        userService.update(userTest.getId(), "JCF 테스트 유저 수정", "qwer12@dd.net", "11111");
         System.out.println("수정 후: " + userService.find(userTest.getId()));
         System.out.println();
 
          // User 4. 삭제
-        System.out.println("===  JFC User 삭제 테스트 ===");
+        System.out.println("===  JCF User 삭제 테스트 ===");
         System.out.println("삭제 전 : " + userService.findAll().size() + "명");
         userService.delete(userTest.getId());
         System.out.println("삭제 후 : " + userService.findAll().size() + "명");
@@ -56,55 +56,55 @@ public class JavaApplication {
         System.out.println();
 
         // Channel 1. 등록
-        Channel channel = channelService.create(ChannelType.PRIVATE, "비공개 채널1", "비공개 채널 예시1");
-        Channel channelTest = channelService.create(ChannelType.PRIVATE, "비공개 채널2", "비공개 채널 예시2");
-        channelService.create(ChannelType.PUBLIC, "공개 채널1", "공개 채널 예시1");
+        Channel channel = channelService.create(ChannelType.PRIVATE, "JCF 비공개 채널1", "비공개 채널 예시1");
+        Channel channelTest = channelService.create(ChannelType.PRIVATE, "JCF 테스트 채널", "비공개 채널 예시2");
+        channelService.create(ChannelType.PUBLIC, "JCF 공개 채널1", "공개 채널 예시1");
 
 
         // Channel 2. 조회
-        System.out.println("===  JFC Channel 조회 테스트 ===");
+        System.out.println("===  JCF Channel 조회 테스트 ===");
 
         System.out.println("단건 조회: " + channelService.find(channel.getId()));
-        System.out.println("다건 조회: " + channelService.findAll().size() + "개");
+        System.out.println("다건 조회: " + channelService.findAll());
         System.out.println();
 
         // Channel 3. 수정
-        System.out.println("===  JFC Channel 수정 테스트 ===");
+        System.out.println("===  JCF Channel 수정 테스트 ===");
 
         System.out.println("수정 전: " + channelService.find(channelTest.getId()));
-        channelService.update(channelTest.getId(), ChannelType.PUBLIC, "공개 채널a", "비공개 채널1 에서 공개 채널a로 수정됨");
+        channelService.update(channelTest.getId(), ChannelType.PUBLIC, "JCF 테스트 공개 채널", "비공개에서 공개 채널로 수정");
         System.out.println("수정 후: " + channelService.find(channelTest.getId()));
         System.out.println();
 
         // Channel 4. 삭제
-        System.out.println("===  JFC Channel 삭제 테스트 ===");
+        System.out.println("===  JCF Channel 삭제 테스트 ===");
         System.out.println("삭제 전: " + channelService.findAll().size() + "개");
         channelService.delete(channelTest.getId());
         System.out.println("삭제 후: " + channelService.findAll().size() + "개");
         System.out.println();
 
         // Message 1. 생성
-        System.out.println("===  JFC Message 생성 테스트 ===");
-        Message message = messageService.create("메시지1", channel.getId(), user.getId());
-        Message messageTest = messageService.create("메시지2", channel.getId(), user.getId());
-        messageService.create("메시지3", channel.getId(), user.getId());
+        System.out.println("===  JCF Message 생성 테스트 ===");
+        Message message = messageService.create("JCF 메시지1", channel.getId(), user.getId());
+        Message messageTest = messageService.create("JCF 테스트 메시지", channel.getId(), user.getId());
+        messageService.create("JCF 메시지2", channel.getId(), user.getId());
         System.out.println();
 
         // Message 2. 조회
-        System.out.println("===  JFC Message 조회 테스트 ===");
+        System.out.println("===  JCF Message 조회 테스트 ===");
         System.out.println("단건 조회: " + messageService.find(message.getId()));
-        System.out.println("다건 조회: " + messageService.findAll().size() + "개");
+        System.out.println("다건 조회: " + messageService.findAll());
         System.out.println();
 
         // Message 3. 수정
-        System.out.println("===  JFC Message 수정 테스트 ===");
+        System.out.println("===  JCF Message 수정 테스트 ===");
         System.out.println("수정 전: " + messageService.find(messageTest.getId()));
-        messageService.update(messageTest.getId(), "채널 변경", channel.getId());
+        messageService.update(messageTest.getId(), "JCF 테스트 메시지 수정", channel.getId());
         System.out.println("수정 후: " + messageService.find(messageTest.getId()));
         System.out.println();
 
         // Message 4. 삭제
-        System.out.println("===  JFC Message 수정 테스트 ===");
+        System.out.println("===  JCF Message 수정 테스트 ===");
         System.out.println("삭제 전: " + messageService.findAll().size() + "개");
         messageService.delete(messageTest.getId());
         System.out.println("삭제 후: " + messageService.findAll().size() + "개");
@@ -112,24 +112,24 @@ public class JavaApplication {
         System.out.println();
 
         // Message 검증 테스트
-        System.out.println("=== JFC Message 검증 테스트 ===");
+        System.out.println("=== JCF Message 검증 테스트 ===");
         messageService.create("등록되지 않은 사용자: ", channel.getId(), UUID.randomUUID());
         messageService.create("등록되지 않은 채널: ", UUID.randomUUID(), user.getId());
-        messageService.create("메시지 전달3", channel.getId(), user.getId());
+        messageService.create("JCF 메시지3", channel.getId(), user.getId());
         System.out.println("검증 조회: " + messageService.findAll().size() + "개");
         System.out.println();
 
         // File IO
 
         // File User 1. 생성
-        User fileUser = fileUserService.create("user1", "erer23@dede.com", "1234");
-        User fileUserTest = fileUserService.create("userTest", "csf6f@dede.com", "0000");
-        fileUserService.create("user2", "qqqq1111@dede.com", "1234");
+        User fileUser = fileUserService.create("File 유저1", "erer23@dede.com", "1234");
+        User fileUserTest = fileUserService.create("File 테스트 유저", "csf6f@dede.com", "0000");
+        fileUserService.create("File 유저2", "qqqq1111@dede.com", "1234");
 
         // File User 2. 조회
         System.out.println("=== FileIO User 조회 테스트 ===");
         System.out.println("단건 조회: " + fileUserService.find(fileUser.getId()));
-        System.out.println("다건 조회: " + fileUserService.findAll().size() + "명");
+        System.out.println("다건 조회: " + fileUserService.findAll());
         System.out.println();
 
         // File User 3. 삭제
@@ -143,27 +143,27 @@ public class JavaApplication {
         // File User 4. 수정
         System.out.println("=== FileIO User 수정 테스트 ===");
         System.out.println("수정 전: " + fileUserService.find(fileUser.getId()));
-        fileUserService.update(fileUser.getId(), "수정한이름", "modify12@ss.com", "mmmmmmm");
+        fileUserService.update(fileUser.getId(), "File 테스트 유저 수정", "modify12@ss.com", "mmmmmmm");
         System.out.println("수정 후: " + fileUserService.find(fileUser.getId()));
         System.out.println();
 
 
         // File Channel 1. 생성
-        Channel fileChannel = fileChannelService.create(ChannelType.PRIVATE, "비공개 채널1", "비공개 1채널입니다.");
-        Channel fileChannel2 = fileChannelService.create(ChannelType.PRIVATE, "비공개 채널2", "비공개 2채널입니다.");
-        Channel fileChannelTest = fileChannelService.create(ChannelType.PUBLIC, "공개 채널1", "공개 1채널입니다.");
+        Channel fileChannel = fileChannelService.create(ChannelType.PRIVATE, "File 비공개 채널1", "비공개 1채널입니다.");
+        Channel fileChannel2 = fileChannelService.create(ChannelType.PRIVATE, "File 비공개 채널2", "비공개 2채널입니다.");
+        Channel fileChannelTest = fileChannelService.create(ChannelType.PUBLIC, "File 테스트 채널", "테스트 채널입니다.");
 
 
         // File Channel 2. 조회
         System.out.println("=== FileIO Channel 조회 테스트 ===");
         System.out.println("단건 조회: " + fileChannelService.find(fileChannel.getId()));
-        System.out.println("다건 조회: " + fileChannelService.findAll().size() + "개");
+        System.out.println("다건 조회: " + fileChannelService.findAll());
         System.out.println();
 
         // File Channel 3. 수정
         System.out.println("=== FileIO Channel 수정 테스트 ===");
         System.out.println("수정 전: " + fileChannelService.find(fileChannelTest.getId()));
-        fileChannelService.update(fileChannelTest.getId(), ChannelType.PRIVATE, "비공개 채널 test", "공개에서 비공개 채널로 변환");
+        fileChannelService.update(fileChannelTest.getId(), ChannelType.PRIVATE, "File 테스트 채널 수정", "공개에서 비공개 채널로 수정");
         System.out.println("수정 후: " + fileChannelService.find(fileChannelTest.getId()));
         System.out.println();
 
@@ -177,22 +177,21 @@ public class JavaApplication {
 
         // File Message 1. 생성
         System.out.println("=== FileIO Message 생성 검증 테스트 ===");
-        Message fileMessage = fileMessageService.create("메시지 1 입력", fileChannel.getId(), fileUser.getId());
-        Message fileMessage2 = fileMessageService.create("메시지 2 입력", fileChannel2.getId(), fileUser.getId());
-        Message fileMessageTest = fileMessageService.create("메시지 test 입력", fileChannel2.getId(), fileUser.getId());
+        Message fileMessage = fileMessageService.create("File 메시지1", fileChannel.getId(), fileUser.getId());
+        fileMessageService.create("File 메시지2", fileChannel2.getId(), fileUser.getId());
+        Message fileMessageTest = fileMessageService.create("File 테스트 메시지", fileChannel2.getId(), fileUser.getId());
         System.out.println();
 
         // File Message 2. 조회
         System.out.println("=== FileIO Message 조회 테스트 ===");
         System.out.println("단건 조회: " + fileMessageService.find(fileMessage.getId()));
-        System.out.println("다건 조회: " + fileMessageService.findAll().size() + "개");
         System.out.println("다건 조회: " + fileMessageService.findAll());
         System.out.println();
 
         // File Message 3. 수정
         System.out.println("=== FileIO Message 수정 테스트 ===");
         System.out.println("수정 전: " + fileMessageService.find(fileMessageTest.getId()));
-        fileMessageService.update(fileMessageTest.getId(), "메시지 수정 테스트", fileChannel.getId());
+        fileMessageService.update(fileMessageTest.getId(), "File 테스트 메시지 수정", fileChannel.getId());
         System.out.println("수정 후: " + fileMessageService.find(fileMessageTest.getId()));
         System.out.println();
 
@@ -207,29 +206,56 @@ public class JavaApplication {
         // 레포지토리 저장 로직 구현
 
         // Repository User 1. 생성
-        User userRep = userService.create("유저a", "code12@sss.com", "aaaaa");
-        User userRep2 = userService.create("유저b", "code34@sss.com", "bbbbb");
-        User userRepTest = userService.create("테스트_유저", "test@sss.com", "ccccc");
+        User userRep = userService.create("JCF 저장소 유저1", "code12@sss.com", "aaaaa");
+        User userRep2 = userService.create("JCF 저장소 유저2", "code34@sss.com", "bbbbb");
+        User userRepTest = userService.create("JCF 저장소 테스트 유저", "test@sss.com", "ccccc");
 
         // Repository User 2. 조회
-        System.out.println("===  JFC User Repository 조회 테스트 ===");
+        System.out.println("===  JCF User Repository 조회 테스트 ===");
         System.out.println("단건 조회: " + userService.find(userRep.getId()));
         System.out.println("다건 조회: " + userService.findAll());
         System.out.println();
 
         // Repository User 3. 수정
-        System.out.println("===  JFC User Repository 수정 테스트 ===");
+        System.out.println("===  JCF User Repository 수정 테스트 ===");
         System.out.println("수정 전: " + userService.find(userRepTest.getId()));
-        userService.update(userRepTest.getId(), "수정_유저", "modTest@com", "modify");
+        userService.update(userRepTest.getId(), "JCF 저장소 테스트 유저 수정", "modTest@com", "modify");
         System.out.println("수정 후: " + userService.find(userRepTest.getId()));
         System.out.println();
 
         // Repository User 4. 삭제
-        System.out.println("===  JFC User Repository 수정 테스트 ===");
-        System.out.println("삭제 전: " + userService.findAll().size());
+        System.out.println("===  JCF User Repository 수정 테스트 ===");
+        System.out.println("삭제 전: " + userService.findAll().size() + "개");
         userService.delete(userRepTest.getId());
-        System.out.println("삭제한 메시지: " + userService.find(userRepTest.getId()));
-        System.out.println("삭제 후: " + userService.findAll().size());
+        System.out.println("삭제한 유저: " + userService.find(userRepTest.getId()));
+        System.out.println("삭제 후: " + userService.findAll().size() + "개");
+        System.out.println();
+
+        // Repository Channel 1. 생성
+        Channel channelRep = channelService.create(ChannelType.PRIVATE, "JCF 저장소 비공개 채널1", "비공개 1채널입니다.");
+        Channel channelRep2 = channelService.create(ChannelType.PUBLIC, "JCF 저장소 공개 채널1", "공개 1채널입니다.");
+        Channel channelRepTest = channelService.create(ChannelType.PUBLIC, "JCF 저장소 테스트 공개 채널", "공개 테스트 채널입니다.");
+        System.out.println();
+
+        // Repository Channel 2. 조회
+        System.out.println("===  JCF Channel Repository 조회 테스트 ===");
+        System.out.println("단건 조회: " + channelService.find(channelRep.getId()));
+        System.out.println("다건 조회: " + channelService.findAll());
+        System.out.println();
+
+        // Repository Channel 3. 수정
+        System.out.println("===  JCF Channel Repository 수정 테스트 ===");
+        System.out.println("수정 전: " + channelService.find(channelRepTest.getId()));
+        channelService.update(channelRepTest.getId(), ChannelType.PRIVATE, "JCF 저장소 테스트 채널 수정", "공개 테스트 채널에서 비공개로 수정");
+        System.out.println("수정 후: " + channelService.find(channelRepTest.getId()));
+        System.out.println();
+
+        // Repository Channel 4. 삭제
+        System.out.println("===  JCF Channel Repository 삭제 테스트 ===");
+        System.out.println("삭제 전: " + channelService.findAll().size() + "개");
+        channelService.delete(channelRepTest.getId());
+        System.out.println("삭제한 채널: " + channelService.find(channelRepTest.getId()));
+        System.out.println("삭제 후: " + channelService.findAll().size() + "개");
         System.out.println();
     }
 }
