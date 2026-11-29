@@ -14,7 +14,6 @@ public class JCFUserService implements UserService {
         this.jcfUserRepository = jcfUserRepository;
     }
 
-
     @Override
     public User create(String userName, String email, String password) {
 

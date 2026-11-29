@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
@@ -22,7 +23,7 @@ public class JavaApplication {
     public static void main(String[] args){
         JCFUserService userService = new JCFUserService(new JCFUserRepository());
         JCFChannelService channelService = new JCFChannelService(new JCFChannelRepository());
-        JCFMessageService messageService = new JCFMessageService(userService, channelService);
+        JCFMessageService messageService = new JCFMessageService(userService, channelService, new JCFMessageRepository());
 
         FileUserService fileUserService = new FileUserService();
         FileChannelService fileChannelService = new FileChannelService();
@@ -115,7 +116,7 @@ public class JavaApplication {
         System.out.println("=== JCF Message 검증 테스트 ===");
         messageService.create("등록되지 않은 사용자: ", channel.getId(), UUID.randomUUID());
         messageService.create("등록되지 않은 채널: ", UUID.randomUUID(), user.getId());
-        messageService.create("JCF 메시지3", channel.getId(), user.getId());
+        messageService.create("JCF 검증용 메시지", channel.getId(), user.getId());
         System.out.println("검증 조회: " + messageService.findAll().size() + "개");
         System.out.println();
 
@@ -256,6 +257,33 @@ public class JavaApplication {
         channelService.delete(channelRepTest.getId());
         System.out.println("삭제한 채널: " + channelService.find(channelRepTest.getId()));
         System.out.println("삭제 후: " + channelService.findAll().size() + "개");
+        System.out.println();
+
+        // Repository Message 1. 생성
+        Message messageRep = messageService.create("JCF 저장소 메시지1", channelRep.getId(), userRep.getId());
+        Message messageRep2 = messageService.create("JCF 저장소 메시지2", channelRep.getId(), userRep.getId());
+        Message messageRepTest = messageService.create("JCF 저장소 테스트 메시지", channelRep.getId(), userRep.getId());
+        System.out.println();
+
+        // Repository Message 2. 조회
+        System.out.println("===  JCF Message Repository 조회 테스트 ===");
+        System.out.println("단건 조회: " + messageService.find(messageRep.getId()));
+        System.out.println("다건 조회: " + messageService.findAll());
+        System.out.println();
+
+        // Repository Message 3. 수정
+        System.out.println("===  JCF Message Repository 수정 테스트 ===");
+        System.out.println("수정 전: " + messageService.find(messageRepTest.getId()));
+        messageService.update(messageRepTest.getId(), "JCF 저장소 테스트 메시지 수정", channelRep2.getId());
+        System.out.println("수정 후: " + messageService.find(messageRepTest.getId()));
+        System.out.println();
+
+        // Repository Message 4. 삭제
+        System.out.println("===  JCF Message Repository 삭제 테스트 ===");
+        System.out.println("삭제 전: " + messageService.findAll().size() + "개");
+        messageService.delete(messageRepTest.getId());
+        System.out.println("삭제한 채널: " + messageService.find(messageRepTest.getId()));
+        System.out.println("삭제 후: " + messageService.findAll().size() + "개");
         System.out.println();
     }
 }
