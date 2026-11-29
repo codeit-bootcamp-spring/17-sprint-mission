@@ -20,26 +20,9 @@ public class FileMessageService implements MessageService {
     FileChannelService fileChannelService;
     FileMessageRepository fileMessageRepository = new FileMessageRepository();
 
-    Path directory = Paths.get(System.getProperty("user.dir"), "data");
-
     public FileMessageService(FileUserService fileUserService, FileChannelService fileChannelService){
         this.fileUserService = fileUserService;
         this.fileChannelService = fileChannelService;
-        init (directory);
-    }
-
-    public static void init(Path directory){
-        if (!Files.exists(directory)){
-            try{
-                Files.createDirectories(directory);
-            } catch (IOException e){
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
-    public Path createFilePath(UUID userId){
-        return directory.resolve("MESSAGE-"+userId.toString().concat(".ser"));
     }
 
     @Override
@@ -52,7 +35,7 @@ public class FileMessageService implements MessageService {
                 throw new IllegalArgumentException();
             }
             Message message = new Message(content, channelId, authorId);
-            fileMessageRepository.save(createFilePath(message.getId()), message);
+            fileMessageRepository.save(message);
 
             return message;
         } catch (IllegalArgumentException e){
@@ -87,7 +70,7 @@ public class FileMessageService implements MessageService {
             message.setContent(content);
             message.setChannelId(channelId);
 
-            fileMessageRepository.save(createFilePath(message.getId()), message);
+            fileMessageRepository.save(message);
             return message;
 
         } catch (IllegalArgumentException e){

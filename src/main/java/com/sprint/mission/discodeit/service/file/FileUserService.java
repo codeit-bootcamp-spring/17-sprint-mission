@@ -16,26 +16,6 @@ public class FileUserService implements UserService{
 
     FileUserRepository fileUserRepository = new FileUserRepository();
 
-    Path directory = Paths.get(System.getProperty("user.dir"), "data");
-
-    public FileUserService(){
-        init (directory);
-    }
-
-    public static void init(Path directory){
-        if (!Files.exists(directory)){
-            try{
-                Files.createDirectories(directory);
-            } catch (IOException e){
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
-    public Path createFilePath(UUID userId){
-        return directory.resolve("USER-"+userId.toString().concat(".ser"));
-    }
-
     // CRUD
     @Override
     public User create(String userName, String email, String password) {

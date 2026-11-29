@@ -15,14 +15,14 @@ public class JCFMessageRepository implements MessageRepository {
     }
 
     @Override
-    public <T> void save(Path filePath, T data) {
-
-    }
-
-    @Override
     public Message save(Message message) {
         data.put(message.getId(), message);
         return message;
+    }
+
+    @Override
+    public boolean existsById(UUID messageId) {
+        return data.containsKey(messageId);
     }
 
     @Override
@@ -35,10 +35,6 @@ public class JCFMessageRepository implements MessageRepository {
         return new ArrayList<>(data.values());
     }
 
-    @Override
-    public boolean existsById(UUID messageId) {
-        return data.containsKey(messageId);
-    }
 
     @Override
     public void deleteById(UUID messageId) {

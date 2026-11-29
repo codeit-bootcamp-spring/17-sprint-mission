@@ -8,7 +8,6 @@ import java.util.UUID;
 
 public interface MessageRepository {
 
-    <T> void save(Path filePath, T data);
     Message save(Message message);
     Message findById(UUID messageId);
     List<Message> findAll();

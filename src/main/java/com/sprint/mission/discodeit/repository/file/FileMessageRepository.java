@@ -14,6 +14,21 @@ import java.util.UUID;
 public class FileMessageRepository implements MessageRepository {
 
     Path directory = Paths.get(System.getProperty("user.dir"), "data");
+
+    public FileMessageRepository(){
+        init(directory);
+    }
+
+    public static void init(Path directory){
+        if (!Files.exists(directory)){
+            try{
+                Files.createDirectories(directory);
+            } catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     public Path createFilePath(UUID messageId){
         return directory.resolve("MESSAGE-"+messageId.toString().concat(".ser"));
     }
@@ -48,19 +63,22 @@ public class FileMessageRepository implements MessageRepository {
 
     @Override
     public Message save(Message message) {
-        return null;
-    }
-
-    @Override
-    public <T> void save(Path filePath, T data) {
+        Path filePath = createFilePath(message.getId());
         try(
                 FileOutputStream fos = new FileOutputStream(filePath.toFile());
                 ObjectOutputStream oos = new ObjectOutputStream(fos);
         ){
-            oos.writeObject(data);
+            oos.writeObject(message);
         } catch (IOException e){
             throw new RuntimeException(e);
         }
+        return message;
+    }
+
+    @Override
+    public boolean existsById(UUID messageId) {
+        Path filePath = createFilePath(messageId);
+        return Files.exists(filePath);
     }
 
     @Override
@@ -77,7 +95,8 @@ public class FileMessageRepository implements MessageRepository {
             return (Message) ois.readObject();
 
         } catch (IOException | ClassNotFoundException e) {
-            throw new IllegalArgumentException("메시지 조회 실패: " + e.getMessage());
+            System.out.println("메시지 조회 실패: " + e.getMessage());
+            return null;
         }
     }
 
@@ -86,10 +105,7 @@ public class FileMessageRepository implements MessageRepository {
         return load(directory);
     }
 
-    @Override
-    public boolean existsById(UUID messageId) {
-        return false;
-    }
+
 
     @Override
     public void deleteById(UUID messageId) {

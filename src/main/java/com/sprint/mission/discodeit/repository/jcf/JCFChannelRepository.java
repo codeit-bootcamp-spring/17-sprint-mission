@@ -22,11 +22,6 @@ public class JCFChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public boolean existsById(UUID channelId) {
-        return data.containsKey(channelId);
-    }
-
-    @Override
     public Channel findById(UUID channelId) {
         return data.get(channelId);
     }
@@ -36,7 +31,10 @@ public class JCFChannelRepository implements ChannelRepository {
         return new ArrayList<>(data.values());
     }
 
-
+    @Override
+    public boolean existsById(UUID channelId) {
+        return data.containsKey(channelId);
+    }
 
     @Override
     public void deleteById(UUID channelId) {

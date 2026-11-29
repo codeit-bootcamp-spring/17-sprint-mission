@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
@@ -26,7 +27,16 @@ public class BasicUserService implements UserService {
 
     @Override
     public User find(UUID userId) {
-        return userRepository.findById(userId);
+        User user = userRepository.findById(userId);
+        try{
+            if (user == null){
+                throw new IllegalArgumentException();
+            }
+        } catch (IllegalArgumentException e){
+            System.out.println("사용자 조회 실패: "+e);
+            return null;
+        }
+        return user;
     }
 
     @Override

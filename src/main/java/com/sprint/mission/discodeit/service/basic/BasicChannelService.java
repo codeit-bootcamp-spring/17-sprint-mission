@@ -28,7 +28,16 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel find(UUID channelId) {
-        return channelRepository.findById(channelId);
+        Channel channel = channelRepository.findById(channelId);
+        try{
+            if (channel == null){
+                throw new IllegalArgumentException();
+            }
+        } catch (IllegalArgumentException e){
+            System.out.println("채널 조회 실패: "+e);
+            return null;
+        }
+        return channel;
     }
 
     @Override
