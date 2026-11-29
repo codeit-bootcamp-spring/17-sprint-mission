@@ -2,7 +2,9 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
+import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.MessageService;
 
 import java.util.List;
@@ -11,20 +13,20 @@ import java.util.UUID;
 public class BasicMessageService implements MessageService {
 
     MessageRepository messageRepository;
-    BasicChannelService basicChannelService;
-    BasicUserService basicUserService;
+    ChannelRepository channelRepository;
+    UserRepository userRepository;
 
-    public BasicMessageService(MessageRepository messageRepository, BasicChannelService basicChannelService,
-                               BasicUserService basicUserService){
+    public BasicMessageService(MessageRepository messageRepository, ChannelRepository channelRepository,
+                               UserRepository userRepository){
         this.messageRepository = messageRepository;
-        this.basicChannelService = basicChannelService;
-        this.basicUserService = basicUserService;
+        this.channelRepository = channelRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
     public Message create(String content, UUID channelId, UUID authorId) {
         try{
-            if (basicChannelService.find(channelId) == null || basicUserService.find(authorId) == null){
+            if (!(channelRepository.existsById(channelId) || userRepository.existsById(authorId))){
                 throw new IllegalArgumentException();
             }
         } catch (IllegalArgumentException e){
@@ -61,7 +63,7 @@ public class BasicMessageService implements MessageService {
     public Message update(UUID messageId, String content, UUID channelId) {
         Message message = find(messageId);
         try{
-            if (message == null || basicChannelService.find(channelId) == null){
+            if (message == null || !channelRepository.existsById(channelId)){
                 throw new IllegalArgumentException("메시지 수정 실패: " + messageId);
             }
         } catch (IllegalArgumentException e) {

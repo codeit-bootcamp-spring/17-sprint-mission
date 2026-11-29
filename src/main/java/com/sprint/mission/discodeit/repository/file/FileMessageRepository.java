@@ -95,7 +95,7 @@ public class FileMessageRepository implements MessageRepository {
             return (Message) ois.readObject();
 
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("메시지 조회 실패: " + e.getMessage());
+            System.out.println(" 조회 실패: " + e.getMessage());
             return null;
         }
     }
