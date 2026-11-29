@@ -329,5 +329,27 @@ public class JavaApplication {
         System.out.println("삭제한 채널: " + fileChannelService.find(fileChannelRepTest.getId()));
         System.out.println("삭제 후: " + fileChannelService.findAll().size() + "개");
         System.out.println();
+
+        Message fileMessageRep = fileMessageService.create("File 저장소 메시지1", fileChannelRep.getId(), fileUserRep.getId());
+        Message fileMessageRep2 = fileMessageService.create("File 저장소 메시지2", fileChannelRep.getId(), fileUserRep.getId());
+        Message fileMessageRepTest = fileMessageService.create("File 저장소 테스트 메시지", fileChannelRep.getId(), fileUserRep.getId());
+
+        System.out.println("===  File Message Repository 조회 테스트 ===");
+        System.out.println("단건 조회: " + fileMessageService.find(fileMessageRep.getId()));
+        System.out.println("다건 조회: " + fileMessageService.findAll());
+        System.out.println();
+
+        System.out.println("===  File Message Repository 수정 테스트 ===");
+        System.out.println("수정 전: " + fileMessageService.find(fileMessageRepTest.getId()));
+        fileMessageService.update(fileMessageRepTest.getId(), "File 저장소 테스트 메시지 수정", fileChannelRep2.getId());
+        System.out.println("수정 후: " + fileMessageService.find(fileMessageRepTest.getId()));
+        System.out.println();
+
+        System.out.println("===  File Message Repository 삭제 테스트 ===");
+        System.out.println("삭제 전: " + fileMessageService.findAll().size() + "개");
+        fileMessageService.delete(fileMessageRepTest.getId());
+        System.out.println("삭제한 채널: " + fileMessageService.find(fileMessageRepTest.getId()));
+        System.out.println("삭제 후: " + fileMessageService.findAll().size() + "개");
+        System.out.println();
     }
 }

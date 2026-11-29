@@ -14,7 +14,6 @@ import java.util.UUID;
 public class FileUserRepository implements UserRepository {
 
     Path directory = Paths.get(System.getProperty("user.dir"), "data");
-
     public Path createFilePath(UUID userId){
         return directory.resolve("USER-"+userId.toString().concat(".ser"));
     }

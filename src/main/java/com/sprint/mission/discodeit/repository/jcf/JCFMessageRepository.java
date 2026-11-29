@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.repository.jcf;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 
+import java.nio.file.Path;
 import java.util.*;
 
 public class JCFMessageRepository implements MessageRepository {
@@ -11,6 +12,11 @@ public class JCFMessageRepository implements MessageRepository {
 
     public JCFMessageRepository(){
         data = new HashMap<>();
+    }
+
+    @Override
+    public <T> void save(Path filePath, T data) {
+
     }
 
     @Override
