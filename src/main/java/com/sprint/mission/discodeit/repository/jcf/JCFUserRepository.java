@@ -15,14 +15,14 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public <T> void save(Path filePath, T data) {
-
-    }
-
-    @Override
     public User save(User user) {
         data.put(user.getId(), user);
         return user;
+    }
+
+    @Override
+    public boolean existsById(UUID userId) {
+        return data.containsKey(userId);
     }
 
     @Override
@@ -35,11 +35,7 @@ public class JCFUserRepository implements UserRepository {
         return new ArrayList<>(data.values());
     }
 
-    @Override
-    public boolean existsById(UUID userId) {
 
-        return data.containsKey(userId);
-    }
 
     @Override
     public void deleteById(UUID userId) {

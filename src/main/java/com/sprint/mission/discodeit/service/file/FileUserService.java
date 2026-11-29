@@ -40,7 +40,7 @@ public class FileUserService implements UserService{
     @Override
     public User create(String userName, String email, String password) {
         User user = new User(userName, email, password);
-        fileUserRepository.save(createFilePath(user.getId()), user);
+        fileUserRepository.save(user);
 
         return user;
     }
@@ -70,7 +70,7 @@ public class FileUserService implements UserService{
             user.setEmail(email);
             user.setPassword(password);
 
-            fileUserRepository.save(createFilePath(user.getId()), user);
+            fileUserRepository.save(user);
             return user;
 
         } catch (IllegalArgumentException e){

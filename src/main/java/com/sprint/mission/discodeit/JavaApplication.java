@@ -4,11 +4,12 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
 import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
-import com.sprint.mission.discodeit.service.ChannelService;
-import com.sprint.mission.discodeit.service.MessageService;
+import com.sprint.mission.discodeit.service.basic.BasicUserService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileMessageService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
@@ -28,6 +29,12 @@ public class JavaApplication {
         FileUserService fileUserService = new FileUserService();
         FileChannelService fileChannelService = new FileChannelService();
         FileMessageService fileMessageService = new FileMessageService(fileUserService, fileChannelService);
+
+        UserRepository jcfUserRepository = new JCFUserRepository();
+        UserRepository fileUserRepository = new FileUserRepository();
+        BasicUserService basicJCFUserService = new BasicUserService(jcfUserRepository);
+        BasicUserService basicFileUserService = new BasicUserService(fileUserRepository);
+
 
         //JCF Service
         // User 1. 등록
@@ -348,8 +355,28 @@ public class JavaApplication {
         System.out.println("===  File Message Repository 삭제 테스트 ===");
         System.out.println("삭제 전: " + fileMessageService.findAll().size() + "개");
         fileMessageService.delete(fileMessageRepTest.getId());
-        System.out.println("삭제한 채널: " + fileMessageService.find(fileMessageRepTest.getId()));
         System.out.println("삭제 후: " + fileMessageService.findAll().size() + "개");
         System.out.println();
+
+        // BasicUserService
+        System.out.println("=== Basic User ===");
+        User userJCF = basicJCFUserService.create("basicJFCUserService", "email", "password");
+        User userFile = basicFileUserService.create("basicFileUserService", "email", "password");
+
+        System.out.println("JCF 조회: "+basicJCFUserService.find(userJCF.getId()));
+        System.out.println("File 조회: "+basicFileUserService.find(userFile.getId()));
+        System.out.println();
+
+        basicJCFUserService.update(userJCF.getId(), "JCF 유저 수정", "JCF 유저 수정", "JCF 유저 수정");
+        System.out.println("userJCF"+basicJCFUserService.find(userJCF.getId()));
+        basicFileUserService.update(userFile.getId(), "File 유저 수정", "File 유저 수정", "File 유저 수정");
+        System.out.println("userFile"+basicFileUserService.find(userFile.getId()));
+        System.out.println();
+
+        basicJCFUserService.delete(userJCF.getId());
+        System.out.println("JCF 삭제 후: "+basicJCFUserService.findAll());
+        basicFileUserService.delete(userFile.getId());
+        System.out.println("File 삭제 후: "+basicFileUserService.findAll());
     }
+
 }

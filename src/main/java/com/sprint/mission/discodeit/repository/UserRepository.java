@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface UserRepository {
 
-    <T> void save(Path filePath, T data);
+    //<T> void save(Path filePath, T data);
     User save(User user);
     User findById(UUID userId);
     List<User> findAll();

@@ -14,6 +14,21 @@ import java.util.UUID;
 public class FileUserRepository implements UserRepository {
 
     Path directory = Paths.get(System.getProperty("user.dir"), "data");
+
+    public FileUserRepository(){
+        init(directory);
+    }
+
+    public static void init(Path directory){
+        if (!Files.exists(directory)){
+            try{
+                Files.createDirectories(directory);
+            } catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     public Path createFilePath(UUID userId){
         return directory.resolve("USER-"+userId.toString().concat(".ser"));
     }
@@ -48,21 +63,23 @@ public class FileUserRepository implements UserRepository {
 
     @Override
     public User save(User user) {
-        return null;
-    }
-
-    @Override
-    public <T> void save(Path filePath, T data) {
+        Path filePath = createFilePath(user.getId());
         try(
                 FileOutputStream fos = new FileOutputStream(filePath.toFile());
                 ObjectOutputStream oos = new ObjectOutputStream(fos);
         ){
-            oos.writeObject(data);
+            oos.writeObject(user);
         } catch (IOException e){
             throw new RuntimeException(e);
         }
+        return user;
     }
 
+    @Override
+    public boolean existsById(UUID userId) {
+        Path filePath = createFilePath(userId);
+        return Files.exists(filePath);
+    }
 
     @Override
     public User findById(UUID userId) {
@@ -79,7 +96,8 @@ public class FileUserRepository implements UserRepository {
             return (User) ois.readObject();
 
         } catch (IOException | ClassNotFoundException e) {
-            throw new IllegalArgumentException("사용자 조회 실패: " + e.getMessage());
+            System.out.println("사용자 조회 실패: " + e.getMessage());
+            return null;
         }
     }
 
@@ -88,10 +106,7 @@ public class FileUserRepository implements UserRepository {
         return load(directory);
     }
 
-    @Override
-    public boolean existsById(UUID userId) {
-        return false;
-    }
+
 
     @Override
     public void deleteById(UUID userId) {
