@@ -14,7 +14,7 @@ public class Message implements Serializable {
     // Message 만의 필드
     private String content;     // 내용
     private UUID channelId;     // 채널ID
-    private UUID authorId;      // 사용자ID
+    private UUID authorId;      // 회원ID
 
     public Message(String content, UUID channelId, UUID authorId) {
         this.id = UUID.randomUUID();                  // 겹치지 않는 id를 만듭니다.

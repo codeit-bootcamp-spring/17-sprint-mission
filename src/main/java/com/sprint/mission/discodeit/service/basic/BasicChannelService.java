@@ -23,7 +23,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel find(UUID channelId) {
-        return channelRepository.find(channelId);
+        return channelRepository.find(channelId)
+                .orElseThrow(() -> new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + channelId));
     }
 
     @Override

@@ -4,11 +4,9 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.util.FileUtils;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class FileChannelRepository implements ChannelRepository {
     // 채널 객체를 저장할 디렉터리 경로
@@ -17,42 +15,41 @@ public class FileChannelRepository implements ChannelRepository {
     public FileChannelRepository() {
         this.path = Paths.get(
                 System.getProperty("user.dir"),
-                "data",
-                "channels"
+                "file-data",
+                "channels.ser"
         );
-
-        FileUtils.init(path);
-    }
-
-    // 채널 ID에 해당하는 파일 경로 반환
-    private Path resolvePath(UUID channelId) {
-        return path.resolve(channelId + ".ser");
     }
 
     @Override
-    public Channel find(UUID channelId) {
-        Path filePath = resolvePath(channelId);
-        if (Files.notExists(filePath)) {
-            throw new IllegalArgumentException(
-                "존재하지 않는 채널입니다."
-            );
-        }
-        return FileUtils.loadOne(filePath);
+    public boolean exists(UUID channelId) {
+        Map<UUID, Channel> data = FileUtils.load(path);
+        return data.containsKey(channelId);
+    }
+
+    @Override
+    public Optional<Channel> find(UUID channelId) {
+        Map<UUID, Channel> data = FileUtils.load(path);
+        return Optional.ofNullable(data.get(channelId));
     }
 
     @Override
     public List<Channel> findAll() {
-        return FileUtils.load(path);
+        Map<UUID, Channel> data = FileUtils.load(path);
+        return new ArrayList<>(data.values());
     }
 
     @Override
     public Channel save(Channel channel) {
-        FileUtils.save(resolvePath(channel.getId()), channel);
+        Map<UUID, Channel> data = FileUtils.load(path);
+        data.put(channel.getId(), channel);
+        FileUtils.save(path, data);
         return channel;
     }
 
     @Override
     public void delete(UUID channelId) {
-        FileUtils.delete(resolvePath(channelId));
+        Map<UUID, Channel> data = FileUtils.load(path);
+        data.remove(channelId);
+        FileUtils.save(path, data);
     }
 }

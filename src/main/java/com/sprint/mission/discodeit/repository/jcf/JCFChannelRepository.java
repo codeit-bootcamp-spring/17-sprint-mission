@@ -14,12 +14,13 @@ public class JCFChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public Channel find(UUID channelId) {
-        Channel channel = data.get(channelId);
-        if (channel == null) {
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + channelId);
-        }
-        return channel;
+    public boolean exists(UUID channelId) {
+        return data.containsKey(channelId);
+    }
+
+    @Override
+    public Optional<Channel> find(UUID channelId) {
+        return Optional.ofNullable(data.get(channelId));
     }
 
     @Override

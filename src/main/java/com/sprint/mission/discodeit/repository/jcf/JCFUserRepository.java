@@ -14,12 +14,13 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public User find(UUID userId) {
-        User user = data.get(userId);
-        if (user == null) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
-        }
-        return user;
+    public boolean exists(UUID userId) {
+        return data.containsKey(userId);
+    }
+
+    @Override
+    public Optional<User> find(UUID userId) {
+        return Optional.ofNullable(data.get(userId));
     }
 
     @Override

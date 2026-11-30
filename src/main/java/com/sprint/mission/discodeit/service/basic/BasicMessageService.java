@@ -26,16 +26,21 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public Message create(String content, UUID channelId, UUID authorId) {
-        // 채널 및 사용자 유효성 검증
-        channelRepository.find(channelId);
-        userRepository.find(authorId);
+        // 채널 및 회원 유효성 검증
+        if (!channelRepository.exists(channelId)) {
+            throw new IllegalArgumentException("생성을 위한 채널 정보를 찾을 수 없습니다. id=" + channelId);
+        }
+        if (!userRepository.exists(authorId)) {
+            throw new IllegalArgumentException("생성을 위한 회원 정보를 찾을 수 없습니다. id=" + authorId);
+        }
         Message message = new Message(content, channelId, authorId);
         return messageRepository.save(message);
     }
 
     @Override
     public Message find(UUID messageId) {
-        return messageRepository.find(messageId);
+        return messageRepository.find(messageId)
+                .orElseThrow(() -> new IllegalArgumentException("메시지를 찾을 수 없습니다. id=" + messageId));
     }
 
     @Override

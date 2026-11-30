@@ -21,8 +21,9 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public User find(UUID channelId) {
-        return userRepository.find(channelId);
+    public User find(UUID userId) {
+        return userRepository.find(userId)
+                .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. id=" + userId));
     }
 
     @Override
@@ -32,7 +33,7 @@ public class BasicUserService implements UserService {
 
     @Override
     public User update(UUID userId, String username, String email, String password) {
-        User user = userRepository.find(userId); // 없으면 여기서 예외가 발생합니다.
+        User user = find(userId); // 없으면 여기서 예외가 발생합니다.
         user.update(username, email, password);
         return userRepository.save(user);
     }

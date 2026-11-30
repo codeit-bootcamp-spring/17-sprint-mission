@@ -12,7 +12,7 @@ public class User implements Serializable {
     private Long updatedAt;
 
     // User 만의 필드
-    private String username;    // 사용자 이름
+    private String username;    // 회원 이름
     private String email;       // 이메일
     private transient String password;    // 비밀번호
 

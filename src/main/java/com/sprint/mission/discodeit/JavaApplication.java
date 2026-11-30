@@ -31,7 +31,7 @@ public class JavaApplication {
         ChannelService channelService = new BasicChannelService(channelRepository);
         MessageService messageService = new BasicMessageService(messageRepository, channelRepository, userRepository);
 
-        // 1. 사용자 서비스 테스트
+        // 1. 회원 서비스 테스트
         printTitle("USER");
 
         // 1 - 1. 등록
@@ -76,11 +76,25 @@ public class JavaApplication {
         // 1 - 7. 예외 처리 테스트
         printStep(7, "예외 처리 테스트");
 
-        // 존재하지 않는 사용자 조회
+        // 존재하지 않는 회원 조회
         testException(
-                "존재하지 않는 사용자 조회",
+                "존재하지 않는 회원 조회",
                 IllegalArgumentException.class,
                 () -> userService.find(UUID.randomUUID())
+        );
+
+        // 존재하지 않는 회원 수정
+        testException(
+                "존재하지 않는 회원 정보 수정 시도",
+                IllegalArgumentException.class,
+                () -> userService.update(UUID.randomUUID(), "kangdev940TWO", "kangdev940TWO@gmail.com", "1q2w3e4r5t!!")
+        );
+
+        // 존재하지 않는 회원 삭제
+        testException(
+                "존재하지 않는 회원 정보 삭제 시도",
+                IllegalArgumentException.class,
+                () -> userService.delete(UUID.randomUUID())
         );
 
         printEnd("USER");
@@ -137,6 +151,20 @@ public class JavaApplication {
                 () -> channelService.find(UUID.randomUUID())
         );
 
+        // 존재하지 않는 채널 수정
+        testException(
+                "존재하지 않는 채널 정보 수정 시도",
+                IllegalArgumentException.class,
+                () -> channelService.update(UUID.randomUUID(), ChannelType.PRIVATE, "다락방", "다락방입니다.")
+        );
+
+        // 존재하지 않는 채널 삭제
+        testException(
+                "존재하지 않는 채널 정보 삭제 시도",
+                IllegalArgumentException.class,
+                () -> channelService.delete(UUID.randomUUID())
+        );
+
         printEnd("CHANNEL");
 
         // 3. 메시지 서비스 테스트
@@ -191,6 +219,20 @@ public class JavaApplication {
                 () -> messageService.find(UUID.randomUUID())
         );
 
+        // 존재하지 않는 메시지 수정
+        testException(
+                "존재하지 않는 메시지 정보 수정 시도",
+                IllegalArgumentException.class,
+                () -> messageService.update(UUID.randomUUID(), "내용 수정을 진행하겠습니다.")
+        );
+
+        // 존재하지 않는 메시지 삭제
+        testException(
+                "존재하지 않는 메시지 정보 삭제 시도",
+                IllegalArgumentException.class,
+                () -> messageService.delete(UUID.randomUUID())
+        );
+
         // 3 - 8. 도메인 관계 검증 테스트
         printStep(8, "도메인 관계 검증 테스트");
 
@@ -199,12 +241,12 @@ public class JavaApplication {
         UUID deletedUserId = modifyUser.getId();
         UUID deletedChannelId = modifyChannel.getId();
 
-        // 존재하지 않는 사용자로 메시지 등록
+        // 존재하지 않는 회원으로 메시지 등록
         testException(
-                "존재하지 않는 사용자로 메시지 등록",
+                "존재하지 않는 회원으로 메시지 등록",
                 IllegalArgumentException.class,
                 () -> messageService.create(
-                        "잘못된 사용자 테스트"
+                        "잘못된 회원 테스트"
                         , validChannelId
                         , UUID.randomUUID()
                 )
@@ -221,12 +263,12 @@ public class JavaApplication {
                 )
         );
 
-        // 삭제된 사용자로 메시지 등록
+        // 삭제된 회원으로 메시지 등록
         testException(
-                "삭제된 사용자로 메시지 등록",
+                "삭제된 회원으로 메시지 등록",
                 IllegalArgumentException.class,
                 () -> messageService.create(
-                        "삭제된 사용자 테스트"
+                        "삭제된 회원 테스트"
                         , validChannelId
                         , deletedUserId
                 )

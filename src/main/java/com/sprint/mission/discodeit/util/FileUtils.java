@@ -3,67 +3,33 @@ package com.sprint.mission.discodeit.util;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
-import java.util.stream.Stream;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class FileUtils {
-    // 디렉터리 초기화
-    public static void init(Path directory) {
-        try {
-            Files.createDirectories(directory);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     // 객체 저장 및 수정
-    public static <T extends Serializable> void save(Path filePath, T data) {
-        try (
-                FileOutputStream fos = new FileOutputStream(filePath.toFile());
-                ObjectOutputStream oos = new ObjectOutputStream(fos)
-        ) {
-            oos.writeObject(data);
+    public static <T extends Serializable> void save(Path filePath, Map<UUID, T> data) {
+        try {
+            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
+            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
+                out.writeObject(data);
+            }
         } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    // 단일 객체 조회
-    @SuppressWarnings("unchecked")
-    public static <T> T loadOne(Path filePath) {
-        try (
-                FileInputStream fis = new FileInputStream(filePath.toFile());
-                ObjectInputStream ois = new ObjectInputStream(fis)
-        ) {
-            return (T) ois.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
         }
     }
 
     // 전체 객체 조회
-    public static <T> List<T> load(Path directory) {
-        if (Files.notExists(directory)) {
-            return List.of();
+    @SuppressWarnings("unchecked")
+    public static <T> Map<UUID, T> load(Path filePath) {
+        if (Files.notExists(filePath)) {
+            return new HashMap<>();
         }
-
-        try (Stream<Path> paths = Files.list(directory)) {
-            return paths
-                    .filter(Files::isRegularFile)
-                    .filter(path -> path.toString().endsWith(".ser"))
-                    .map(path -> FileUtils.<T>loadOne(path))
-                    .toList();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    // 객체 파일 삭제
-    public static void delete(Path filePath) {
-        try {
-            Files.deleteIfExists(filePath);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
+            return (Map<UUID, T>) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }
     }
 }

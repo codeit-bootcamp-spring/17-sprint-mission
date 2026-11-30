@@ -14,12 +14,13 @@ public class JCFMessageRepository implements MessageRepository {
     }
 
     @Override
-    public Message find(UUID messageId) {
-        Message message = data.get(messageId);
-        if (message == null) {
-            throw new IllegalArgumentException("메시지를 찾을 수 없습니다. id=" + messageId);
-        }
-        return message;
+    public boolean exists(UUID messageId) {
+        return data.containsKey(messageId);
+    }
+
+    @Override
+    public Optional<Message> find(UUID messageId) {
+        return Optional.ofNullable(data.get(messageId));
     }
 
     @Override
