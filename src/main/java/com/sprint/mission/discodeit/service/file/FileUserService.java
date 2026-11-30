@@ -8,55 +8,42 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class FileUserService implements UserService{
 
     FileUserRepository fileUserRepository = new FileUserRepository();
 
+    // 비즈니스 로직
     // CRUD
     @Override
     public User create(String userName, String email, String password) {
         User user = new User(userName, email, password);
         fileUserRepository.save(user);
-
         return user;
     }
 
     @Override
     public User find(UUID userId) {
-        try{
-            return fileUserRepository.findById(userId);
-        } catch (IllegalArgumentException e){
-            return null;
-        }
+        return fileUserRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId));
     }
 
     @Override
     public List<User> findAll() {
-        return fileUserRepository.findAll();
+        return new ArrayList<>(fileUserRepository.load().values());
     }
 
     @Override
     public User update(UUID userId, String userName, String email, String password) {
-        try{
-            User user = find(userId);
-            if (user == null){
-                throw new IllegalArgumentException();
-            }
-            user.setUserName(userName);
-            user.setEmail(email);
-            user.setPassword(password);
-
-            fileUserRepository.save(user);
-            return user;
-
-        } catch (IllegalArgumentException e){
-            System.out.println("사용자 수정 실패: " + e.getMessage());
-            return null;
+        User user = find(userId);
+        if (user == null){
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
         }
+        user.update(userName, email, password);
+        fileUserRepository.save(user);
+
+        return user;
     }
 
     @Override

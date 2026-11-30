@@ -6,11 +6,12 @@ import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class BasicUserService implements UserService {
 
-    UserRepository userRepository;
+    final UserRepository userRepository;
 
     public BasicUserService(UserRepository userRepository){
         this.userRepository = userRepository;
@@ -20,23 +21,13 @@ public class BasicUserService implements UserService {
     @Override
     public User create(String userName, String email, String password) {
         User user = new User(userName, email, password);
-        userRepository.save(user);
-
-        return user;
+        return userRepository.save(user);
     }
 
     @Override
     public User find(UUID userId) {
-        User user = userRepository.findById(userId);
-        try{
-            if (user == null){
-                throw new IllegalArgumentException();
-            }
-        } catch (IllegalArgumentException e){
-            System.out.println("사용자 조회 실패: "+e);
-            return null;
-        }
-        return user;
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId));
     }
 
     @Override
