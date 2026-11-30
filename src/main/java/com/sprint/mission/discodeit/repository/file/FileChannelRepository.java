@@ -11,13 +11,8 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class FileChannelRepository implements ChannelRepository {
-    private static FileChannelRepository instance;
 
-    private FileChannelRepository() {
-    }
-
-    public static FileChannelRepository getInstance() {
-        return (instance == null) ? instance = new FileChannelRepository() : instance;
+    public FileChannelRepository() {
     }
 
     @Override

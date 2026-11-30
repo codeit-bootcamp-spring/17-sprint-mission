@@ -4,12 +4,6 @@ import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
-import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
-import com.sprint.mission.discodeit.repository.file.FileMessageRepository;
-import com.sprint.mission.discodeit.repository.file.FileUserRepository;
-import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
-import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
-import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.MessageService;
 
 import java.util.List;
@@ -19,22 +13,11 @@ public class BasicMessageService implements MessageService {
     private final MessageRepository messageRepository;
     private final ChannelRepository channelRepository;
     private final UserRepository userRepository;
-    private static BasicMessageService instance;
 
-    private BasicMessageService() {
-        messageRepository = FileMessageRepository.getInstance();
-        userRepository =    FileUserRepository.getInstance();
-        channelRepository = FileChannelRepository.getInstance();
-    }
-
-//    private BasicMessageService() {
-//        messageRepository = JCFMessageRepository.getInstance();
-//        userRepository = JCFUserRepository.getInstance();
-//        channelRepository = JCFChannelRepository.getInstance();
-//    }
-
-    public static BasicMessageService getInstance() {
-        return (instance == null) ? instance = new BasicMessageService() : instance;
+    public BasicMessageService(MessageRepository messageRepository, ChannelRepository channelRepository, UserRepository userRepository) {
+        this.messageRepository = messageRepository;
+        this.channelRepository = channelRepository;
+        this.userRepository = userRepository;
     }
 
     @Override

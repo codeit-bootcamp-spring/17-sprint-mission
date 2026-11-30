@@ -2,7 +2,6 @@ package com.sprint.mission.discodeit.service.file;
 
 import com.sprint.mission.discodeit.config.SerializedFileStore;
 import com.sprint.mission.discodeit.entity.Message;
-import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -17,17 +16,12 @@ public class FileMessageService implements MessageService {
     private static final String DIRECTORY_NAME = "messages";
     private static final String PRE_FIX = "message_";
     private static final String POST_FIX = ".ser";
-    private static FileMessageService instance;
     private final ChannelService channelService;
     private final UserService userService;
 
-    private FileMessageService() {
-        channelService = FileChannelService.getInstance();
-        userService = FileUserService.getInstance();
-    }
-
-    public static FileMessageService getInstance() {
-        return (instance == null) ? instance = new FileMessageService() : instance;
+    public FileMessageService(ChannelService channelService, UserService userService) {
+        this.channelService = channelService;
+        this.userService = userService;
     }
 
     /// / MessageService Interface Override (CRUD)

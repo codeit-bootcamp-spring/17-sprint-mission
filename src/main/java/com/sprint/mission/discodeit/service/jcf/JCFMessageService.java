@@ -14,13 +14,13 @@ public class JCFMessageService implements MessageService {
     private final ChannelService channelService;
     private final UserService userService;
 
-    private JCFMessageService() {
-        channelService = JCFChannelService.getInstance();
-        userService = JCFUserService.getInstance();
+    private JCFMessageService(ChannelService channelService, UserService userService) {
+        this.channelService = channelService;
+        this.userService = userService;
     }
 
-    public static JCFMessageService getInstance() {
-        return (instance == null) ? instance = new JCFMessageService() : instance;
+    public static JCFMessageService getInstance(ChannelService channelService, UserService userService) {
+        return (instance == null) ? instance = new JCFMessageService(channelService, userService) : instance;
     }
 
     /// MessageService Interface Override (CRUD)

@@ -2,8 +2,6 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
-import com.sprint.mission.discodeit.repository.file.FileUserRepository;
-import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 
 import java.util.List;
@@ -12,18 +10,8 @@ import java.util.UUID;
 public class BasicUserService implements UserService {
     private final UserRepository userRepository;
 
-    private static BasicUserService instance;
-
-    private BasicUserService() {
-        userRepository = FileUserRepository.getInstance();
-    }
-
-//    private BasicUserService() {
-//        userRepository = JCFUserRepository.getInstance();
-//    }
-
-    public static BasicUserService getInstance() {
-        return (instance == null) ? instance = new BasicUserService() : instance;
+    public BasicUserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     @Override

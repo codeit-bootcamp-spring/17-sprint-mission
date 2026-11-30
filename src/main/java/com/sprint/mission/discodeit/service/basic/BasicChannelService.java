@@ -2,8 +2,6 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
-import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
-import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 
 import java.util.List;
@@ -12,18 +10,8 @@ import java.util.UUID;
 public class BasicChannelService implements ChannelService {
     private final ChannelRepository channelRepository;
 
-    private static BasicChannelService instance;
-
-    private BasicChannelService() {
-        channelRepository = FileChannelRepository.getInstance();
-    }
-
-//    private BasicChannelService() {
-//        channelRepository = JCFChannelRepository.getInstance();
-//    }
-
-    public static BasicChannelService getInstance() {
-        return (instance == null) ? instance = new BasicChannelService() : instance;
+    public BasicChannelService(ChannelRepository channelRepository) {
+        this.channelRepository = channelRepository;
     }
 
     @Override

@@ -3,6 +3,15 @@ package com.sprint.mission.discodeit;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
+import com.sprint.mission.discodeit.repository.MessageRepository;
+import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
+import com.sprint.mission.discodeit.repository.file.FileMessageRepository;
+import com.sprint.mission.discodeit.repository.file.FileUserRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -17,15 +26,14 @@ import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
 import javax.swing.*;
-import java.io.Serializable;
 import java.util.*;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 enum TestServiceType {
     JCF,
     FILE,
-    BASIC,
+    BASIC_JCF,
+    BASIC_FILE,
 }
 
 class TestRunner {
@@ -34,21 +42,38 @@ class TestRunner {
         UserService userService = null;
         MessageService messageService = null;
         switch (type) {
-            case JCF:
+            case JCF: {
                 channelService = JCFChannelService.getInstance();
                 userService = JCFUserService.getInstance();
-                messageService = JCFMessageService.getInstance();
+                messageService = JCFMessageService.getInstance(channelService, userService);
                 break;
-            case FILE:
-                channelService = FileChannelService.getInstance();
-                userService = FileUserService.getInstance();
-                messageService = FileMessageService.getInstance();
+            }
+            case FILE: {
+                channelService = new FileChannelService();
+                userService = new FileUserService();
+                messageService = new FileMessageService(channelService, userService);
                 break;
-            case BASIC:
-                channelService = BasicChannelService.getInstance();
-                userService = BasicUserService.getInstance();
-                messageService = BasicMessageService.getInstance();
+            }
+            case BASIC_JCF: {
+                ChannelRepository channelRepository = JCFChannelRepository.getInstance();
+                UserRepository userRepository = JCFUserRepository.getInstance();
+                MessageRepository messageRepository = JCFMessageRepository.getInstance();
+
+                channelService = new BasicChannelService(channelRepository);
+                userService = new BasicUserService(userRepository);
+                messageService = new BasicMessageService(messageRepository, channelRepository, userRepository);
                 break;
+            }
+            case BASIC_FILE: {
+                ChannelRepository channelRepository = new FileChannelRepository();
+                UserRepository userRepository = new FileUserRepository();
+                MessageRepository messageRepository = new FileMessageRepository();
+
+                channelService = new BasicChannelService(channelRepository);
+                userService = new BasicUserService(userRepository);
+                messageService = new BasicMessageService(messageRepository, channelRepository, userRepository);
+                break;
+            }
         }
 
         new ChannelTest(channelService).run();
