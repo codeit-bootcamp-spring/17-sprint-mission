@@ -60,7 +60,7 @@ public class JavaApplication {
 
         //Message
         System.out.println("===== [Message] =====");
-        MessageService messageService = new JCFMessageService();
+        MessageService messageService = new JCFMessageService(userService, channelService);
 
         //create 순서: authorId, channelId, content
         Message message1 = messageService.create(alice.getId(), channel1.getId(), "안녕하세요!");
