@@ -21,7 +21,7 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel read(UUID id) {
+    public Channel find(UUID id) {
         Channel channel = data.get(id);
         if (channel == null) {
             throw new IllegalArgumentException("채널을 찾을 수 없습니다." + id);
@@ -30,13 +30,13 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public List<Channel> readAll() {
+    public List<Channel> findAll() {
         return new ArrayList<>(data.values());
     }
 
     @Override
     public Channel update(UUID id, String name, String description) {
-        Channel channel = read(id);
+        Channel channel = find(id);
         channel.update(name, description);
         return channel;
     }

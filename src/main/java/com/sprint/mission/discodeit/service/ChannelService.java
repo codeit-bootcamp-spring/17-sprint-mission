@@ -8,8 +8,8 @@ import java.util.UUID;
 
 public interface ChannelService {
     Channel create(ChannelType type, String name, String description);
-    Channel read(UUID id);
-    List<Channel> readAll();
+    Channel find(UUID id);
+    List<Channel> findAll();
     Channel update(UUID id, String name, String description);
     void delete(UUID id);
 }
