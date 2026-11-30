@@ -15,12 +15,10 @@ public class FileUserService implements UserService{
     FileUserRepository fileUserRepository = new FileUserRepository();
 
     // 비즈니스 로직
-    // CRUD
     @Override
     public User create(String userName, String email, String password) {
         User user = new User(userName, email, password);
-        fileUserRepository.save(user);
-        return user;
+        return fileUserRepository.save(user);
     }
 
     @Override

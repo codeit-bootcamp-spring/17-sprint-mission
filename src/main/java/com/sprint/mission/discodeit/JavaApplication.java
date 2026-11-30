@@ -34,30 +34,32 @@ public class JavaApplication {
         // Repository 초기화
         UserRepository jcfUserRepository = new JCFUserRepository();
         UserRepository fileUserRepository = new FileUserRepository();
-////        ChannelRepository channelRepository = new JCFChannelRepository();
-////        MessageRepository messageRepository = new JCFMessageRepository();
-////
+        ChannelRepository jcfChannelRepository = new JCFChannelRepository();
+        ChannelRepository fileChannelRepository = new FileChannelRepository();
+        //MessageRepository messageRepository = new JCFMessageRepository();
+
 // 서비스 초기화
         UserService jcfUserService = new BasicUserService(jcfUserRepository);
         UserService fileUserService = new BasicUserService(fileUserRepository);
-////        ChannelService channelService = new BasicChannelService(channelRepository);
-////        MessageService messageService = new BasicMessageService(messageRepository, channelRepository, userRepository);
-////
+        ChannelService jcfChannelService = new BasicChannelService(jcfChannelRepository);
+        ChannelService fileChannelService = new BasicChannelService(fileChannelRepository);
+        //MessageService messageService = new BasicMessageService(messageRepository, channelRepository, userRepository);
+
 ////        // 셋업
 ////        User user = setupUser(userService);
 ////        Channel channel = setupChannel(channelService);
 ////        // 테스트
 ////        messageCreateTest(messageService, channel, user);
 
-        User woody = jcfUserService.create("woody", "woody@codeit.com", "woody1234");
-        User buzz = fileUserService.create("buzz", "buzz@codeit.com", "buzz1234");
+        Channel woody = jcfChannelService.create(ChannelType.PRIVATE, "woodyChannel", "woody@codeit.com" );
+        Channel buzz = fileChannelService.create(ChannelType.PUBLIC, "buzzChannel", "buzz@codeit.com");
 
         try{
-            jcfUserService.delete(woody.getId());
-            fileUserService.delete(buzz.getId());
+            jcfChannelService.update(woody.getId(), ChannelType.PUBLIC, "woodyChannel", "woody@codeit.com");
+            fileChannelService.update(buzz.getId(), ChannelType.PRIVATE, "woodyChannel", "woody@codeit.com");
 
-            System.out.println(jcfUserService.find(woody.getId()));
-            System.out.println(fileUserService.find(buzz.getId()));
+            System.out.println(jcfChannelService.find(woody.getId()));
+            System.out.println(fileChannelService.find(buzz.getId()));
         } catch (IllegalArgumentException e){
             System.out.println(e.getMessage());
         }

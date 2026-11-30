@@ -2,9 +2,7 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
-import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
-import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 
 import java.util.List;
@@ -21,23 +19,15 @@ public class BasicChannelService implements ChannelService {
     @Override
     public Channel create(ChannelType channelType, String channelName, String channelDesc) {
         Channel channel = new Channel(channelType, channelName, channelDesc);
-        channelRepository.save(channel);
 
-        return channel;
+        return channelRepository.save(channel);
     }
 
     @Override
     public Channel find(UUID channelId) {
-        Channel channel = channelRepository.findById(channelId);
-        try{
-            if (channel == null){
-                throw new IllegalArgumentException();
-            }
-        } catch (IllegalArgumentException e){
-            System.out.println("채널 조회 실패: "+e);
-            return null;
-        }
-        return channel;
+        return channelRepository.findById(channelId)
+                .orElseThrow(() -> new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + channelId));
+
     }
 
     @Override
@@ -47,15 +37,13 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel update(UUID channelId, ChannelType channelType, String channelName, String channelDesc) {
-
         Channel channel = find(channelId);
 
         try{
             if (channel == null){
                 throw new IllegalArgumentException("채널 조회 실패: " + channelId);
             }
-
-        } catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
             return null;
         }

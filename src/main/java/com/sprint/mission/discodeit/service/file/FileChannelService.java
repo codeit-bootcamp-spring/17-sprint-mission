@@ -9,6 +9,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,46 +17,20 @@ public class FileChannelService implements ChannelService {
 
     FileChannelRepository fileChannelRepository = new FileChannelRepository();
 
-    Path directory = Paths.get(System.getProperty("user.dir"), "data");
-
-    public FileChannelService(){
-        init(directory);
-    }
-
-    public static void init(Path directory){
-        if (!Files.exists(directory)){
-            try{
-                Files.createDirectories(directory);
-            } catch (IOException e){
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
-    public Path createFilePath(UUID channelId){
-        return directory.resolve("CHANNEL-"+channelId.toString().concat(".ser"));
-    }
-
     @Override
     public Channel create(ChannelType channelType, String channelName, String channelDesc) {
         Channel channel = new Channel(channelType, channelName, channelDesc);
-        fileChannelRepository.save(channel);
-
-        return channel;
+        return fileChannelRepository.save(channel);
     }
 
     @Override
     public Channel find(UUID channelId) {
-        try{
-            return fileChannelRepository.findById(channelId);
-        } catch (IllegalArgumentException e){
-            return null;
-        }
+        return fileChannelRepository.findById(channelId)
+                .orElseThrow(() -> new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + channelId));
     }
-
     @Override
     public List<Channel> findAll() {
-        return fileChannelRepository.findAll();
+        return new ArrayList<>(fileChannelRepository.load().values());
     }
 
     @Override

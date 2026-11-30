@@ -41,7 +41,6 @@ public class JCFUserService implements UserService {
 
     @Override
     public User update(UUID userId, String userName, String email, String password) {
-
         User user = find(userId);
         try{
             if (user == null)

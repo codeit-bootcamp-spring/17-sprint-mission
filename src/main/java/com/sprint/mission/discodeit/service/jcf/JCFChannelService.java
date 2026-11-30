@@ -11,15 +11,11 @@ public class JCFChannelService implements ChannelService {
 
     JCFChannelRepository jcfChannelRepository;
 
-    public JCFChannelService(JCFChannelRepository jcfChannelRepository){
-        this.jcfChannelRepository = jcfChannelRepository;
-    }
-
     @Override
     public Channel create(ChannelType channelType, String channelName, String channelDesc) {
 
         Channel channel = new Channel(channelType, channelName, channelDesc);
-        jcfChannelRepository.save(channel);
+        jcfChannelRepository.data.put(channel.getId(), channel);
 
         return channel;
     }
@@ -27,42 +23,46 @@ public class JCFChannelService implements ChannelService {
     @Override
     public Channel find(UUID channelId) {
 
-        if (!jcfChannelRepository.existsById(channelId)) {
+        Channel channel = jcfChannelRepository.data.get(channelId);
+        try{
+            if (channel == null){
+                throw new IllegalArgumentException();
+            }
+        } catch (IllegalArgumentException e) {
             System.out.println("채널 조회 실패: id=" + channelId);
-            return null;
         }
-        Channel channel = jcfChannelRepository.findById(channelId);
-
         return channel;
     }
 
     @Override
     public List<Channel> findAll() {
-        return jcfChannelRepository.findAll();
+        return new ArrayList<>(jcfChannelRepository.data.values());
     }
 
     @Override
     public Channel update(UUID channelId, ChannelType channelType, String channelName, String channelDesc) {
-        if (!jcfChannelRepository.existsById(channelId)){
-            System.out.println("채널 수정 실패: id=" + channelId);
-            return null;
-        }
         Channel channel = find(channelId);
-        channel.setChannelType(channelType);
-        channel.setChannelName(channelName);
-        channel.setChannelDesc(channelDesc);
-        channel = jcfChannelRepository.save(channel);
-
+        try{
+            if (channel == null)
+                throw new IllegalArgumentException();
+            channel.update(channelType, channelName, channelDesc);
+        } catch (IllegalArgumentException e){
+            System.out.println("채널 수정 실패: id=" + channelId);
+        }
         return channel;
     }
 
     @Override
     public void delete(UUID channelId) {
-
-        if (!jcfChannelRepository.existsById(channelId)){
-            System.out.println("채널 삭제 실패: id=" + channelId);
-            return;
+        Channel channel = jcfChannelRepository.data.get(channelId);
+        try{
+            if (!jcfChannelRepository.data.containsKey(channelId)){
+                throw new IllegalArgumentException();
+            }
         }
-        jcfChannelRepository.deleteById(channelId);
+        catch (IllegalArgumentException e){
+            System.out.println("채널 삭제 실패: id=" + channelId);
+        }
+        jcfChannelRepository.data.remove(channelId);
     }
 }
