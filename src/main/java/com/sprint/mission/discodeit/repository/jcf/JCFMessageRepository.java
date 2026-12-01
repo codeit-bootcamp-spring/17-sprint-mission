@@ -10,7 +10,7 @@ public class JCFMessageRepository implements MessageRepository {
 
     @Override public Message save(Message message) {data.put(message.getId(), message); return message;}
     @Override public Optional<Message> findById(UUID id) {return Optional.ofNullable(data.get(id));}
-    @Override public List<Message> fineAll() { return new ArrayList<>(data.values());}
+    @Override public List<Message> findAll() { return new ArrayList<>(data.values());}
     @Override public boolean existsById(UUID id){ return data.containsKey(id);}
     @Override public void deleteById(UUID id){data.remove(id);}
 

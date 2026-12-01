@@ -12,7 +12,7 @@ public class JCFUserRepository implements UserRepository {
 
     @Override public User save(User user) {data.put(user.getId(), user); return user;}
     @Override public Optional<User> findById(UUID id) {return Optional.ofNullable(data.get(id));}
-    @Override public List<User> fineAll() { return new ArrayList<>(data.values());}
+    @Override public List<User> findAll() { return new ArrayList<>(data.values());}
     @Override public boolean existsById(UUID id){ return data.containsKey(id);}
     @Override public void deleteById(UUID id){data.remove(id);}
 

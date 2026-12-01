@@ -42,7 +42,7 @@ public class FileMessageRepository implements MessageRepository {
         Message message = data.get(id);
         return Optional.ofNullable(message);
     }
-    @Override public List<Message> fineAll(){
+    @Override public List<Message> findAll(){
         return new ArrayList<>(load().values());
     }
     @Override public boolean existsById(UUID id){

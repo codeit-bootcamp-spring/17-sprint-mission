@@ -48,7 +48,7 @@ public class FileUserRepository implements UserRepository {
         User user = data.get(id);
         return Optional.ofNullable(user);
     }
-    @Override public List<User> fineAll(){
+    @Override public List<User> findAll(){
         return new ArrayList<>(load().values());
     }
     @Override public boolean existsById(UUID id){

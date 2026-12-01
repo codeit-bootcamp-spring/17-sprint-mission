@@ -41,7 +41,7 @@ public class FileChannelRepository implements ChannelRepository {
         Channel channel = data.get(id);
         return Optional.ofNullable(channel);
     }
-    @Override public List<Channel> fineAll(){
+    @Override public List<Channel> findAll(){
         return new ArrayList<>(load().values());
     }
     @Override public boolean existsById(UUID id){
