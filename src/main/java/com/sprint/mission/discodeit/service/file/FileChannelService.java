@@ -2,13 +2,11 @@ package com.sprint.mission.discodeit.service.file;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
+import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -35,22 +33,14 @@ public class FileChannelService implements ChannelService {
 
     @Override
     public Channel update(UUID channelId, ChannelType channelType, String channelName, String channelDesc) {
-        try{
-            Channel channel = find(channelId);
-            if (channel == null){
-                throw new IllegalArgumentException();
-            }
-            channel.setChannelType(channelType);
-            channel.setChannelName(channelName);
-            channel.setChannelDesc(channelDesc);
-
-            fileChannelRepository.save(channel);
-            return channel;
-
-        } catch (IllegalArgumentException e){
-            System.out.println("채널 수정 실패: " + e.getMessage());
-            return null;
+        Channel channel = find(channelId);
+        if (channel == null){
+            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + channelId);
         }
+        channel.update(channelType, channelName, channelDesc);
+        fileChannelRepository.save(channel);
+
+        return channel;
     }
 
     @Override

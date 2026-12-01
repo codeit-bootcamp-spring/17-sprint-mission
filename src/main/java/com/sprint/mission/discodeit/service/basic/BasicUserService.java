@@ -38,20 +38,8 @@ public class BasicUserService implements UserService {
     @Override
     public User update(UUID userId, String userName, String email, String password) {
         User user = find(userId);
-        try{
-            if (user == null){
-                throw new IllegalArgumentException("사용자 조회 실패: " + userId);
-            }
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-        user.setUserName(userName);
-        user.setEmail(email);
-        user.setPassword(password);
-
-        userRepository.save(user);
-        return user;
+        user.update(userName, email, password);
+        return userRepository.save(user);
     }
 
     @Override

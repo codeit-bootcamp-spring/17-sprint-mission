@@ -8,11 +8,7 @@ import java.util.*;
 
 public class JCFMessageRepository implements MessageRepository {
 
-    public final Map<UUID, Message> data;
-
-    public JCFMessageRepository(){
-        data = new HashMap<>();
-    }
+    public final Map<UUID, Message> data = new HashMap<>();
 
     @Override
     public Message save(Message message) {
@@ -26,8 +22,8 @@ public class JCFMessageRepository implements MessageRepository {
     }
 
     @Override
-    public Message findById(UUID messageId) {
-        return data.get(messageId);
+    public Optional<Message> findById(UUID messageId) {
+        return Optional.ofNullable(data.get(messageId));
     }
 
     @Override

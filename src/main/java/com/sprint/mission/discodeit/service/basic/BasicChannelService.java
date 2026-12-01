@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
+import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 
@@ -38,21 +39,8 @@ public class BasicChannelService implements ChannelService {
     @Override
     public Channel update(UUID channelId, ChannelType channelType, String channelName, String channelDesc) {
         Channel channel = find(channelId);
-
-        try{
-            if (channel == null){
-                throw new IllegalArgumentException("채널 조회 실패: " + channelId);
-            }
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-        channel.setChannelType(channelType);
-        channel.setChannelName(channelName);
-        channel.setChannelDesc(channelDesc);
-
-        channelRepository.save(channel);
-        return channel;
+        channel.update(channelType, channelName, channelDesc);
+        return channelRepository.save(channel);
     }
 
     @Override

@@ -31,38 +31,47 @@ import java.util.UUID;
 public class JavaApplication {
 
     public static void main(String[] args){
-        // Repository 초기화
+        // User Repository 초기화
         UserRepository jcfUserRepository = new JCFUserRepository();
         UserRepository fileUserRepository = new FileUserRepository();
-        ChannelRepository jcfChannelRepository = new JCFChannelRepository();
-        ChannelRepository fileChannelRepository = new FileChannelRepository();
-        //MessageRepository messageRepository = new JCFMessageRepository();
-
-// 서비스 초기화
+        // User 서비스 초기화
         UserService jcfUserService = new BasicUserService(jcfUserRepository);
         UserService fileUserService = new BasicUserService(fileUserRepository);
+
+        // Channel Repository 초기화
+        ChannelRepository jcfChannelRepository = new JCFChannelRepository();
+        ChannelRepository fileChannelRepository = new FileChannelRepository();
+        // Channel 서비스 초기화
         ChannelService jcfChannelService = new BasicChannelService(jcfChannelRepository);
         ChannelService fileChannelService = new BasicChannelService(fileChannelRepository);
-        //MessageService messageService = new BasicMessageService(messageRepository, channelRepository, userRepository);
 
-////        // 셋업
-////        User user = setupUser(userService);
-////        Channel channel = setupChannel(channelService);
-////        // 테스트
-////        messageCreateTest(messageService, channel, user);
+        // Message Repository 초기화
+        MessageRepository jcfMessageRepository = new JCFMessageRepository();
+        MessageRepository fileMessageRepository = new FileMessageRepository();
+        // Message 서비스 초기화
+        MessageService jcfMessageService = new BasicMessageService(jcfMessageRepository, jcfChannelRepository, jcfUserRepository);
+        MessageService fileMessageService = new BasicMessageService(fileMessageRepository, fileChannelRepository, fileUserRepository);
 
-        Channel woody = jcfChannelService.create(ChannelType.PRIVATE, "woodyChannel", "woody@codeit.com" );
-        Channel buzz = fileChannelService.create(ChannelType.PUBLIC, "buzzChannel", "buzz@codeit.com");
+//        // 셋업
+//        User user = setupUser(userService);
+//        Channel channel = setupChannel(channelService);
+//        // 테스트
+//        messageCreateTest(messageService, channel, user);
 
-        try{
-            jcfChannelService.update(woody.getId(), ChannelType.PUBLIC, "woodyChannel", "woody@codeit.com");
-            fileChannelService.update(buzz.getId(), ChannelType.PRIVATE, "woodyChannel", "woody@codeit.com");
+        User woodyUser = jcfUserService.create("woody", "woody@codeit.com", "1234");
+        User buzzUser = fileUserService.create("buzz", "buzz@codeit.com", "1234");
 
-            System.out.println(jcfChannelService.find(woody.getId()));
-            System.out.println(fileChannelService.find(buzz.getId()));
-        } catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
+        Channel woodyChannel = jcfChannelService.create(ChannelType.PRIVATE, "woodyChannel", "woody!");
+        Channel buzzChannel = fileChannelService.create(ChannelType.PRIVATE, "woodyChannel", "woody!");
+
+        Message woodyMessage = jcfMessageService.create("woodyMessage", woodyChannel.getId(), woodyUser.getId());
+        Message buzzMessage = fileMessageService.create("buzzMessage", buzzChannel.getId(), buzzUser.getId());
+
+        jcfMessageService.update(woodyMessage.getId(), "woodyMessage2", woodyChannel.getId());
+        fileMessageService.update(buzzMessage.getId(), "buzzMessage2", buzzChannel.getId());
+        System.out.println(jcfUserService.findAll());
+        System.out.println(fileUserService.findAll());
+
 
 
     }
