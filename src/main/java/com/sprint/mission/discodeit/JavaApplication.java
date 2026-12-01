@@ -62,16 +62,20 @@ public class JavaApplication {
         MessageService fileMessageService = new BasicMessageService(fileMessageRepository, fileChannelRepository, fileUserRepository);
 
         // JCF 셋업
-        User userJCF = setupUser(jcfUserService);
-        Channel channelJCF = setupChannel(jcfChannelService);
-        // JCF 테스트
-        messageCreateTest(jcfMessageService, channelJCF, userJCF);
+        try{
+            User userJCF = setupUser(jcfUserService);
+            Channel channelJCF = setupChannel(jcfChannelService);
+            // JCF 테스트
+            messageCreateTest(jcfMessageService, channelJCF, userJCF);
 
-        // File 셋업
-        User userFile = setupUser(fileUserService);
-        Channel channelFile = setupChannel(fileChannelService);
-        // JCF 테스트
-        messageCreateTest(fileMessageService, channelFile, userFile);
+            // File 셋업
+            User userFile = setupUser(fileUserService);
+            Channel channelFile = setupChannel(fileChannelService);
+            // JCF 테스트
+            messageCreateTest(fileMessageService, channelFile, userFile);
+        } catch (Exception e) {
+            System.out.println("에러: " + e.getMessage());
+        }
     }
 
 }
