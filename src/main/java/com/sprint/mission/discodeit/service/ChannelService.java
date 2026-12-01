@@ -15,5 +15,5 @@ public interface ChannelService {
 
     Channel update(UUID channelId, String name, String description);
 
-    void delete(UUID ChannelId);
+    void delete(UUID channelId);
 }
