@@ -46,6 +46,9 @@ public class FileUserService implements UserService{
 
     @Override
     public void delete(UUID userId) {
+            if (!fileUserRepository.existsById(userId)){
+                throw new IllegalArgumentException("사용자 삭제 실패: id=" + userId);
+            }
         fileUserRepository.deleteById(userId);
     }
 }

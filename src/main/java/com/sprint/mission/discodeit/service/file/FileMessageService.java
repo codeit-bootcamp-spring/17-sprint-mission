@@ -64,6 +64,9 @@ public class FileMessageService implements MessageService {
 
     @Override
     public void delete(UUID messageId) {
+        if (!fileMessageRepository.existsById(messageId)){
+            throw new IllegalArgumentException("메시지 삭제 실패: id=" + messageId);
+        }
         fileMessageRepository.deleteById(messageId);
     }
 }

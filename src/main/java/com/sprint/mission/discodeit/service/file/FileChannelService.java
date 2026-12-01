@@ -45,6 +45,9 @@ public class FileChannelService implements ChannelService {
 
     @Override
     public void delete(UUID channelId) {
+        if (!fileChannelRepository.existsById(channelId)){
+            throw new IllegalArgumentException("채널 삭제 실패: id=" + channelId);
+        }
         fileChannelRepository.deleteById(channelId);
     }
 }

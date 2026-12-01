@@ -7,7 +7,7 @@ import java.util.*;
 
 public class JCFUserRepository implements UserRepository {
 
-    private final Map<UUID, User> data = new HashMap<>();
+    public final Map<UUID, User> data = new HashMap<>();
 
     @Override
     public User save(User user) {
