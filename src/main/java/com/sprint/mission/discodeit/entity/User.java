@@ -51,7 +51,7 @@ public class User implements Serializable {
         return password;
     }
 
-    public void updata(String username, String email, String password) {
+    public void update(String username, String email, String password) {
         boolean changed = false;
 
         if (username != null && !username.equals(this.username)) {

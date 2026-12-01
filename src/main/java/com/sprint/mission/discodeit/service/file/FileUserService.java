@@ -81,7 +81,7 @@ public class FileUserService implements UserService {
     @Override
     public User update(UUID id, String username, String email, String password) {
         User user = find(id);
-        user.updata(username, email, password);
+        user.update(username, email, password);
         save(user);
         return user;
     }
