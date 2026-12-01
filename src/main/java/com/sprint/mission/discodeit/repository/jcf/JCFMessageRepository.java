@@ -33,7 +33,7 @@ public class JCFMessageRepository implements MessageRepository {
 
 
     @Override
-    public void deleteById(UUID messageId) {
-        data.remove(messageId);
+    public Message deleteById(UUID messageId) {
+        return data.remove(messageId);
     }
 }

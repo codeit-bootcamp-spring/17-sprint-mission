@@ -64,13 +64,14 @@ public class JavaApplication {
         Channel woodyChannel = jcfChannelService.create(ChannelType.PRIVATE, "woodyChannel", "woody!");
         Channel buzzChannel = fileChannelService.create(ChannelType.PRIVATE, "woodyChannel", "woody!");
 
-        Message woodyMessage = jcfMessageService.create("woodyMessage", woodyChannel.getId(), woodyUser.getId());
-        Message buzzMessage = fileMessageService.create("buzzMessage", buzzChannel.getId(), buzzUser.getId());
+//        Message woodyMessage = jcfMessageService.create("woodyMessage", woodyChannel.getId(), woodyUser.getId());
+//        Message buzzMessage = fileMessageService.create("buzzMessage", buzzChannel.getId(), buzzUser.getId());
 
-        jcfMessageService.update(woodyMessage.getId(), "woodyMessage2", woodyChannel.getId());
-        fileMessageService.update(buzzMessage.getId(), "buzzMessage2", buzzChannel.getId());
+//        jcfMessageService.update(woodyMessage.getId(), "woodyMessage2", woodyChannel.getId());
+//        fileMessageService.update(buzzMessage.getId(), "buzzMessage2", buzzChannel.getId());
+        fileChannelService.delete(UUID.randomUUID());
         System.out.println(jcfUserService.findAll());
-        System.out.println(fileUserService.findAll());
+        System.out.println(fileChannelService.findAll());
 
 
 

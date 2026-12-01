@@ -31,7 +31,7 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public void deleteById(UUID userId) {
-        data.remove(userId);
+    public User deleteById(UUID userId) {
+        return data.remove(userId);
     }
 }

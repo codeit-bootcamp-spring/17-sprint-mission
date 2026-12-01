@@ -12,5 +12,5 @@ public interface MessageRepository {
     Optional<Message> findById(UUID messageId);
     List<Message> findAll();
     boolean existsById(UUID messageId);
-    void deleteById(UUID messageId);
+    Message deleteById(UUID messageId);
 }

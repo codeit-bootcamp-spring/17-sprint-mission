@@ -14,5 +14,5 @@ public interface ChannelRepository {
     Optional<Channel> findById(UUID channelId);
     List<Channel> findAll();
     boolean existsById(UUID channelId);
-    void deleteById(UUID channelId);
+    Channel deleteById(UUID channelId);
 }

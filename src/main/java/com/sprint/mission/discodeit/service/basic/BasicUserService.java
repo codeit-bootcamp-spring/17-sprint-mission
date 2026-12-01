@@ -44,6 +44,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public void delete(UUID userId) {
-        userRepository.deleteById(userId);
+        User user = userRepository.deleteById(userId);
+        if (user == null)
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
     }
 }

@@ -12,5 +12,5 @@ public interface UserRepository {
     Optional<User> findById(UUID userId);
     List<User> findAll();
     boolean existsById(UUID userId);
-    void deleteById(UUID userId);
+    User deleteById(UUID userId);
 }

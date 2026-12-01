@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.repository.file;
 
+import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 
@@ -62,11 +63,10 @@ public class FileUserRepository implements UserRepository {
     }
 
     @Override
-    public void deleteById(UUID userId) {
+    public User deleteById(UUID userId) {
         Map<UUID, User> data = load();
-        if (data.remove(userId) == null){
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다.");
-        }
+        User user = data.remove(userId);
         write(data);
+        return user;
     }
 }

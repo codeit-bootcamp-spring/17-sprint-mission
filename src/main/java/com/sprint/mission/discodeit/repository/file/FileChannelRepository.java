@@ -62,11 +62,10 @@ public class FileChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public void deleteById(UUID channelId) {
+    public Channel deleteById(UUID channelId) {
         Map<UUID, Channel> data = load();
-        if (data.remove(channelId) == null){
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다.");
-        }
+        Channel channel = data.remove(channelId);
         write(data);
+        return channel;
     }
 }

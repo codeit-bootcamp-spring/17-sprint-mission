@@ -57,6 +57,8 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public void delete(UUID messageId) {
-        messageRepository.deleteById(messageId);
+        Message message = messageRepository.deleteById(messageId);
+        if (message == null)
+            throw new IllegalArgumentException("메시지를 찾을 수 없습니다. id=" + messageId);
     }
 }

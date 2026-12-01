@@ -33,7 +33,7 @@ public class JCFChannelRepository implements ChannelRepository {
 
 
     @Override
-    public void deleteById(UUID channelId) {
-        data.remove(channelId);
+    public Channel deleteById(UUID channelId) {
+        return data.remove(channelId);
     }
 }

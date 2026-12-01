@@ -45,6 +45,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public void delete(UUID channelId) {
-        channelRepository.deleteById(channelId);
+        Channel channel = channelRepository.deleteById(channelId);
+        if (channel == null)
+            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + channelId);
     }
 }

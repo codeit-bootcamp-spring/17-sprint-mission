@@ -62,11 +62,10 @@ public class FileMessageRepository implements MessageRepository {
     }
 
     @Override
-    public void deleteById(UUID messageId) {
+    public Message deleteById(UUID messageId) {
         Map<UUID, Message> data = load();
-        if (data.remove(messageId) == null){
-            throw new IllegalArgumentException("메시지를 찾을 수 없습니다.");
-        }
+        Message message = data.remove(messageId);
         write(data);
+        return message;
     }
 }
