@@ -1,4 +1,32 @@
 package com.sprint.mission.discodeit.service.file;
+/*
+create(): 비즈니스로직 - User user = new User(username, email, password) -> 새로운 사용자 생성
+
+          저장 - Map<UUID, User> data = load() -> 파일에서 기존 사용자 데이터 Map으로 읽어오기
+                data.put(user.getId(), user) -> 새로운 사용자 정보 Map에 정보 추가
+                save(data) -> 파일에 변경된 Map을 덮어쓰기
+find(): 비즈니스로직 - if (user == null) {
+                throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);} -> 없으면 예외
+
+        저장 - User user = load().get(userId) -> 파일에서 기존 사용자 데이터 읽어오기
+
+findAll(): 저장 - return new ArrayList<>(load().values()) -> 파일에서 전체 사용자 데이터를 읽어 List로 반환
+
+update(): 비즈니스로직 - if (user == null) {
+                        throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);} -> 없으면 예외처리
+                        user.update(username, email, password);  ->  새로운 정보로 바꾸기
+          저장 - Map<UUID, User> data = load(); -> 파일에서 기존 사용자 Map으로 읽어오기
+                User user = data.get(userId); -> 읽어온 Map에서 사용자 정보 읽어오기
+                save(data); -> 파일에 변경된 Map을 덮어쓰기
+delete(): 비즈니스로직 -  if (data.remove(userId) == null) {
+                throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
+            } -> 없으면 예외처리
+          저장 - Map<UUID, User> data = load() -> 파일에서 기존 사용자 Map으로읽어오기
+                data.remove(userId) -> 읽어온 Map에서 사용자 정보 제거
+                save(data); -> 파일에 변경된 Map을 덮어쓰기
+
+
+    */
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 import java.io.*;
@@ -33,7 +61,7 @@ public class FileUserService implements UserService {
         }
     }
 
-    // ---------- 비즈니스 로직 ----------
+
         @Override
         public User create(String username, String email, String password) {
             Map<UUID, User> data = load();

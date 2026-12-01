@@ -1,8 +1,47 @@
 package com.sprint.mission.discodeit.service.file;
-/*
-create(): 비즈니스 - Message message = new Message(channelId,authorId,content);
 
- */
+/*
+create():
+    비즈니스 로직
+    - 메시지를 작성한 사용자와 채널의 존재 여부 확인
+    - 새로운 Message 객체 생성
+
+    저장
+    - load() -> 파일에서 기존 메시지 데이터 읽어오기
+    - data.put() -> 새로운 메시지 정보를 Map에 추가
+    - save(data) -> 변경된 Map을 파일에 덮어쓰기
+
+find():
+    비즈니스 로직
+    - 조회한 메시지가 null이면 예외 발생
+
+    저장
+    - load().get(messageId) -> 파일에서 데이터를 읽고 ID로 메시지 조회
+
+findAll():
+    저장
+    - load().values() -> 파일에서 전체 메시지 데이터 읽어오기
+    - new ArrayList<>() -> 조회한 메시지들을 List로 반환
+
+update():
+    비즈니스 로직
+    - 수정할 메시지가 존재하지 않으면 예외 발생
+    - 메시지 내용을 새로운 내용으로 수정
+
+    저장
+    - load() -> 파일에서 기존 메시지 데이터 읽어오기
+    - data.get(messageId) -> 수정할 메시지 조회
+    - save(data) -> 수정된 Map을 파일에 덮어쓰기
+
+delete():
+    비즈니스 로직
+    - 삭제할 메시지가 존재하지 않으면 예외 발생
+
+    저장
+    - load() -> 파일에서 기존 메시지 데이터 읽어오기
+    - data.remove(messageId) -> Map에서 해당 메시지 제거
+    - save(data) -> 변경된 Map을 파일에 덮어쓰기
+*/
 
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.MessageService;
