@@ -1,8 +1,9 @@
 package com.sprint.mission.discodeit.entity;
 
 import java.util.UUID;
-
-public class Message {
+import java.io.Serializable;
+public class Message implements Serializable{
+    private static final long serialVersionUID = 1L;   // 클래스 버전 번호
     private final UUID id;
     private final Long createdAt;
     private Long updatedAt;

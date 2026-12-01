@@ -1,8 +1,10 @@
 package com.sprint.mission.discodeit.entity;
 
 import java.util.UUID;
+import java.io.Serializable;
 
-public class Channel {
+public class Channel implements Serializable  {
+    private static final long serialVersionUID = 1L;
     private final UUID id;
     private final Long createdAt = System.currentTimeMillis();
     private Long updatedAt;
@@ -53,6 +55,7 @@ public class Channel {
     public String toString() {
         return "Channel{id=" + id + ", Channelname='" + channelName + "', Description='" + description + "'}";
     }
+
 
 }
 
