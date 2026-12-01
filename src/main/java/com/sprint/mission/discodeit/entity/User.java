@@ -2,6 +2,12 @@ package com.sprint.mission.discodeit.entity;
 
 import java.util.UUID;
 
+//import java.io.Serializable;
+//
+//public class User implements Serializable{
+//    private static final long serialVersionUID = 1L;
+//}
+
 public class User {
     // 공통 필드
     private final UUID id;
@@ -36,9 +42,9 @@ public class User {
         this.password = password;
         this.updatedAt = System.currentTimeMillis();  //
     }
-        @Override
-        public String toString() {
-            return "User{id= " +id + ", username= '" +userName +"', email='" +email + "'}";
-        }
+    @Override
+    public String toString() {
+        return "User{id= " +id + ", username= '" +userName +"', email='" +email + "'}";
     }
+}
 
