@@ -9,7 +9,7 @@ import java.util.UUID;
 public interface ChannelService {
     Channel create(ChannelType type, String name, String description);
 
-    Channel find(UUID ChannelId);
+    Channel find(UUID channelId);
 
     List<Channel> findAll();
 
