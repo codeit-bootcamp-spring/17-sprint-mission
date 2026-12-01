@@ -1,7 +1,11 @@
 package com.sprint.mission.discodeit.entity;
 import java.util.UUID;
+import java.io.Serializable;
 
-public class User {
+public class User implements Serializable {
+    //역직렬화 과정에서 클래스 버전 호환성 확인용
+    private static final long serialVersionUID = 1L;
+
     private final UUID id;
     private final Long createdAt;
     private Long updatedAt;

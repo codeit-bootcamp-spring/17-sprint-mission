@@ -43,3 +43,7 @@ bin/
 .DS_Store
 
 .idea
+
+### fill 직렬화 ###
+file-data
+data/
