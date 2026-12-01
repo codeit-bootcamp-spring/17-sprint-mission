@@ -80,3 +80,81 @@ JCF에서는 "고친 객체를 저장한다"는 단계가 Map의 특성 때문�
 
 - "있는지 확인하는 방법"은 Repository가, "없으면 예외를 던진다"는 결정은 서비스가 맡는다. 그래서 `findById`는 예외 대신 `Optional`을 돌려준다.
 - 서비스는 Repository 인터페이스만 사용하고, 비즈니스 로직은 한 곳(`Basic*Service`)에만 둔다.
+
+
+## 관심사 분리: 이전 서비스 구현체와 Basic*Service 비교
+
+### 1. 구조 비교
+
+```
+[이전] 서비스 하나에 비즈니스 로직 + 저장 로직
+JCFUserService   = 비즈니스 로직 + Map 저장
+FileUserService  = 비즈니스 로직(복사본) + 파일 저장
+
+[이후] 서비스와 저장소를 분리하고 생성자로 주입
+BasicUserService (비즈니스 로직만)
+        │ UserRepository 인터페이스에 저장을 부탁
+        ▼
+UserRepository
+ ├─ JCFUserRepository   (Map 저장만)
+ └─ FileUserRepository  (파일 저장만)
+```
+
+| 항목 | JCF*Service / File*Service | Basic*Service + Repository |
+| --- | --- | --- |
+| 비즈니스 로직 위치 | 구현체마다 복사되어 있음 | `Basic*Service` 한 곳 |
+| 저장 로직 위치 | 서비스 안 (`Map`, 파일 입출력) | `*Repository` 구현체 |
+| 서비스가 의존하는 것 | `Map`, `Path`, `ObjectOutputStream` 등 구체적인 저장 방식 | `*Repository` 인터페이스 |
+| 저장 방식을 정하는 곳 | 어떤 서비스 클래스를 `new` 하느냐 | 서비스에 어떤 Repository를 넣어 주느냐 |
+| 서비스 안의 `try-catch`, `IOException` 처리 | File*Service에 있음 | 없음 (Repository가 처리) |
+
+### 2. 변경이 생겼을 때 고치는 곳
+
+| 상황 | 이전 | 이후 |
+| --- | --- | --- |
+| 저장 방식을 메모리 → 파일로 변경 | File*Service 3개를 새로 작성 (비즈니스 로직까지 다시 작성) | `JavaApplication`에서 Repository를 만드는 3줄만 변경 |
+| 저장 방식 추가 (예: DB) | 비즈니스 로직을 복사한 서비스 3개를 또 작성 | Repository 구현체 3개만 작성 |
+| 규칙 추가·수정 (예: 이메일 중복 금지) | JCF*Service, File*Service **모두** 수정 | `Basic*Service` **하나만** 수정 |
+| 저장 위치 변경 (예: `data` 폴더 경로) | File*Service 3개 수정 | File*Repository 3개만 수정, 서비스는 그대로 |
+
+JCF Repository에서 File Repository로 바꿨을 때 `git diff --stat` 결과 **`JavaApplication.java`만 변경**되었고, `Basic*Service`는 한 줄도 바뀌지 않았다.
+
+```java
+// 바꾼 곳은 이 3줄뿐
+UserRepository userRepository = new FileUserRepository();       // JCFUserRepository → FileUserRepository
+ChannelRepository channelRepository = new FileChannelRepository();
+MessageRepository messageRepository = new FileMessageRepository();
+```
+
+### 3. 역할을 나누면서 정한 것
+
+**Repository는 판단하지 않고 저장만 한다**
+
+| 동작 | Repository | Basic*Service |
+| --- | --- | --- |
+| 객체 생성 (`new User(...)`) | - | 함 |
+| 없는 id 조회 | `Optional.empty()` 반환 | `orElseThrow`로 `NoSuchElementException` |
+| 없는 id 삭제 | 아무 일도 하지 않음 | `existsById`로 먼저 확인 후 예외 |
+| 엔티티 수정 (`entity.update(...)`) | - | 함 |
+| 저장 | `save` (없으면 추가, 있으면 교체) | 생성과 수정 후 `save` 호출 |
+
+**수정 후에는 항상 `save`를 호출한다**
+
+JCF 방식에서는 조회한 객체가 Map 안의 객체와 같아서 수정만 해도 반영됐다. File 방식에서는 조회할 때마다 파일에서 새 객체를 만들기 때문에 다시 저장해야 반영된다. `Basic*Service`는 어떤 Repository가 들어올지 모르므로 `update`에서 항상 `save`를 호출하도록 했다.
+
+**MessageService는 다른 Service가 아니라 Repository를 주입받는다**
+
+- 메시지 생성 시 필요한 것은 작성자와 채널이 "존재하는가"뿐이라 `existsById`로 충분하다.
+- 서비스끼리 서로 의존하는 구조(순환 의존)가 생기지 않는다.
+
+### 4. 테스트하면서 확인한 점
+
+- 같은 Repository 객체를 여러 서비스에 **함께** 넣어 줘야 한다. `BasicUserService`와 `BasicMessageService`에 서로 다른 `JCFUserRepository`를 넣으면, 사용자를 만들어도 메시지 서비스는 그 사용자를 찾지 못한다.
+- 같은 서비스 코드라도 끼운 Repository에 따라 데이터 수명이 달라진다. JCF Repository는 실행할 때마다 비어서 시작하고, File Repository는 이전 실행의 데이터가 남는다.
+- 기존 테스트 메서드(`userTest` 등)가 서비스 인터페이스 타입으로 서비스를 받기 때문에, Basic*Service로 바꿔도 테스트 코드를 고칠 필요가 없었다.
+
+### 5. 단점과 생각해 볼 점
+
+- 클래스 수가 늘었다. 도메인 하나당 서비스 인터페이스, Basic 서비스, Repository 인터페이스, JCF·File Repository 구현체가 필요하다.
+- 지금처럼 규칙이 단순하고 저장 방식이 하나뿐이라면 분리의 이점이 크지 않다. 저장 방식이 여러 개이거나 규칙이 자주 바뀔수록 이점이 커진다.
+- File Repository 3개는 타입 이름만 다르고 코드가 거의 같다. 제네릭으로 공통 부분을 묶는 방법을 고려해 볼 수 있다.
