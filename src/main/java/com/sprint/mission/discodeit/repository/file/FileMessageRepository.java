@@ -1,7 +1,6 @@
 package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.Message;
-import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 
 import java.io.*;
@@ -25,7 +24,7 @@ public class FileMessageRepository implements MessageRepository {
         }
     }
 
-    // 사용자 Map 전체를 파일에 기록
+    // 메시지 Map 전체를 파일에 기록
     public void write(Map<UUID, Message> data) {
         try {
             Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.

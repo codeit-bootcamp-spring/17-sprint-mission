@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public class BasicChannelService implements ChannelService {
 
-    ChannelRepository channelRepository;
+    private final ChannelRepository channelRepository;
 
     public BasicChannelService(ChannelRepository channelRepository){
         this.channelRepository = channelRepository;

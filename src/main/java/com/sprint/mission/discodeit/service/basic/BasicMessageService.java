@@ -11,9 +11,9 @@ import java.util.UUID;
 
 public class BasicMessageService implements MessageService {
 
-    MessageRepository messageRepository;
-    ChannelRepository channelRepository;
-    UserRepository userRepository;
+    private final MessageRepository messageRepository;
+    private final ChannelRepository channelRepository;
+    private final UserRepository userRepository;
 
     public BasicMessageService(MessageRepository messageRepository, ChannelRepository channelRepository,
                                UserRepository userRepository){

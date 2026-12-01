@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public class BasicUserService implements UserService {
 
-    final UserRepository userRepository;
+    private final UserRepository userRepository;
 
     public BasicUserService(UserRepository userRepository){
         this.userRepository = userRepository;

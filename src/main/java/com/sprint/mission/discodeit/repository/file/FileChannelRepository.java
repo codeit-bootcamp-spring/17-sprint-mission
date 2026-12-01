@@ -6,7 +6,6 @@ import com.sprint.mission.discodeit.repository.ChannelRepository;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 
 public class FileChannelRepository implements ChannelRepository {

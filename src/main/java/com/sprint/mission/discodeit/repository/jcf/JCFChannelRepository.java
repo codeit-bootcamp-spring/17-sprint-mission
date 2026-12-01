@@ -7,7 +7,7 @@ import java.util.*;
 
 public class JCFChannelRepository implements ChannelRepository {
 
-    public final Map<UUID, Channel> data = new HashMap<>();
+    private final Map<UUID, Channel> data = new HashMap<>();
 
     @Override
     public Channel save(Channel channel) {
