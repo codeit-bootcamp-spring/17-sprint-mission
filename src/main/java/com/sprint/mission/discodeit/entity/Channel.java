@@ -1,14 +1,12 @@
 package com.sprint.mission.discodeit.entity;
 
+import java.io.Serializable;
 import java.util.UUID;
 
-//import java.io.Serializable;
-//
-//public class Channel implements Serializable{
-//    private static final long serialVersionUID = 1L;
-//}
 
-public class Channel {
+public class Channel implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     //공통 필드
     private final UUID id;
     private final Long createdAt;

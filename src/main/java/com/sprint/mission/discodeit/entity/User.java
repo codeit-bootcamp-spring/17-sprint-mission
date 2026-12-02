@@ -2,13 +2,11 @@ package com.sprint.mission.discodeit.entity;
 
 import java.util.UUID;
 
-//import java.io.Serializable;
-//
-//public class User implements Serializable{
-//    private static final long serialVersionUID = 1L;
-//}
+import java.io.Serializable;
 
-public class User {
+public class User implements Serializable{
+    private static final long serialVersionUID = 1L;
+
     // 공통 필드
     private final UUID id;
     private final Long createdAt; // 한번 생성 된다면 바뀌지 않으니까 final
@@ -26,6 +24,7 @@ public class User {
         this.password = password;
 
     }
+
 
     // getter 함수 정의
     public UUID getId() {return id;}
@@ -47,4 +46,5 @@ public class User {
         return "User{id= " +id + ", username= '" +userName +"', email='" +email + "'}";
     }
 }
+
 
