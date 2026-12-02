@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit;
 
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
@@ -19,13 +20,14 @@ public class JavaApplication {
     public static void main(String[] args) {
         //UserService userService = new JCFUserService();
         UserService userService = new FileUserService();
-        ChannelService channelService = new JCFChannelService();
+        //ChannelService channelService = new JCFChannelService();
+        ChannelService channelService = new FileChannelService();
         MessageService messageService = new JCFMessageService(userService, channelService);
 
         // 사용자 등록
         //User lec =userService.create("lec", "lec@codeit.com", "lec16");
 
-       System.out.println(userService.findAll());
+       //System.out.println(userService.findAll());
 
 
 
@@ -48,15 +50,15 @@ public class JavaApplication {
 //            System.out.println("삭제 확인: " + e.getMessage());
 //        }
 //
-//        System.out.println("===========  채널 CRUD  ===========");
+        System.out.println("===========  채널 CRUD  ===========");
 //
 //
 //
-//        Channel F1 = channelService.create("친목", "F1", "world Champion nor");
+        //Channel F1 = channelService.create("친목", "F1", "world Champion nor");
 //        channelService.create("친목", "lions", "baseball");
 //
 //        System.out.println("채널 조회: " + channelService.find(F1.getId()));
-//        System.out.println("채널 개수: " + channelService.findAll().size() + "개");
+        System.out.println(channelService.findAll());
 //
 //        channelService.update(F1.getId(), "친목", "F1", "world Champion ant");
 //        System.out.println("수정 후: " + channelService.find(F1.getId()));
