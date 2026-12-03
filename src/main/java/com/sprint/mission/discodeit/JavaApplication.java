@@ -11,11 +11,15 @@ import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
 import com.sprint.mission.discodeit.repository.file.FileMessageRepository;
 import com.sprint.mission.discodeit.repository.file.FileUserRepository;
-
+import com.sprint.mission.discodeit.repository.jcf.JCFChannelRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFMessageRepository;
+import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
-
+import com.sprint.mission.discodeit.service.basic.BasicChannelService;
+import com.sprint.mission.discodeit.service.basic.BasicMessageService;
+import com.sprint.mission.discodeit.service.basic.BasicUserService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
 import com.sprint.mission.discodeit.service.file.FileMessageService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
@@ -25,59 +29,40 @@ import java.util.UUID;
 
 
 public class JavaApplication {
-    public static void main(String[] args) {
-        UserService userService = new FileUserService();
-        ChannelService channelService = new FileChannelService();
-        MessageService messageService = new FileMessageService(userService, channelService);
+    static User setupUser(UserService userService) {
+        User user = userService.create("woody", "woody@codeit.com", "woody1234");
+        return user;
+    }
 
-        UserRepository userRepository =new FileUserRepository();
+    static Channel setupChannel(ChannelService channelService) {
+        Channel channel = channelService.create("PUBLIC", "공지", "공지 채널입니다.");
+        return channel;
+    }
+
+    static void messageCreateTest(MessageService messageService, Channel channel, User author) {
+        Message message = messageService.create("안녕하세요.", channel.getId(), author.getId());
+        System.out.println("메시지 생성: " + message.getId());
+    }
+
+    public static void main(String[] args) {
+        UserRepository userRepository = new FileUserRepository();
         ChannelRepository channelRepository = new FileChannelRepository();
         MessageRepository messageRepository = new FileMessageRepository();
 
+        UserService userService = new BasicUserService(userRepository);
+        ChannelService channelService = new BasicChannelService(channelRepository);
+        MessageService messageService = new BasicMessageService(messageRepository, userRepository, channelRepository);
 
-
-        System.out.println("===========  사용자 CRUD  ===========");
-        System.out.println("전체 유저 :" + userService.findAll());
-
-
-
-        System.out.println("===========  채널 CRUD  ===========");
+//        User user = setupUser(userService);
+//        Channel channel =setupChannel(channelService);
+//
+//        messageCreateTest(messageService, channel, user);
+        System.out.println(userService.findAll());
 
         System.out.println(channelService.findAll());
-
-        System.out.println("==========  메시지 CRUD  ==========");
-
-        UUID channelId = channelService.findAll().stream()
-                .filter(c -> "F1".equals(c.getName()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("채널을 찾을 수 없습니다"))
-                .getId();
-
-
-        UUID authorId = userService.findAll().stream()
-                .filter(u -> "lec".equals(u.getUserName()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다"))
-                .getId();
-
 
         System.out.println(messageService.findAll());
 
 
-//        //심화!
-//        //존재 하는 채널과 사용자의 메시지를 조회
-//        Message mg2 = messageService.create("내 채널이 존재 하나요?", lions.getId(), ham.getId());
-//
-//        System.out.println("조회: " + messageService.find(mg2.getId()));
-//
-//        try {
-//            Message deletedF1mg = messageService.create("삭제된 채널 메시지", F1.getId(), ham.getId());
-//            System.out.println("생성됨: " + deletedF1mg);
-//        } catch (IllegalArgumentException e) {
-//            System.out.println("예외 확인: " + e.getMessage());
-//        }
-
-
     }
-
 }
