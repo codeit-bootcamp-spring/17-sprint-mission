@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.file.FileChannelService;
+import com.sprint.mission.discodeit.service.file.FileMessageService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
@@ -16,18 +17,21 @@ import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 
 import java.lang.reflect.Member;
 
+//import static java.util.UUID.fromString;
+
 public class JavaApplication {
     public static void main(String[] args) {
         //UserService userService = new JCFUserService();
         UserService userService = new FileUserService();
         //ChannelService channelService = new JCFChannelService();
         ChannelService channelService = new FileChannelService();
-        MessageService messageService = new JCFMessageService(userService, channelService);
+        //MessageService messageService = new JCFMessageService(userService, channelService);
+        MessageService messageService = new FileMessageService(userService, channelService);
 
         // 사용자 등록
         //User lec =userService.create("lec", "lec@codeit.com", "lec16");
 
-       //System.out.println(userService.findAll());
+       System.out.println(userService.findAll());
 
 
 
@@ -71,11 +75,12 @@ public class JavaApplication {
 //            System.out.println("삭제 확인: " + e.getMessage());
 //        }
 //
-//        System.out.println("==========  메시지 CRUD  ==========");
-//
-//        User ham = userService.create("ham", "ham@codeit.com", "ham44");
-//        Channel lions = channelService.create("친목", "lions", "baseball");
-//
+        System.out.println("==========  메시지 CRUD  ==========");
+//      저장소에서 User lec 와 Channel F1 꺼내기
+        System.out.println(messageService.findAll());
+
+        //Message mg = messageService.create("F1 첫 메시지 테스트", fromString("20aa2d96-c300-4181-8440-672be6df05aa"), fromString("28cf1b32-7146-48e7-a217-7a66e38bfdde"));
+
 //
 //        Message mg1 = messageService.create("hello", lions.getId(), ham.getId());
 //        messageService.create("My name is ham", lions.getId(), ham.getId());
