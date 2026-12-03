@@ -5,6 +5,9 @@ build/
 !**/src/test/**/build/
 .kotlin
 
+### File ###
+file-data/
+
 ### IntelliJ IDEA ###
 .idea
 .idea/modules.xml

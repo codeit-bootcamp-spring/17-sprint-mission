@@ -9,15 +9,17 @@ import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 
-import com.sprint.mission.discodeit.service.jcf.JCFUserService;
+import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 
+import java.io.FileNotFoundException;
+
 public class JavaApplication {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         //User
         System.out.println("===== [User] =====");
-        UserService userService = new JCFUserService();
+        UserService userService = new FileUserService();
 
         User alice = userService.create("alice", "alice@example.com", "woody1234");
         User woody = userService.create("woody", "woody@codeit.com", "woody1234");
