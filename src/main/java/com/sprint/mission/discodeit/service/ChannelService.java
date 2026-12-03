@@ -11,7 +11,7 @@ public interface ChannelService {
     Channel create(ChannelType type, String channelName, String description);
     Channel find(UUID ChannelId);
     List<Channel> findAll();
-    Channel update(UUID ChanelId, ChannelType type, String channelName, String description);
+    Channel update(UUID ChannelId, ChannelType type, String channelName, String description);
     void delete(UUID ChannelId);
 
 }
