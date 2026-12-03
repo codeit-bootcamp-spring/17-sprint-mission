@@ -128,12 +128,26 @@
     - [ ] 필요한 Repository 인터페이스를 필드로 선언하고 생성자를 통해 초기화하세요.
     - [ ] "저장 로직"은 Repository 인터페이스 필드를 활용하세요. (직접 구현하지 마세요.)
 - [ ] `Basic*Service` 구현체를 활용하여 테스트해보세요.
-    - 코드 템플릿
-        
-        `public class JavaApplication {     static User setupUser(UserService userService) {         User user = userService.create("woody", "woody@codeit.com", "woody1234");         return user;     }      static Channel setupChannel(ChannelService channelService) {         Channel channel = channelService.create(ChannelType.PUBLIC, "공지", "공지 채널입니다.");         return channel;     }      static void messageCreateTest(MessageService messageService, Channel channel, User author) {         Message message = messageService.create("안녕하세요.", channel.getId(), author.getId());         System.out.println("메시지 생성: " + message.getId());     }      public static void main(String[] args) {         // 서비스 초기화         // TODO Basic*Service 구현체를 초기화하세요.         UserService userService;         ChannelService channelService;         MessageService messageService;          // 셋업         User user = setupUser(userService);         Channel channel = setupChannel(channelService);         // 테스트         messageCreateTest(messageService, channel, user);     } }`
-        
-    - [ ] `JCF*Repository` 구현체를 활용하여 테스트해보세요.
-        
-    - [ ] `File*Repository` 구현체를 활용하여 테스트해보세요.
-        
 - [ ] 이전에 작성했던 코드(`JCF*Service` 또는 `File*Service`)와 비교해 어떤 차이가 있는지 정리해보세요.
+
+| 하는일       | `JCF*Service` (메모리 기반)                         | `File*Service` (파일 직렬화 기반)              | 비고  |
+| --------- | ---------------------------------------------- | --------------------------------------- | --- |
+| create()  | 메모리에 기록하고 파일에 기록하지 않는다. (Map,List 에 기록하고 파일 X) | 메모리에 기록하지 않고 파일  load() 해서 추가 한뒤 save() |     |
+| find()    | 메모리에서 단건 조회                                    | 파일 에서 불러와 단건조회 (저장되어있음)                 |     |
+| findAll() | 메모리에서 전체 목록 조회                                 | 파일 전체 불러와 전체 목록 조회                      |     |
+| update()  | 객체 수정후 끝 서버끝나면 없어짐                             | 파일에서 불러와 수정후 저장                         |     |
+| delete()  | 메모리에서 삭제                                       | 파일에서 불러와 삭제 후 저장                        |     |
+| 영속성       | 프로그램 종료 시 데이터 초기화                              | file-data/ ~.ser에 남아 있음 다음 실행에도 계속 저장된다 |     |
+
+![[스크린샷 2026-12-03 오후 5.54.10.png]]
+`JCF*Repository`  setup 후에 주석 처리후 findAll() 하니까 저장되지 않고 출력이 됩니다
+
+![[스크린샷 2026-12-03 오후 5.55.33.png]]
+`File*Repository`  setup 후에 는 file-data 에 저장이 됩니다
+
+![[스크린샷 2026-12-03 오후 5.56.20.png]]
+위 setup 을 각주 처리후 findAll() 하였을때 file-data  저장된걸 출력한다
+
+## 멘토님 에게
+![[스크린샷 2026-12-03 오후 5.57.29.png]]
+이건 재생성 후 조회 까지 한내용인데 같은 메시지와 채널이 두번 생성된건 이해할수 있는데 유저 아이디에 패스워드까지 똑같이 생성 했는데 이렇게 나와서 베이직유저서비스 create() 부분을 뜯어고쳐야 할까요?

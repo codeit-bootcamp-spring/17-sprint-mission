@@ -53,10 +53,6 @@ public class JavaApplication {
         ChannelService channelService = new BasicChannelService(channelRepository);
         MessageService messageService = new BasicMessageService(messageRepository, userRepository, channelRepository);
 
-//        User user = setupUser(userService);
-//        Channel channel =setupChannel(channelService);
-//
-//        messageCreateTest(messageService, channel, user);
         System.out.println(userService.findAll());
 
         System.out.println(channelService.findAll());
