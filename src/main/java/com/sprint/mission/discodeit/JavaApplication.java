@@ -81,14 +81,14 @@ public class JavaApplication {
         UUID channelId = channelService.findAll().stream()
                 .filter(c -> "F1".equals(c.getName()))
                 .findFirst()
-                .orElse(null)
+                .orElseThrow(() -> new IllegalArgumentException("채널을 찾을 수 없습니다"))
                 .getId();
 
 
         UUID authorId = userService.findAll().stream()
                 .filter(u -> "lec".equals(u.getUserName()))
                 .findFirst()
-                .orElse(null)
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다"))
                 .getId();
 
 
