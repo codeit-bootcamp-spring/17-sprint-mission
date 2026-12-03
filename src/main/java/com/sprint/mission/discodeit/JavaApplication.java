@@ -16,6 +16,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 
 import java.lang.reflect.Member;
+import java.util.UUID;
 
 //import static java.util.UUID.fromString;
 
@@ -77,9 +78,26 @@ public class JavaApplication {
 //
         System.out.println("==========  메시지 CRUD  ==========");
 //      저장소에서 User lec 와 Channel F1 꺼내기
-        System.out.println(messageService.findAll());
+        UUID channelId = channelService.findAll().stream()
+                .filter(c -> "F1".equals(c.getName()))
+                .findFirst()
+                .orElse(null)
+                .getId();
 
-        //Message mg = messageService.create("F1 첫 메시지 테스트", fromString("20aa2d96-c300-4181-8440-672be6df05aa"), fromString("28cf1b32-7146-48e7-a217-7a66e38bfdde"));
+
+        UUID authorId = userService.findAll().stream()
+                .filter(u -> "lec".equals(u.getUserName()))
+                .findFirst()
+                .orElse(null)
+                .getId();
+
+
+
+//        Message mg = messageService.create("F1 두번째 메시지 테스트",
+//                channelService.find(channelId).getId(),
+//                userService.find(authorId).getId()
+//                );
+        System.out.println(messageService.findAll());
 
 //
 //        Message mg1 = messageService.create("hello", lions.getId(), ham.getId());
