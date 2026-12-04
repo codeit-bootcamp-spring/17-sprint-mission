@@ -10,8 +10,8 @@ import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 
 import com.sprint.mission.discodeit.service.file.FileUserService;
-import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
-import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
+import com.sprint.mission.discodeit.service.file.FileChannelService;
+import com.sprint.mission.discodeit.service.file.FileMessageService;
 
 import java.io.FileNotFoundException;
 
@@ -41,7 +41,7 @@ public class JavaApplication {
 
         //Channel
         System.out.println("===== [Channel] =====");
-        ChannelService channelService = new JCFChannelService();
+        ChannelService channelService = new FileChannelService();
 
         Channel channel1 = channelService.create(ChannelType.PUBLIC, "공지", "공지 채널");
         Channel channel2 = channelService.create(ChannelType.PRIVATE, "random", "잡담 채널");
@@ -62,7 +62,7 @@ public class JavaApplication {
 
         //Message
         System.out.println("===== [Message] =====");
-        MessageService messageService = new JCFMessageService(userService, channelService);
+        MessageService messageService = new FileMessageService(userService, channelService);
 
         //create 순서: authorId, channelId, content
         Message message1 = messageService.create(alice.getId(), channel1.getId(), "안녕하세요!");
