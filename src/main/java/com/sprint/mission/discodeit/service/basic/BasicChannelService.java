@@ -9,41 +9,41 @@ import java.util.List;
 import java.util.UUID;
 
 public class BasicChannelService implements ChannelService {
-    private final ChannelRepository userRepository;
+    private final ChannelRepository channelRepository;
 
-    public BasicChannelService(ChannelRepository userRepository) {
-        this.userRepository = userRepository;
+    public BasicChannelService(ChannelRepository channelRepository) {
+        this.channelRepository = channelRepository;
     }
 
     @Override
     public Channel create(ChannelType type, String name, String description) {
         Channel channel = new Channel(type, name, description);
-        return userRepository.save(channel);
+        return channelRepository.save(channel);
     }
 
     @Override
-    public Channel find(UUID userId) {
-        return userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId));
+    public Channel find(UUID id) {
+        return channelRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + id));
     }
 
     @Override
     public List<Channel> findAll() {
-        return userRepository.findAll();
+        return channelRepository.findAll();
     }
 
     @Override
     public Channel update(UUID id, String name, String description) {
         Channel channel = find(id);
         channel.update(name, description);
-        return userRepository.save(channel);
+        return channelRepository.save(channel);
     }
 
     @Override
-    public void delete(UUID userId) {
-        if (!userRepository.existsById(userId)) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
+    public void delete(UUID id) {
+        if (!channelRepository.existsById(id)) {
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + id);
         }
-        userRepository.deleteById(userId);
+        channelRepository.deleteById(id);
     }
 }
