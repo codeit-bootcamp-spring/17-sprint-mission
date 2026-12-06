@@ -6,6 +6,8 @@ import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.file.FileChannelService;
+import com.sprint.mission.discodeit.service.file.FileMessageService;
 import com.sprint.mission.discodeit.service.file.FileUserService;
 import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
@@ -43,7 +45,7 @@ public class JavaApplication {
 
 
         // ===== Channel =====
-        ChannelService channelService = new JCFChannelService();
+        ChannelService channelService = new FileChannelService();
 
         // 1. 등록
         Channel notice = channelService.create(ChannelType.PUBLIC, "공지", "공지 채널입니다.");
@@ -77,7 +79,7 @@ public class JavaApplication {
         }
 
         // ===== Message =====
-        MessageService messageService = new JCFMessageService();
+        MessageService messageService = new FileMessageService();
 
         // 1. 등록
         Message hello = messageService.create("안녕하세요.", notice.getId(), woody.getId());
