@@ -1,7 +1,5 @@
 package com.sprint.mission.discodeit.entity;
 
-import com.sprint.mission.ChannelType;
-
 public class Channel extends Entity{
     private static final long serialVersionUID = 1L;
 

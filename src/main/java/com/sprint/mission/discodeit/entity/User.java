@@ -22,7 +22,7 @@ public class User extends Entity{
         return nickname;
     }
 
-    public User(String name, String nickname, String email){
+    public User(String name, String email, String nickname){
         this.name = name;
         this.nickname = nickname;
         this.email = email;

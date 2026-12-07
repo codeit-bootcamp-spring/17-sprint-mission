@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 public class BasicUserService implements UserService {
@@ -21,7 +22,7 @@ public class BasicUserService implements UserService {
 
     @Override
     public User read(UUID id) {
-        return repo.findById(id);
+        return repo.findById(id).orElseThrow(() -> new NoSuchElementException("유저를 찾을 수 없습니다: "+id));
     }
 
     @Override
@@ -31,15 +32,17 @@ public class BasicUserService implements UserService {
 
     @Override
     public void update(UUID id, String name) {
-        User user = repo.findById(id);
-        if(user != null){
-            user.updateName(name);
-            repo.save(user);
-        }
+        User user = read(id);
+
+        user.updateName(name);
+        repo.save(user);
     }
 
     @Override
     public void delete(UUID id) {
+        if(repo.findById(id).isEmpty()){
+            throw new NoSuchElementException("유저를 찾을 수 없습니다: " + id);
+        }
         repo.deleteById(id);
     }
 
