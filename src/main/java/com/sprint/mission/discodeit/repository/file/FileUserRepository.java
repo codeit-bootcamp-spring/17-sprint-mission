@@ -21,7 +21,7 @@ public class FileUserRepository implements UserRepository {
 
 
     public User save(User user) {
-        repository.save(user.getUserId(), user);
+        repository.save(user.getId(), user);
 
         return user;
     }

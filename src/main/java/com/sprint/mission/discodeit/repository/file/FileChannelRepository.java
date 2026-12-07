@@ -17,7 +17,7 @@ public class FileChannelRepository implements ChannelRepository {
     }
 
     public Channel save(Channel channel) {
-        repository.save(channel.getChannelId(), channel);
+        repository.save(channel.getId(), channel);
 
         return channel;
     }

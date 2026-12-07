@@ -27,13 +27,15 @@ public class Channel implements Serializable {
         this.channelType = channelType;
     }
 
-    public UUID getChannelId() {
+    public UUID getId() {
         return this.id;
     }
 
     public Long getCreatedAt() {
         return this.createdAt;
     }
+
+    public Long getUpdatedAt() {return this.updatedAt;}
 
     public String getChannelName() {
         return this.channelName;

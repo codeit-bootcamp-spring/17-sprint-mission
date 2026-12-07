@@ -45,6 +45,8 @@ public class Message implements Serializable {
         return this.createdAt;
     }
 
+    public Long getUpdatedAt() {return this.updatedAt;}
+
     public String getText() {
         return this.text;
     }

@@ -25,13 +25,15 @@ public class User implements Serializable {
         this.updatedAt = System.currentTimeMillis();
     }
 
-    public UUID getUserId() {
+    public UUID getId() {
         return this.id;
     }
 
     public Long getCreatedAt() {
         return this.createdAt;
     }
+
+    public Long getUpdatedAt() {return this.updatedAt;}
 
     public String getUserName() {
         return userName;
