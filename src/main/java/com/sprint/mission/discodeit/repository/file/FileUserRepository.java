@@ -1,0 +1,71 @@
+package com.sprint.mission.discodeit.repository.file;
+
+import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.repository.UserRepository;
+
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+
+public class FileUserRepository implements UserRepository {
+
+    private final Path filePath = Path.of("file-data", "users.ser");
+
+    @SuppressWarnings("unchecked")
+    public Map<UUID, User> load() {
+        if (!Files.exists(filePath)) {
+            return new HashMap<>();
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
+            return (Map<UUID, User>) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+        }
+    }
+
+    // 기존 FileUserService의 save()에서 옮겨와 이름 변경
+    // 사용자 Map 전체를 파일에 기록
+    public void write(Map<UUID, User> data) {
+        try {
+            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
+            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
+                out.writeObject(data);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
+        }
+    }
+
+    @Override
+    public User save(User user) {
+        Map<UUID, User> data = load();
+        data.put(user.getId(), user);
+        write(data);
+        return user;
+    }
+
+    @Override
+    public Optional<User> findById(UUID userId) {
+        User user = load().get(userId);
+        return Optional.ofNullable(user);
+    }
+
+    @Override
+    public List<User> findAll() {
+        return load().values().stream().toList();
+    }
+
+    @Override
+    public boolean existsById(UUID userId) {
+        return load().containsKey(userId);
+    }
+
+    @Override
+    public User deleteById(UUID userId) {
+        Map<UUID, User> data = load();
+        User user = data.remove(userId);
+        write(data);
+        return user;
+    }
+}
