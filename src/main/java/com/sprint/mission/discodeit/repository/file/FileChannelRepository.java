@@ -7,6 +7,7 @@ import com.sprint.mission.discodeit.service.util.IOUtils;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -30,8 +31,8 @@ public class FileChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public Channel findById(UUID id) {
-        return IOUtils.loadOne(IOUtils.getFilePath(directory,id),Channel.class);
+    public Optional<Channel> findById(UUID id) {
+        return Optional.ofNullable(IOUtils.loadOne(IOUtils.getFilePath(directory,id),Channel.class));
     }
 
     @Override
