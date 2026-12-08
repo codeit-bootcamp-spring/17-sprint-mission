@@ -20,4 +20,10 @@ public class JCFUserRepository implements UserRepository {
     public boolean existsById(UUID id) { return data.containsKey(id); }
     @Override
     public void deleteById(UUID id) { data.remove(id); }
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return data.values().stream()
+                .filter(user -> user.getEmail().equals(email))
+                .findFirst();
+    }
 }

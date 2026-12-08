@@ -59,4 +59,10 @@ public class FileUserRepository implements UserRepository {
         data.remove(id);
         write(data);
     }
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return load().values().stream()
+                .filter(user -> user.getEmail().equals(email))
+                .findFirst();
+    }
 }

@@ -16,6 +16,9 @@ public class BasicUserService implements UserService {
     }
     @Override
     public User create(String username, String email, String password) {
+        if (userRepository.findByEmail(email).isPresent()) {
+            throw new IllegalArgumentException("이미 사용중인 이메일 입니다: " + email);
+        }
         User user = new User(username, email, password);
         return userRepository.save(user);
     }
