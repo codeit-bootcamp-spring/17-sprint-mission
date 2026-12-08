@@ -14,7 +14,7 @@ public class BasicChannelService implements ChannelService {
         this.channelRepository = channelRepository;
     }
     @Override
-    public Channel create(String type, String name, String description) {
+    public Channel create(Channel.ChannelType type, String name, String description) {
         Channel channel = new Channel(type, name, description);
         return channelRepository.save(channel);
     }
@@ -29,7 +29,7 @@ public class BasicChannelService implements ChannelService {
         return channelRepository.findAll();
     }
     @Override
-    public Channel update(UUID channelId, String type, String name, String description) {
+    public Channel update(UUID channelId, Channel.ChannelType type, String name, String description) {
         Channel channel = find(channelId);
         channel.update(type, name, description);
         return channelRepository.save(channel);

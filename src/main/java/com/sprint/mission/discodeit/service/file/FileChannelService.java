@@ -36,7 +36,7 @@ public class FileChannelService implements ChannelService {
     }
 
     @Override
-    public Channel create(String type, String name, String description) {
+    public Channel create(Channel.ChannelType type, String name, String description) {
         Map<UUID, Channel> data = load();
         Channel channel = new Channel(type, name, description);
         data.put(channel.getId(), channel);
@@ -59,7 +59,7 @@ public class FileChannelService implements ChannelService {
     }
 
     @Override
-    public Channel update(UUID channelId, String type, String name, String description) {
+    public Channel update(UUID channelId, Channel.ChannelType type, String name, String description) {
         Map<UUID, Channel> data = load();
         Channel channel = data.get(channelId);
         if (channel == null) {

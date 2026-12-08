@@ -19,7 +19,7 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel create(String type, String name, String description) {
+    public Channel create(Channel.ChannelType type, String name, String description) {
         Channel channel = new Channel(type, name, description);
         data.put(channel.getId(), channel);
         return channel;
@@ -40,7 +40,7 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel update(UUID id, String type, String name, String description) {
+    public Channel update(UUID id, Channel.ChannelType type, String name, String description) {
         Channel channel = find(id);
         channel.update(type, name, description);
         return channel;
