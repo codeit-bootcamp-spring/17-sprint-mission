@@ -51,4 +51,9 @@ public class Message implements Serializable {
         return this.text;
     }
 
+    @Override
+    public String toString() {
+        return "Message { user : '" + userId + ", " + "channel : " + channelId +  "text : " + text +"' }";
+    }
+
 }

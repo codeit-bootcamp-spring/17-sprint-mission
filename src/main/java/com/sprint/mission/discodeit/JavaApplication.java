@@ -17,7 +17,7 @@ import com.sprint.mission.discodeit.service.basic.BasicMessageService;
 import com.sprint.mission.discodeit.service.basic.BasicUserService;
 
 public class JavaApplication {
-    static User setupUser(UserService userService) {
+    /*static User setupUser(UserService userService) {
         User user = userService.create("red");
         return user;
     }
@@ -32,7 +32,7 @@ public class JavaApplication {
         Message message = messageService.create(user.getId(), channel.getId(), "안녕하세요");
 
         return message;
-    }
+    }*/
 
 
 
@@ -94,7 +94,7 @@ public class JavaApplication {
         System.out.println(messageService.findByChannel(channel2.getChannelId()));
 */
         // 유저서비스 인스턴스 생성
-        UserRepository userRepository = new JCFUserRepository();
+        /*UserRepository userRepository = new JCFUserRepository();
         BasicUserService userService = new BasicUserService(userRepository);
 
         // woody라는 유저1 생성
@@ -166,7 +166,7 @@ public class JavaApplication {
         messageService.delete(message2.getId());
 
         // 채널2에서 있던 메시지들 찾기
-        System.out.println(messageService.findByChannel(ch2.getId()));
+        System.out.println(messageService.findByChannel(ch2.getId()));*/
 
 
 

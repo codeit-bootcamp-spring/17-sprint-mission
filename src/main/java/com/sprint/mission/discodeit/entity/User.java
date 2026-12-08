@@ -39,5 +39,10 @@ public class User implements Serializable {
         return userName;
     }
 
+    @Override
+    public String toString() {
+        return "User { userName : '" + userName + "' }";
+    }
+
 
 }

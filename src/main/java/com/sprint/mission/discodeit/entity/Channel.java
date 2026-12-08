@@ -52,5 +52,10 @@ public class Channel implements Serializable {
         this.channelType = channelType;
     }
 
+    @Override
+    public String toString() {
+        return "Channel { channelType : '" + channelType + ", " + "channelName : " + channelName + "' }";
+    }
+
 
 }
