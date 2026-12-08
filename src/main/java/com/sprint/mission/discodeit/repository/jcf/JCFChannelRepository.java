@@ -14,7 +14,7 @@ public class JCFChannelRepository implements ChannelRepository {
 
 
     public Channel save(Channel channel) {
-        data.put(channel.getChannelId(), channel);
+        data.put(channel.getId(), channel);
 
         return channel;
     }

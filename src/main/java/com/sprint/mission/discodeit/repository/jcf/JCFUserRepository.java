@@ -14,7 +14,7 @@ public class JCFUserRepository implements UserRepository {
 
     @Override
     public User save(User user) {
-        data.put(user.getUserId(), user);
+        data.put(user.getId(), user);
         return user;
     }
 
