@@ -20,6 +20,7 @@ public class Message implements Serializable{
     public Message(String content, UUID channelId, UUID authorId) {
         this.id = UUID.randomUUID();
         this.createdAt = System.currentTimeMillis();
+        this.updatedAt = System.currentTimeMillis(); // 수정된것이 없기때문에 null
 
         this.content = content;
         this.channelId = channelId;
@@ -28,6 +29,7 @@ public class Message implements Serializable{
 
     public UUID getId() { return id; }
     public Long getCreatedAt() { return createdAt; }
+    public Long getUpdatedAt() { return updatedAt; }
     public String getContent() {return content; }
     public UUID getChannelId() {return channelId; }
     public UUID getAuthorId() { return authorId; }
