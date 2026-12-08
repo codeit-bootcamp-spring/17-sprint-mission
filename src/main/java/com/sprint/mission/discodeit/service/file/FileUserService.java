@@ -66,6 +66,7 @@ public class FileUserService implements UserService {
         if (user == null) {
             throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
         }
+        user.update(username, email, password);
         save(data);
         return user;
     }
