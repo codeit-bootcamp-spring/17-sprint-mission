@@ -1,8 +1,11 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serializable;
 import java.util.UUID;
 
+@Getter
 public class User implements Serializable {
     private final UUID id;
     private final Long createdAt;
@@ -23,20 +26,6 @@ public class User implements Serializable {
     public void update(String userName) {
         this.userName = userName;
         this.updatedAt = System.currentTimeMillis();
-    }
-
-    public UUID getId() {
-        return this.id;
-    }
-
-    public Long getCreatedAt() {
-        return this.createdAt;
-    }
-
-    public Long getUpdatedAt() {return this.updatedAt;}
-
-    public String getUserName() {
-        return userName;
     }
 
     @Override

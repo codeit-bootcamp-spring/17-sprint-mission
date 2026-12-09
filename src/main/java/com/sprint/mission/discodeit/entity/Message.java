@@ -1,8 +1,11 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serializable;
 import java.util.UUID;
 
+@Getter
 public class Message implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -29,27 +32,6 @@ public class Message implements Serializable {
         this.updatedAt = System.currentTimeMillis();
     }
 
-    public UUID getId() {
-        return this.id;
-    }
-
-    public UUID getChannelId() {
-        return this.channelId;
-    }
-
-    public UUID getUserId() {
-        return this.userId;
-    }
-
-    public Long getCreatedAt() {
-        return this.createdAt;
-    }
-
-    public Long getUpdatedAt() {return this.updatedAt;}
-
-    public String getText() {
-        return this.text;
-    }
 
     @Override
     public String toString() {
