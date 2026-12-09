@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.util.FileRepository;
 import org.springframework.stereotype.Repository;
 
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Optional;
@@ -15,7 +16,7 @@ public class FileMessageRepository implements MessageRepository {
     private final FileRepository<Message> repository;
 
     public FileMessageRepository() {
-        this.repository = new FileRepository<Message>(Paths.get(System.getProperty("user.dir"), "data", "Messages"));
+        this.repository = new FileRepository<Message>(Path.of(System.getProperty("user.dir"), "data", "Messages"));
     }
 
     public Message save(Message message) {

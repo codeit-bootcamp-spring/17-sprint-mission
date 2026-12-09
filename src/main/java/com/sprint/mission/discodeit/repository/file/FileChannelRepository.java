@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.util.FileRepository;
 import org.springframework.stereotype.Repository;
 
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Optional;
@@ -15,7 +16,7 @@ public class FileChannelRepository implements ChannelRepository {
     private final FileRepository<Channel> repository;
 
     public FileChannelRepository() {
-        this.repository = new FileRepository<Channel>(Paths.get(System.getProperty("user.dir"), "data", "Channels"));
+        this.repository = new FileRepository<Channel>(Path.of(System.getProperty("user.dir"), "data", "Channels"));
     }
 
     public Channel save(Channel channel) {
