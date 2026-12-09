@@ -1,5 +1,7 @@
 package com.sprint.mission.discodeit.status;
 
+import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.User;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -7,7 +9,6 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Getter
-@RequiredArgsConstructor
 public class ReadStatus {
     private final UUID id;
     private final UUID userId;
@@ -15,5 +16,13 @@ public class ReadStatus {
 
     private final Instant createdAt;
     private Instant updatedAt;
+
+    public ReadStatus(User user, Channel channel){
+        this.id = UUID.randomUUID();
+        this.userId = user.getId();
+        this.channelId = channel.getId();
+        this.createdAt = Instant.now();
+        this.updatedAt = createdAt;
+    }
 
 }
