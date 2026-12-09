@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.entity;
 import lombok.Getter;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
 @Getter
@@ -13,16 +14,16 @@ public class Channel implements Serializable {
 
     private final UUID id;
 
-    private final Long createdAt;
+    private final Instant createdAt;
 
-    private Long updatedAt;
+    private Instant updatedAt;
 
     private String channelName;
     private ChannelType channelType;
 
     public Channel(ChannelType channelType, String channelName) {
         this.id = UUID.randomUUID();
-        this.createdAt = System.currentTimeMillis();
+        this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
 
         this.channelName = channelName;
@@ -30,7 +31,7 @@ public class Channel implements Serializable {
     }
 
     public void update(String channelName, ChannelType channelType) {
-        this.updatedAt = System.currentTimeMillis();
+        this.updatedAt = Instant.now();
 
         this.channelName = channelName;
         this.channelType = channelType;
