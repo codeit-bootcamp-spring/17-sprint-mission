@@ -16,8 +16,8 @@ public class BasicUserService implements UserService {
     private final UserRepository repo;
 
     @Override
-    public User create(String name, String email, String nickname, UUID profileId) {
-        return repo.save(new User(name, email, nickname, profileId));
+    public User create(String name, String email, String password, UUID profileId) {
+        return repo.save(new User(name, email, password, profileId));
     }
 
     @Override

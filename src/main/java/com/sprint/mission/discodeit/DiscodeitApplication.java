@@ -53,9 +53,9 @@ public class DiscodeitApplication {
 
 
 		System.out.println("===== 등록 =====");
-		User user = userService.create("김코딩", "kimcoding@codeit.com", "김코딩1234", null);
-		userService.create("이코딩", "leecoding@codeit.com", "이코딩1234", null);
-		userService.create("최코딩", "choicoding@codeit.com", "최코딩1234", null);
+		User user = userService.create("김코딩", "kimcoding@codeit.com", "kim1234", null);
+		userService.create("이코딩", "leecoding@codeit.com", "lee1234", null);
+		userService.create("최코딩", "choicoding@codeit.com", "choi1234", null);
 
 		Channel channel = channelService.create(ChannelType.PUBLIC, "채널1", "공개 채널입니다");
 

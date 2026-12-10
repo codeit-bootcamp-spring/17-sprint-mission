@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface UserService {
-    User create(String name, String email, String nickname, UUID profileId);
+    User create(String name, String email, String password, UUID profileId);
     User read(UUID id);
     List<User> readAll();
     void update(UUID id, String name);

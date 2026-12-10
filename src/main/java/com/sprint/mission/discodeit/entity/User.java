@@ -10,12 +10,12 @@ public class User extends Entity{
 
     private String name;
     private String email;
-    private String nickname;
+    private String password;
     private UUID profileId;
 
-    public User(String name, String email, String nickname, UUID profileId){
+    public User(String name, String email, String password, UUID profileId){
         this.name = name;
-        this.nickname = nickname;
+        this.password = password;
         this.email = email;
         this.profileId = profileId;
     }
