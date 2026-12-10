@@ -15,10 +15,7 @@ import com.sprint.mission.discodeit.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -40,6 +37,16 @@ public class BasicMessageService implements MessageService {
                 .orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다" + id));
     }
 
+    private void validateUserExists(UUID userId){
+        userRepository.findById(userId)
+                .orElseThrow(()-> new NoSuchElementException("사용자를 찾을 수 없습니다" + userId));
+    }
+
+    private void validateChannelExists(UUID channelId){
+        channelRepository.findById(channelId)
+                .orElseThrow(()-> new NoSuchElementException("채널을 찾을 수 없습니다" + channelId));
+    }
+
 
     @Override
     public MessageDto create(MessageCreateRequest request) {
@@ -48,8 +55,10 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public MessageDto create(MessageCreateRequest request, BinaryContentCreateRequest attachment) {
-        userRepository.findById(request.userId());
-        channelRepository.findById(request.channelId());
+        validateUserExists(request.userId());
+        validateChannelExists(request.channelId());
+
+        List<UUID> attachments = new ArrayList<>();
 
         if (attachment != null) {
             BinaryContent newAttachment = new BinaryContent(
@@ -58,10 +67,11 @@ public class BasicMessageService implements MessageService {
             );
 
             binaryContentRepository.save(newAttachment);
+            attachments.add(newAttachment.getId());
 
         }
 
-        Message message = new Message(request.text(), request.userId(), request.channelId(), List.of());
+        Message message = new Message(request.text(), request.userId(), request.channelId(), attachments);
         messageRepository.save(message);
 
         return toDto(message);
@@ -76,7 +86,7 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public List<MessageDto> findByChannel(UUID channelId) {
-        channelRepository.findById(channelId);
+        validateChannelExists(channelId);
 
         return messageRepository.findAll().stream()
                 .filter(m -> m.getChannelId().equals(channelId))
@@ -87,7 +97,7 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public List<MessageDto> findByUser(UUID userId) {
-        channelRepository.findById(userId);
+        validateUserExists(userId);
 
         return messageRepository.findAll().stream()
                 .filter(m -> m.getUserId().equals(userId))
@@ -98,8 +108,6 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public MessageDto update(UUID msgId, MessageCreateRequest request) {
-        userRepository.findById(request.userId());
-        channelRepository.findById(request.channelId());
 
         Message message = findMessage(msgId);
 
@@ -114,9 +122,9 @@ public class BasicMessageService implements MessageService {
     public void delete(UUID msgId) {
         Message message = findMessage(msgId);
 
-        message.
-
-
+        for (UUID attachmentId : message.getAttachmentIds()) {
+            binaryContentRepository.delete(attachmentId);
+        }
 
         messageRepository.delete(msgId);
     }
