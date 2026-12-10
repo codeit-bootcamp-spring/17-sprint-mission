@@ -17,9 +17,9 @@ public class UserStatus {
     private Instant updateAt;
     private Instant lastActiveAt;
 
-    public UserStatus(User user, Instant lastActiveAt){
+    public UserStatus(UUID userId, Instant lastActiveAt){
         this.id = UUID.randomUUID();
-        this.userId = user.getId();
+        this.userId = userId;
         this.createdAt = Instant.now();
         this.updateAt = createdAt;
         this.lastActiveAt = lastActiveAt;

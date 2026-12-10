@@ -1,6 +1,6 @@
 package com.sprint.mission.discodeit;
 
-import com.sprint.mission.discodeit.dto.UserCreateRequest;
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
@@ -23,21 +23,23 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class DiscodeitApplication {
-    static User setupUser(UserService userService, UserCreateRequest request) {
-        User user = userService.create(new UserCreateRequest(request.name(), request.email(), request.password()));
+    static UserDto setupUser(UserService userService, UserCreateRequest request) {
+        UserDto user = userService.create(new UserCreateRequest(request.name(), request.email(), request.password()));
         return user;
     }
 
 
-    static Channel setupChannel(ChannelService channelService, Channel.ChannelType channelType, String channelName) {
-        Channel channel = channelService.create(channelType, channelName);
+    static ChannelDto setupChannel(ChannelService channelService, PublicChannelCreateRequest request) {
+        ChannelDto channel = channelService.createPublic(request);
         return channel;
     }
 
-    static Message setupMessage(MessageService messageService, Channel channel, User user, String text) {
-        Message message = messageService.create(user.getId(), channel.getId(), text);
+    static MessageDto setupMessage(MessageService messageService, MessageCreateRequest request) {
+        MessageDto message = messageService.create(request);
 
         return message;
     }
@@ -56,21 +58,21 @@ public class DiscodeitApplication {
         // ch0318라는 유저2 생성
 
 
-        User u1 = setupUser(userService, new UserCreateRequest("maru3374", "nice2560@naver.com","1234"));
-        User u2 = setupUser(userService, new UserCreateRequest("ch0318", "love6786@gmail.com", "5678"));
+        UserDto u1 = setupUser(userService, new UserCreateRequest("maru3374", "nice2560@naver.com","1234"));
+        UserDto u2 = setupUser(userService, new UserCreateRequest("ch0318", "love6786@gmail.com", "5678"));
 
 
         // 모든 유저 조회
         System.out.println(userService.findByAll());
 
         // 유저1의 이름을 messi8796로 수정
-        userService.update(u1.getId(), "messi8796");
+        userService.update(u1.id(),new UserCreateRequest("messi8796", "nice2560@naver.com", "1234"), Optional.empty());
 
         // 유저1의 아이디로 어떤 이름을 가지고 있는지 확인
-        System.out.println(userService.findById(u1.getId()).getUserName());   // ch0318
+        System.out.println(userService.find(u1.id()));   // ch0318
 
         // 유저2를 삭제
-        userService.delete(u2.getId());
+        userService.delete(u2.id());
 
         // 모든 유저 조회
         System.out.println(userService.findByAll());
@@ -84,22 +86,22 @@ public class DiscodeitApplication {
 
         // 채널타입 PUBLIC이고 채널이름은 codeit인 채널1 생성
         // 채널타입 PRIVATE이고 채널이름은 myChannel인 채널2 생성
-        Channel ch1 = setupChannel(channelService,Channel.ChannelType.PUBLIC, "codeit");
+        ChannelDto ch1 = setupChannel(channelService,new PublicChannelCreateRequest(Channel.ChannelType.PUBLIC, "codeit", null));
 
-        Channel ch2 = setupChannel(channelService,Channel.ChannelType.PRIVATE, "myChannel");
+        ChannelDto ch2 = setupChannel(channelService,new PublicChannelCreateRequest(Channel.ChannelType.PUBLIC, "myChannel", null));
 
         // 모든 채널 조회
-        System.out.println(channelService.findByAll());
+        System.out.println(channelService.find(ch1.id()));
 
         // 채널2의 이름을 mymyChannel로 수정하고 채널타입을 PUBLIC으로 수정
-        channelService.update(ch2.getId(), "mymyChannel", Channel.ChannelType.PUBLIC);
+        channelService.update(ch2.id(), new PublicChannelCreateRequest(Channel.ChannelType.PUBLIC, "mymyChannel", null));
 
 
         // 채널1 삭제
-        channelService.delete(ch1.getId());
+        channelService.delete(ch1.id());
 
         // 모든 채널 조회
-        System.out.println(channelService.findByAll());
+        System.out.println(channelService.find(ch1.id()));
 
 
         //---------------------------------------------------------------------------------------------
@@ -111,18 +113,18 @@ public class DiscodeitApplication {
 
         // 채널2에 유저1이 작성한 메시지 1 생성
         // 채널2에 유저1이 작성한 메시지 2 생성
-        Message message1 =  setupMessage(messageService, ch2, u1, "안녕하세요");
-        Message message2 = setupMessage(messageService, ch2, u1, "반갑습니다");
+        MessageDto message1 =  setupMessage(messageService, new MessageCreateRequest("안녕하세요", u1.id(), ch2.id()));
+        MessageDto message2 = setupMessage(messageService,  new MessageCreateRequest("반갑습니다", u1.id(), ch2.id()));
 
         // 채널2에서 있던 메시지들 찾기
-        System.out.println(messageService.findByChannel(ch2.getId()));
+        System.out.println(messageService.findByChannel(ch2.id()));
 
         // 메시지1 수정과 메시지2를 삭제
-        messageService.update(message1.getId(), "재밌습니다");
-        messageService.delete(message2.getId());
+        messageService.update(message1.id(), new MessageCreateRequest("재밌습니다", u1.id(), ch2.id()));
+        messageService.delete(message2.id());
 
         // 채널2에서 있던 메시지들 찾기
-        System.out.println(messageService.findByChannel(ch2.getId()));
+        System.out.println(messageService.findByChannel(ch2.id()));
     }
 
 }

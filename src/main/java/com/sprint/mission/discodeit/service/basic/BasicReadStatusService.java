@@ -45,6 +45,7 @@ public class BasicReadStatusService implements ReadStatusService {
                 .orElseThrow(() -> new NoSuchElementException("ReadStatus를 찾을 수 없습니다." + id));
     }
 
+    @Override
     public ReadStatusDto create(ReadStatusCreateRequest request){
         validateUserExists(request.userId());
         validateChannelExists(request.channelId());
@@ -56,17 +57,20 @@ public class BasicReadStatusService implements ReadStatusService {
         return toDto(readStatus);
     }
 
+    @Override
     public ReadStatusDto find(UUID id){
         return toDto(findReadStatus(id));
     }
 
+    @Override
     public List<ReadStatusDto> findAllByUserId(UUID userId){
         return readStatusRepository.findAllByUserId(userId).stream()
                 .map(this::toDto)
                 .toList();
     }
 
-    public ReadStatusDto update(UUID id, ReadStatusCreateRequest request){
+    @Override
+    public ReadStatusDto update(UUID id){
 
         ReadStatus readStatus = findReadStatus(id);
 
@@ -77,6 +81,7 @@ public class BasicReadStatusService implements ReadStatusService {
         return toDto(readStatus);
     }
 
+    @Override
     public void delete(UUID id){
         ReadStatus readStatus = findReadStatus(id);
 

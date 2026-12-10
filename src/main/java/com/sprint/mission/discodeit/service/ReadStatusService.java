@@ -14,7 +14,7 @@ public interface ReadStatusService {
 
     List<ReadStatusDto> findAllByUserId(UUID userId);
 
-    ReadStatusDto update(UUID id, ReadStatusCreateRequest request);
+    ReadStatusDto update(UUID id);
 
     void delete(UUID id);
 

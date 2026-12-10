@@ -83,7 +83,7 @@ public class BasicUserService implements UserService {
 
         userRepository.save(user);
 
-        userStatusRepository.save(new UserStatus(user, Instant.now()));
+        userStatusRepository.save(new UserStatus(user.getId(), Instant.now()));
 
         return toDto(user);
 
