@@ -32,6 +32,9 @@ public class JCFMessageService implements MessageService {
 
     @Override
     public Message create(UUID channelId, UUID authorId, String content){
+        channelService.find(channelId);
+        userService.find(authorId);
+
         Message message = new Message(channelId, authorId, content);
         data.put(message.getId(), message);
         return message;
