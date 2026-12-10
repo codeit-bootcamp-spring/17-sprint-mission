@@ -21,6 +21,8 @@ public class FileMessageService implements MessageService {
     private final UserService userService;
     private final ChannelService channelService;
 
+
+
     public FileMessageService(UserService userService, ChannelService channelService) {
         this.userService = userService;
         this.channelService = channelService;
@@ -52,6 +54,9 @@ public class FileMessageService implements MessageService {
 
     @Override
     public Message create(String content, UUID channelId, UUID authorId) {
+        channelService.find(channelId);
+        userService.find(authorId);
+
         Map<UUID, Message> data = load();
         Message message = new Message(content, channelId, authorId);
         data.put(message.getId(), message);

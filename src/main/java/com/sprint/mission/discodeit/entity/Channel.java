@@ -44,11 +44,12 @@ public class Channel implements Serializable {
         return description;
     }
     public void update(String channelname, String description){
+        this.updatedAt = System.currentTimeMillis();
         this.channelname = channelname;
         this.description = description;
     }
     @Override
     public  String toString() {
-        return "Chanel{name='" + channelname + "'type='" + type + "'dsecription='" + description + "'}";
+        return "Channel{name='" + channelname + "'type='" + type + "'description='" + description + "'}";
     }
 }

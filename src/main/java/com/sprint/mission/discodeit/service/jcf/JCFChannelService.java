@@ -18,6 +18,7 @@ public class JCFChannelService implements ChannelService {
         this.data = new HashMap<>();
     }
 
+
     @Override
     public Channel create(ChannelType type, String channelname, String description) {
         Channel channel = new Channel(type, channelname, description);

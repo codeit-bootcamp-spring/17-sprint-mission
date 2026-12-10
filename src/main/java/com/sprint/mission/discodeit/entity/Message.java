@@ -9,14 +9,14 @@ public class Message implements Serializable {
     private final Long createdAt;
     private Long updatedAt;
     private String content;
-    private UUID chanelId;
+    private UUID channelId;
     private UUID authorId;
 
     public Message(String content, UUID chanelId, UUID authorId) {
         this.id = UUID.randomUUID();
         this.createdAt =System.currentTimeMillis();
         this.content = content;
-        this.chanelId = chanelId;
+        this.channelId = chanelId;
         this.authorId = authorId;
     }
 
@@ -36,8 +36,8 @@ public class Message implements Serializable {
         return content;
     }
 
-    public UUID getChanelId() {
-        return chanelId;
+    public UUID getChannelId() {
+        return channelId;
     }
 
     public UUID getAuthorId() {
@@ -50,6 +50,6 @@ public class Message implements Serializable {
     }
     @Override
     public  String toString() {
-        return "Message{ChanelId='" + chanelId + "'AuthorId='" + authorId + "'Content='" + content + "'}";
+        return "Message{ChanelId='" + channelId + "'AuthorId='" + authorId + "'Content='" + content + "'}";
     }
 }
