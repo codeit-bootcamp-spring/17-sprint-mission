@@ -26,7 +26,7 @@ public class BasicMessageService implements MessageService {
         if(!userRepository.existsById(authorId)) {
             throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id= " +authorId);
         }
-        Message message = new Message(content, channelId, authorId);
+        Message message = new Message(content, channelId, authorId, List.of());
         return messageRepository.save(message);
     }
     @Override

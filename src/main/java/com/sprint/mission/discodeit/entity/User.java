@@ -14,17 +14,20 @@ public class User implements Serializable{
     private final UUID id;
     private final java.time.Instant createdAt; // 한번 생성 된다면 바뀌지 않으니까 final
     private java.time.Instant updatedAt; // 아직 수정된적 없기 때문에 바뀌어야 함 null
+
     //User 개인만의 필드
     private String userName;
     private String email;
     private String password;
+    private UUID profileId;
 
-    public User(String userName, String email, String password) {
+    public User(String userName, String email, String password, UUID profileId) {
         this.id = UUID.randomUUID(); // 겹치지 않는 고유한 id 를 만듬!
         this.createdAt = Instant.now(); //현재 시각 알림 (밀리/초 단위)
         this.userName = userName;
         this.email = email;
         this.password = password;
+        this.profileId = profileId;
 
     }
     // getter 함수 정의 --> @Getter

@@ -8,11 +8,11 @@ import java.time.Instant;
 import java.util.UUID;
 @Getter
 public class UserStatus implements Serializable {
-    private static final long serialVersionUTD = 1L;
+    private static final long serialVersionUID = 1L;
 
     private UUID id;
     private Instant createdAt;
-    private Instant updateAt;
+    private Instant updatedAt;
 
     private UUID userId; // 누구의 접속 기록인지 (User 객체 대신 id)? authorId 아닌가?
     private Instant lastActiveAt;
@@ -28,7 +28,7 @@ public class UserStatus implements Serializable {
     public void update(Instant newLastActiveAt) {
         if (newLastActiveAt != null && !newLastActiveAt.equals(this.lastActiveAt)) {
             this.lastActiveAt = newLastActiveAt;
-            this.updateAt = Instant.now();
+            this.updatedAt = Instant.now();
         }
     }
 
