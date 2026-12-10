@@ -6,7 +6,7 @@ import com.sprint.mission.discodeit.service.ChannelService;
 
 import java.util.*;
 
-public class JCFChannelService implements ChannelService {
+/*public class JCFChannelService implements ChannelService {
     private final Map<UUID, Channel> data;
 
     public JCFChannelService() {
@@ -53,4 +53,4 @@ public class JCFChannelService implements ChannelService {
 
         data.remove(channelId);
     }
-}
+}*/

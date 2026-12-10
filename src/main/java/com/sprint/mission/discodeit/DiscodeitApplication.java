@@ -52,8 +52,8 @@ public class DiscodeitApplication {
         UserRepository userRepository = new FileUserRepository();
         BasicUserService userService = context.getBean(BasicUserService.class);
 
-        // woody라는 유저1 생성
-        // buzz라는 유저2 생성
+        // maru3374라는 유저1 생성
+        // ch0318라는 유저2 생성
 
 
         User u1 = setupUser(userService, new UserCreateRequest("maru3374", "nice2560@naver.com","1234"));
@@ -63,11 +63,11 @@ public class DiscodeitApplication {
         // 모든 유저 조회
         System.out.println(userService.findByAll());
 
-        // 유저1의 이름을 홍인기로 수정
+        // 유저1의 이름을 messi8796로 수정
         userService.update(u1.getId(), "messi8796");
 
         // 유저1의 아이디로 어떤 이름을 가지고 있는지 확인
-        System.out.println(userService.findById(u1.getId()).getUserName());   // woody2
+        System.out.println(userService.findById(u1.getId()).getUserName());   // ch0318
 
         // 유저2를 삭제
         userService.delete(u2.getId());

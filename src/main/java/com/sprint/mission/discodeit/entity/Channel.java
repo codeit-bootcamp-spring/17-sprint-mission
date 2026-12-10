@@ -30,11 +30,10 @@ public class Channel implements Serializable {
         this.channelType = channelType;
     }
 
-    public void update(String channelName, ChannelType channelType) {
+    public void update(String channelName) {
         this.updatedAt = Instant.now();
 
         this.channelName = channelName;
-        this.channelType = channelType;
     }
 
     @Override

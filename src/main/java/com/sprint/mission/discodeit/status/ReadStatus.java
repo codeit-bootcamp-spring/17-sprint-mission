@@ -17,10 +17,10 @@ public class ReadStatus {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    public ReadStatus(User user, Channel channel){
+    public ReadStatus(UUID userId, UUID channelId, Instant channelCratedAt){
         this.id = UUID.randomUUID();
-        this.userId = user.getId();
-        this.channelId = channel.getId();
+        this.userId = userId;
+        this.channelId = channelId;
         this.createdAt = Instant.now();
         this.updatedAt = createdAt;
     }

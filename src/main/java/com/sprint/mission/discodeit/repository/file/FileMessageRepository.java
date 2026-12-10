@@ -7,9 +7,11 @@ import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Repository
 public class FileMessageRepository implements MessageRepository {
@@ -19,12 +21,14 @@ public class FileMessageRepository implements MessageRepository {
         this.repository = new FileRepository<Message>(Path.of(System.getProperty("user.dir"), "data", "Messages"));
     }
 
+    @Override
     public Message save(Message message) {
         repository.save(message.getId(), message);
 
         return message;
     }
 
+    @Override
     public Optional<Message> findById(UUID msgId) {
         if (!repository.isExists(msgId))
             return Optional.empty();
@@ -32,10 +36,19 @@ public class FileMessageRepository implements MessageRepository {
         return Optional.of(repository.findById(msgId));
     }
 
+    @Override
     public List<Message> findAll() {
         return repository.findAll();
     }
 
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId){
+        return repository.findAll().stream()
+                .filter(m -> m.getChannelId().equals(channelId))
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public void delete(UUID msgId) {
         repository.delete(msgId);
     }

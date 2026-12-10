@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
-public class FileChannelService implements ChannelService {
+/*public class FileChannelService implements ChannelService {
         private final ChannelRepository channelRepository;
 
         public FileChannelService(ChannelRepository channelRepository){
@@ -65,4 +65,4 @@ public class FileChannelService implements ChannelService {
 
     }
 
-}
+}*/
