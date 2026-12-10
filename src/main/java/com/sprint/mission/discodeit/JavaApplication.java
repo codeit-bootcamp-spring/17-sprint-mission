@@ -35,7 +35,7 @@ public class JavaApplication {
     }
 
     static Channel setupChannel(ChannelService channelService) {
-        Channel channel = channelService.create("PUBLIC", "공지", "공지 채널입니다.");
+        Channel channel = channelService.create(Channel.ChannelType.PUBLIC, "공지", "공지 채널입니다.");
         return channel;
     }
 
