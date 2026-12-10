@@ -3,19 +3,17 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
+@RequiredArgsConstructor
 @Service
 public class BasicUserService implements UserService {
     private final UserRepository repo;
-
-    public BasicUserService(UserRepository repo) {
-        this.repo = repo;
-    }
 
     @Override
     public User create(String name, String email, String nickname) {

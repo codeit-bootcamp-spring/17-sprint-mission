@@ -5,23 +5,19 @@ import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
+@RequiredArgsConstructor
 @Service
 public class BasicMessageService implements MessageService {
     private final MessageRepository repo;
     private final UserService userService;
     private final ChannelService channelService;
-
-    public BasicMessageService(MessageRepository repo, UserService userService, ChannelService channelService) {
-        this.repo = repo;
-        this.userService = userService;
-        this.channelService = channelService;
-    }
 
     private void validateId(UUID userId, UUID channelId){
         if (userService.read(userId) == null) {
