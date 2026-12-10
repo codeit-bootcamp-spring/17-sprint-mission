@@ -3,7 +3,7 @@ Spring 백엔드 트랙 17기 스프린트 미션 제출 리포지토리입니�
 
 ---
 
-
+# Spring Mission 2
 ## JCF와 File IO 비교
 ### JCF방식
 - 데이터 영속성 없음
@@ -32,3 +32,15 @@ Spring 백엔드 트랙 17기 스프린트 미션 제출 리포지토리입니�
 ## Basic \* Service 추가
 - Repository 패턴 적용으로 main에 노출되었던 객체와 직접 상호작용하는 로직을 담음.
 - Repository를 의존성 주입하여 main에서 Repository와 직접 상호작용하지 않도록 함.
+
+
+# Spring Mission 3
+## `JavaApplication`과 `DiscodeitApplication`에서 Service를 초기화하는 방식의 차이:
+
+`IoC Container`:
+`JavaApplication(이하 Java)`은 개발자가 직접 new 키워드를 통해 구현체를 생성해서 넣어줬다.
+`DiscodeitApplication(이하 Discodeit)`은 컨테이너가 시작할 때 Bean을 만들어두고, `getBean(...)`에 인터페이스만 넣어도 알아서 만들어 둔 객체를 꺼내서 쓴다.
+
+`DI`: `Java`와 `Discodeit`은 둘다 `Repository` 의존성을 주입하는 `DI`를 구현했지만, `Java`는 내가 직접 넣었고, `Discodeit`은 컨테이너가 알아서 넣어주는 차이이다.
+
+`Bean`: `@Repository`, `@Service` 어노테이션을 사용하여 구현체를 Bean으로 만들라고 컨테이너에게 알려주면, 컨테이너는 해당 어노테이션을 읽어서 해당 구현체들을 Bean으로 만든다. `ctx.getBean(...)`으로 꺼내서 쓸 수 있다.
