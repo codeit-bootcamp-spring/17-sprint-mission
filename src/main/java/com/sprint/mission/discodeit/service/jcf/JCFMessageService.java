@@ -9,7 +9,7 @@ import com.sprint.mission.discodeit.service.UserService;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class JCFMessageService implements MessageService {
+/*public class JCFMessageService implements MessageService {
     private final Map<UUID, Message> data;
     private final UserService userService;
     private final ChannelService channelService;
@@ -77,4 +77,4 @@ public class JCFMessageService implements MessageService {
 
         data.remove(msgId);
     }
-}
+}*/

@@ -78,7 +78,7 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public MessageDto findById(UUID msgId) {
+    public MessageDto find(UUID msgId) {
 
         return toDto(findMessage(msgId));
 

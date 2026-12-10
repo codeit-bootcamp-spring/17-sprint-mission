@@ -14,7 +14,7 @@ public interface MessageService {
 
     MessageDto create(MessageCreateRequest request, BinaryContentCreateRequest attachment);
 
-    MessageDto findById(UUID msgId);
+    MessageDto find(UUID msgId);
 
     List<MessageDto> findByChannel(UUID channelId);
 

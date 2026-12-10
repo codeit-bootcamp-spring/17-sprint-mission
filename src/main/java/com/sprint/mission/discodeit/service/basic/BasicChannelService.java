@@ -71,7 +71,7 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public ChannelDto findById(UUID channelId) {
+    public ChannelDto find(UUID channelId) {
         return toDto(findChannel(channelId));
 
     }

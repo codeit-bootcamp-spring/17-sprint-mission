@@ -12,7 +12,7 @@ public interface ChannelService {
 
     ChannelDto createPrivate(PrivateChannelCreateRequest request);
 
-    ChannelDto findById(UUID channelId);
+    ChannelDto find(UUID channelId);
 
     List<ChannelDto> findAllByUserId(UUID userId);
 

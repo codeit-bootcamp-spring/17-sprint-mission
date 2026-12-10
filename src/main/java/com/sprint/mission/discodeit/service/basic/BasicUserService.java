@@ -90,7 +90,7 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public UserDto findById(UUID userId) {
+    public UserDto find(UUID userId) {
         return toDto(findUser(userId));
     }
 

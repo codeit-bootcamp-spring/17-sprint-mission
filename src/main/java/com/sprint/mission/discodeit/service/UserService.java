@@ -14,7 +14,7 @@ public interface UserService {
 
     UserDto create(UserCreateRequest request, BinaryContentCreateRequest binaryRequest);
 
-    UserDto findById(UUID userId);
+    UserDto find(UUID userId);
 
     List<UserDto> findByAll();
 

@@ -14,7 +14,7 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-public class FileMessageService implements MessageService {
+/*public class FileMessageService implements MessageService {
     private final MessageRepository messageRepository;
     private final UserService userService;
     private final ChannelService channelService;
@@ -87,4 +87,4 @@ public class FileMessageService implements MessageService {
         messageRepository.delete(msgId);
 
     }
-}
+}*/
