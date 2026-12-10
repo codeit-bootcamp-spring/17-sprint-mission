@@ -27,7 +27,7 @@ public class BasicMessageService implements MessageService {
             throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + authorId);
         }
 
-        Message message = new Message(channelId, authorId, content);
+        Message message = new Message(channelId, authorId, content, List.of());
         return messageRepository.save(message);
     }
 
