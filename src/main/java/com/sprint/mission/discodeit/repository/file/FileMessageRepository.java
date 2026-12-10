@@ -58,8 +58,10 @@ public class FileMessageRepository implements MessageRepository {
 
 
     @Override
-    public boolean existsById(UUID id) {
-        return load().containsKey(id);
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(message -> channelId != null && channelId.equals(message.getChannelId()))
+                .toList();
     }
 
 
@@ -68,5 +70,10 @@ public class FileMessageRepository implements MessageRepository {
         Map<UUID, Message> data = load();
         data.remove(id);
         write(data);
+    }
+
+    @Override
+    public boolean existsById(UUID id) {
+        return load().containsKey(id);
     }
 }
