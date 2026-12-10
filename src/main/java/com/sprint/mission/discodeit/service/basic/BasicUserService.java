@@ -3,15 +3,16 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
+@RequiredArgsConstructor
+@Service
 public class BasicUserService implements UserService {
-    private final UserRepository userRepository;   // 저장은 여기에 맡깁니다.
-
-    public BasicUserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    private final UserRepository userRepository;
 
     @Override
     public User create(String username, String email, String password) {
@@ -22,7 +23,7 @@ public class BasicUserService implements UserService {
     @Override
     public User find(UUID userId) {
         return userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId));
+                .orElseThrow(() -> new NoSuchElementException("User with id " + userId + " not found"));
     }
 
     @Override
@@ -31,16 +32,17 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public User update(UUID userId, String username, String email, String password) {
-        User user = find(userId);
-        user.update(username, email, password);
-        return userRepository.save(user);   // 파일 저장소라면 이 줄이 있어야 파일에 반영됩니다.
+    public User update(UUID userId, String newUsername, String newEmail, String newPassword) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new NoSuchElementException("User with id " + userId + " not found"));
+        user.update(newUsername, newEmail, newPassword);
+        return userRepository.save(user);
     }
 
     @Override
     public void delete(UUID userId) {
         if (!userRepository.existsById(userId)) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId);
+            throw new NoSuchElementException("User with id " + userId + " not found");
         }
         userRepository.deleteById(userId);
     }

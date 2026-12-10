@@ -2,55 +2,101 @@ package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.MessageRepository;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.*;
-
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+@Repository
 public class FileMessageRepository implements MessageRepository {
-    private final Path filePath = Path.of("file-data", "messages.ser");
-    @SuppressWarnings("unchecked")
-    private Map<UUID, Message> load(){
-        if(!Files.exists(filePath)){ //파일이 없으면 빈 맵 생성
-            return new HashMap<>();
-        }
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))){
-            return(Map<UUID, Message>) in.readObject(); // 파일에서 바이트로 읽어오고 객체로 변환 Map<UUID, Message>) 형태인걸 알려주기 위해 작성
-        } catch (IOException | ClassNotFoundException e){ // 못읽어오거나 변환할때 클래스를 못찾는다면 에러
-            throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e); //에러문구 출력, 에러저장
-        }
-    }
-    private void write(Map<UUID,Message>data){
-        try {
-            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
-                out.writeObject(data); //객체를 바이트로 변환하고 실제 파일에 기록
+    private final Path DIRECTORY;
+    private final String EXTENSION = ".ser";
+
+    public FileMessageRepository() {
+        this.DIRECTORY = Paths.get(System.getProperty("user.dir"), "file-data-map", Message.class.getSimpleName());
+        if (Files.notExists(DIRECTORY)) {
+            try {
+                Files.createDirectories(DIRECTORY);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-        } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
         }
     }
-    @Override public Message save(Message message){
-        Map<UUID,Message> data = load();
-        data.put(message.getId(),message);
-        write(data);
+
+    private Path resolvePath(UUID id) {
+        return DIRECTORY.resolve(id + EXTENSION);
+    }
+
+    @Override
+    public Message save(Message message) {
+        Path path = resolvePath(message.getId());
+        try (
+                FileOutputStream fos = new FileOutputStream(path.toFile());
+                ObjectOutputStream oos = new ObjectOutputStream(fos)
+        ) {
+            oos.writeObject(message);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         return message;
     }
-    @Override public Optional<Message> findById(UUID id){
-        Map<UUID,Message> data = load();
-        Message message = data.get(id);
-        return Optional.ofNullable(message);
+
+    @Override
+    public Optional<Message> findById(UUID id) {
+        Message messageNullable = null;
+        Path path = resolvePath(id);
+        if (Files.exists(path)) {
+            try (
+                    FileInputStream fis = new FileInputStream(path.toFile());
+                    ObjectInputStream ois = new ObjectInputStream(fis)
+            ) {
+                messageNullable = (Message) ois.readObject();
+            } catch (IOException | ClassNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return Optional.ofNullable(messageNullable);
     }
-    @Override public List<Message> findAll(){
-        return new ArrayList<>(load().values());
+
+    @Override
+    public List<Message> findAll() {
+        try {
+            return Files.list(DIRECTORY)
+                    .filter(path -> path.toString().endsWith(EXTENSION))
+                    .map(path -> {
+                        try (
+                                FileInputStream fis = new FileInputStream(path.toFile());
+                                ObjectInputStream ois = new ObjectInputStream(fis)
+                        ) {
+                            return (Message) ois.readObject();
+                        } catch (IOException | ClassNotFoundException e) {
+                            throw new RuntimeException(e);
+                        }
+                    })
+                    .toList();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
-    @Override public boolean existsById(UUID id){
-        return load().containsKey(id);
+
+    @Override
+    public boolean existsById(UUID id) {
+        Path path = resolvePath(id);
+        return Files.exists(path);
     }
-    @Override public void deleteById(UUID id){
-        Map<UUID,Message> data = load();
-        data.remove(id);
-        write(data);
+
+    @Override
+    public void deleteById(UUID id) {
+        Path path = resolvePath(id);
+        try {
+            Files.delete(path);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
