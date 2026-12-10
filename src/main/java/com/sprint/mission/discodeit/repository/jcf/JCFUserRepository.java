@@ -7,14 +7,20 @@ import java.util.*;
 
 public class JCFUserRepository implements UserRepository {
     private final Map<UUID, User> data;
+    private final Set<String> names;
+    private final Set<String> emails;
 
     public JCFUserRepository() {
         this.data = new HashMap<>();
+        names = new HashSet<>();
+        emails = new HashSet<>();
     }
 
     @Override
     public User save(User user) {
         data.put(user.getId(), user);
+        names.add(user.getUserName());
+        emails.add(user.getUserEmail());
         return user;
     }
 
@@ -31,6 +37,16 @@ public class JCFUserRepository implements UserRepository {
     @Override
     public void delete(UUID userId) {
         data.remove(userId);
+    }
+
+    @Override
+    public boolean existsByName(String name) {
+        return names.contains(name);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return emails.contains(email);
     }
 
 }

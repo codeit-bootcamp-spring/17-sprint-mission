@@ -26,7 +26,7 @@ public class BasicMessageService implements MessageService {
         userService.findById(userId);
         channelService.findById(channelId);
 
-        Message message = new Message(text, userId, channelId);
+        Message message = new Message(text, userId, channelId, List.of());
         messageRepository.save(message);
 
         return message;

@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit;
 
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
@@ -24,8 +25,8 @@ import org.springframework.context.ConfigurableApplicationContext;
 
 @SpringBootApplication
 public class DiscodeitApplication {
-    static User setupUser(UserService userService, String userName) {
-        User user = userService.create(userName);
+    static User setupUser(UserService userService, UserCreateRequest request) {
+        User user = userService.create(new UserCreateRequest(request.name(), request.email(), request.password()));
         return user;
     }
 
@@ -55,15 +56,15 @@ public class DiscodeitApplication {
         // buzz라는 유저2 생성
 
 
-        User u1 = setupUser(userService, "황성우");
-        User u2 = setupUser(userService, "김찬영");
+        User u1 = setupUser(userService, new UserCreateRequest("maru3374", "nice2560@naver.com","1234"));
+        User u2 = setupUser(userService, new UserCreateRequest("ch0318", "love6786@gmail.com", "5678"));
 
 
         // 모든 유저 조회
         System.out.println(userService.findByAll());
 
         // 유저1의 이름을 홍인기로 수정
-        userService.update(u1.getId(), "홍인기");
+        userService.update(u1.getId(), "messi8796");
 
         // 유저1의 아이디로 어떤 이름을 가지고 있는지 확인
         System.out.println(userService.findById(u1.getId()).getUserName());   // woody2

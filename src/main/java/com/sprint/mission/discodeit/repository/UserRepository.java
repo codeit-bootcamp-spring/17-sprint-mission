@@ -14,4 +14,8 @@ public interface UserRepository {
     List<User> findAll();
 
     void delete(UUID userId);
+
+    boolean existsByName(String name);
+
+    boolean existsByEmail(String email);
 }

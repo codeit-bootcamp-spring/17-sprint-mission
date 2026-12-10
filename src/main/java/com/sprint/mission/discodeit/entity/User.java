@@ -15,17 +15,25 @@ public class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String userName;
+    private String userEmail;
+    private String password;
+    private UUID profileId;
 
-    public User(String userName) {
+    public User(String userName, String userEmail, String password, UUID profileId) {
         this.id = UUID.randomUUID();
         this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
 
         this.userName = userName;
+        this.userEmail = userEmail;
+        this.password = password;
+        this.profileId = profileId;
     }
 
-    public void update(String userName) {
+    public void update(String userName, String userEmail, UUID profileId) {
         this.userName = userName;
+        this.userEmail = userEmail;
+        this.profileId = profileId;
         this.updatedAt = Instant.now();
     }
 

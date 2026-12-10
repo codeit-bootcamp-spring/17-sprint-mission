@@ -25,7 +25,7 @@ public class JCFMessageService implements MessageService {
         userService.findById(userId);
         channelService.findById(channelId);
 
-        Message message = new Message(text, userId, channelId);
+        Message message = new Message(text, userId, channelId, List.of());
         data.put(message.getId(), message);
 
         return message;

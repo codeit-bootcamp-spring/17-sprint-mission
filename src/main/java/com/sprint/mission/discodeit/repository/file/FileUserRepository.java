@@ -44,4 +44,16 @@ public class FileUserRepository implements UserRepository {
         repository.delete(userId);
     }
 
+    @Override
+    public boolean existsByName(String name) {
+        return repository.findAll().stream()
+                .anyMatch(s -> s.getUserName().equals(name));
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return repository.findAll().stream()
+                .anyMatch(s -> s.getUserEmail().equals(email));
+    }
+
 }

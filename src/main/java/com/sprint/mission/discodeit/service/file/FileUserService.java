@@ -1,5 +1,7 @@
 package com.sprint.mission.discodeit.service.file;
 
+import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.file.FileUserRepository;
@@ -14,24 +16,34 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
+/*
 public class FileUserService implements UserService {
     private final UserRepository userRepository;
 
     public FileUserService(UserRepository userRepository) {
-        /*this.directory = Paths.get(System.getProperty("user.dir"), "data", "users");
-        FileIoHelper.init(directory);*/
+        */
+/*this.directory = Paths.get(System.getProperty("user.dir"), "data", "users");
+        FileIoHelper.init(directory);*//*
+
         this.userRepository = userRepository;
 
     }
 
-   /* private Path getFilePath(UUID userId)
+   */
+/* private Path getFilePath(UUID userId)
     {
         return directory.resolve(userId + ".ser");
-    }*/
+    }*//*
+
 
     @Override
-    public User create(String userName) {
-        User user = new User(userName);
+    public User create(UserCreateRequest request, BinaryContentCreateRequest binaryRequest){
+        return create(request, null);
+    }
+
+    @Override
+    public User create(UserCreateRequest request) {
+        User user = new User(request.name(), request.email(), request.password(), null);
 
         userRepository.save(user);
 
@@ -68,3 +80,4 @@ public class FileUserService implements UserService {
     }
 
 }
+*/

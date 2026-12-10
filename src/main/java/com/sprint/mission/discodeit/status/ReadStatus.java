@@ -25,4 +25,9 @@ public class ReadStatus {
         this.updatedAt = createdAt;
     }
 
+    @Override
+    public String toString(){
+        return "ReadStatus { 유저 ID : " + userId + ", " + "채널 ID : " + channelId + ", " +"생성된 시간 : " + createdAt + "}";
+    }
+
 }

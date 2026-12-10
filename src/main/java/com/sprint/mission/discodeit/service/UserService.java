@@ -1,17 +1,24 @@
 package com.sprint.mission.discodeit.service;
 
+import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
+import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface UserService {
-    User create(String userName);
+    UserDto create(UserCreateRequest request);
 
-    User findById(UUID userId);
+    UserDto create(UserCreateRequest request, BinaryContentCreateRequest binaryRequest);
 
-    List<User> findByAll();
+    UserDto findById(UUID userId);
 
-    User update(UUID userId, String userName);
+    List<UserDto> findByAll();
+
+    UserDto update(UUID userId, UserCreateRequest request, Optional<BinaryContentCreateRequest> profile);
 
     void delete(UUID userId);
 }

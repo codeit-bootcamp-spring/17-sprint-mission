@@ -10,15 +10,24 @@ public class BinaryContent {
     private final UUID id;
     private UUID userId;
     private UUID meesageId;
+    private final String fileName;
+    private byte[] bytes;
     private final Instant createdAt;
 
 
-    public BinaryContent(){
+    public BinaryContent(String fileName, byte[] bytes){
         this.id = UUID.randomUUID();
+        this.fileName = fileName;
+        this.bytes = bytes;
 
         this.createdAt = Instant.now();
 
 
+    }
+
+    @Override
+    public String toString(){
+        return "BinaryContent { 유저 ID : " + userId + ", " + "메시지 ID : " + meesageId + ", " + "생성된 시간 : " + createdAt + "}";
     }
 
 

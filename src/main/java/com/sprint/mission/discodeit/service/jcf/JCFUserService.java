@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.service.jcf;
 
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.entity.User;
@@ -7,7 +8,7 @@ import com.sprint.mission.discodeit.entity.User;
 import java.util.*;
 
 
-public class JCFUserService implements UserService {
+/*public class JCFUserService implements UserService {
     private final Map<UUID, User> data;
 
 
@@ -16,8 +17,8 @@ public class JCFUserService implements UserService {
     }
 
     @Override
-    public User create(String userName) {
-        User user = new User(userName);
+    public User create(UserCreateRequest request) {
+        User user = new User(userName, null);
 
        data.put(user.getId(), user);
 
@@ -54,4 +55,4 @@ public class JCFUserService implements UserService {
         findById(userId);
         data.remove(userId);
     }
-}
+}*/
