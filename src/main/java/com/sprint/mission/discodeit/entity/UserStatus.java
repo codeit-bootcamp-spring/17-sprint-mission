@@ -1,0 +1,25 @@
+package com.sprint.mission.discodeit.entity;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.UUID;
+
+public class UserStatus extends Entity{
+
+    private final UUID userId;
+    private Instant lastUpdateAt;
+
+    public UserStatus(UUID userId){
+        this.userId = userId;
+        this.lastUpdateAt = Instant.now();
+    }
+
+    public void updateLastUpdateAt(){
+        this.lastUpdateAt = Instant.now();
+        updateTimestamp();
+    }
+
+    public boolean isLoggedIn(){
+        return lastUpdateAt.isAfter(Instant.now().minus(Duration.ofMinutes(5)));
+    }
+}

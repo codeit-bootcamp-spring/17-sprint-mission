@@ -4,9 +4,6 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
-import com.sprint.mission.discodeit.repository.ChannelRepository;
-import com.sprint.mission.discodeit.repository.MessageRepository;
-import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -15,11 +12,14 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import java.util.List;
+import java.util.UUID;
+
 @Slf4j
 @SpringBootApplication
 public class DiscodeitApplication {
 	static User setupUser(UserService userService) {
-		User user = userService.create("woody", "woody@codeit.com", "woody1234");
+		User user = userService.create("woody", "woody@codeit.com", "woody1234", null);
 		return user;
 	}
 
@@ -28,8 +28,8 @@ public class DiscodeitApplication {
 		return channel;
 	}
 
-	static void messageCreateTest(MessageService messageService, Channel channel, User author) {
-		Message message = messageService.create(author.getId(), channel.getId(), "안녕하세요.");
+	static void messageCreateTest(MessageService messageService, Channel channel, List<UUID> attachmentIds, User author) {
+		Message message = messageService.create(author.getId(), channel.getId(), attachmentIds, "안녕하세요.");
 		System.out.println("메시지 생성: " + message.getId());
 	}
 
@@ -49,22 +49,22 @@ public class DiscodeitApplication {
 
 		User author = setupUser(userService);
 		Channel testChannel = setupChannel(channelService);
-		messageCreateTest(messageService, testChannel, author);
+		messageCreateTest(messageService, testChannel, null, author);
 
 
 		System.out.println("===== 등록 =====");
-		User user = userService.create("김코딩", "kimcoding@codeit.com", "김코딩1234");
-		userService.create("이코딩", "leecoding@codeit.com", "이코딩1234");
-		userService.create("최코딩", "choicoding@codeit.com", "최코딩1234");
+		User user = userService.create("김코딩", "kimcoding@codeit.com", "김코딩1234", null);
+		userService.create("이코딩", "leecoding@codeit.com", "이코딩1234", null);
+		userService.create("최코딩", "choicoding@codeit.com", "최코딩1234", null);
 
 		Channel channel = channelService.create(ChannelType.PUBLIC, "채널1", "공개 채널입니다");
 
 		channelService.create(ChannelType.PRIVATE, "채널2", "비공개 채널입니다");
 		channelService.create(ChannelType.PUBLIC, "채널3", "채널3입니다");
 
-		messageService.create(user.getId(), channel.getId(),"메세지1");
-		messageService.create(user.getId(), channel.getId(),"메세지2");
-		messageService.create(user.getId(), channel.getId(),"메세지3");
+		messageService.create(user.getId(), channel.getId(),null, "메세지1");
+		messageService.create(user.getId(), channel.getId(),null, "메세지2");
+		messageService.create(user.getId(), channel.getId(),null, "메세지3");
 
 
 		System.out.println("\n===== 조회(단건, 다건) =====");

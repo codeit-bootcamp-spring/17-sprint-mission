@@ -18,8 +18,8 @@ public class FileUserService implements UserService {
     }
 
     @Override
-    public User create(String name, String email, String nickname) {
-        User user = new User(name, email, nickname);
+    public User create(String name, String email, String nickname, UUID profileId) {
+        User user = new User(name, email, nickname, profileId);
         IOUtils.save(IOUtils.getFilePath(directory, user.getId()), user);
         return user;
     }

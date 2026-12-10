@@ -32,9 +32,9 @@ public class JCFMessageService implements MessageService {
     }
 
     @Override
-    public Message create(UUID userId, UUID channelId, String text) {
+    public Message create(UUID userId, UUID channelId, List<UUID> attachmentIds, String text) {
         validateId(userId, channelId);
-        Message message = new Message(userId, channelId, text);
+        Message message = new Message(userId,channelId, attachmentIds, text);
         data.add(message);
         return message;
     }

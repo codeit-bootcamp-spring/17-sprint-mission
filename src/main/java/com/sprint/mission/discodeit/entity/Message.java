@@ -2,19 +2,22 @@ package com.sprint.mission.discodeit.entity;
 
 import lombok.Getter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter
 public class Message extends Entity{
     private static final long serialVersionUID = 1L;
 
-    private final UUID userId;
+    private final UUID authorId;
     private final UUID channelId;
+    private List<UUID> attachmentIds;
     private String text;
 
-    public Message(UUID userId, UUID channelId, String text){
-        this.userId = userId;
+    public Message(UUID authorId, UUID channelId, List<UUID> attachmentIds, String text){
+        this.authorId = authorId;
         this.channelId = channelId;
+        this.attachmentIds = attachmentIds;
         this.text = text;
     }
 

@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
@@ -30,9 +31,9 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public Message create(UUID userId, UUID channelId, String text) {
+    public Message create(UUID userId, UUID channelId, List<UUID> attachmentIds, String text) {
         validateId(userId, channelId);
-        Message message = new Message(userId,channelId,text);
+        Message message = new Message(userId,channelId, attachmentIds, text);
         return repo.save(message);
     }
 

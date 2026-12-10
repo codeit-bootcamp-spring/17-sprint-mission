@@ -17,8 +17,8 @@ public class JCFUserService implements UserService {
 
 
     @Override
-    public User create(String name, String email, String nickname) {
-        User user = new User(name, email, nickname);
+    public User create(String name, String email, String nickname, UUID profileId) {
+        User user = new User(name, email, nickname, profileId);
         data.add(user);
         return user;
     }

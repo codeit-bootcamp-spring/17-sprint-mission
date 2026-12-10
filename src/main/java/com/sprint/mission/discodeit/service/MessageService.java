@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface MessageService {
-    Message create(UUID userId, UUID channelId, String text);
+    Message create(UUID userId, UUID channelId, List<UUID> attachmentIds, String text);
     Message read(UUID id);
     List<Message> readAll();
     void update(UUID id, String text);
