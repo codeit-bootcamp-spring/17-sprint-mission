@@ -8,6 +8,7 @@ package com.sprint.mission.discodeit.service.file;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
+import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.ChannelService;
 
 import java.io.*;
@@ -18,6 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class FileChannelService implements ChannelService {
     private final Path filePath = Path.of("file-data", "channels.ser");
@@ -27,8 +29,15 @@ public class FileChannelService implements ChannelService {
         if(!Files.exists(filePath)){
             return new HashMap<>();
         }
+
         try(ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))){
-            return (Map<UUID, Channel>) in.readObject();
+            if (!(in.readObject() instanceof Map<?, ?> rawMap)) {
+                throw new IllegalStateException("잘못된 파일 형식입니다.");
+            }
+            return rawMap.entrySet().stream()
+                    .filter(e -> e.getKey() instanceof UUID && e.getValue() instanceof Channel)
+                    .collect(Collectors.toMap(e -> (UUID) e.getKey(), e -> (Channel) e.getValue()));
+
         } catch (IOException | ClassNotFoundException e){
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }

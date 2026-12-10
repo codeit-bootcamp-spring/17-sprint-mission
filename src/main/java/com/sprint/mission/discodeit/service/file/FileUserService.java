@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.service.file;
 
+import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 
@@ -11,17 +12,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class FileUserService implements UserService {
     private final Path filePath = Path.of("file-data", "users.ser");
 
-    @SuppressWarnings("unchecked")
     private Map<UUID, User> load() {
         if(!Files.exists(filePath)){
             return new HashMap<>();
         }
+
         try(ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))){
-            return (Map<UUID, User>) in.readObject();
+            if (!(in.readObject() instanceof Map<?, ?> rawMap)) {
+                throw new IllegalStateException("잘못된 파일 형식입니다.");
+            }
+            return rawMap.entrySet().stream()
+                    .filter(e -> e.getKey() instanceof UUID && e.getValue() instanceof User)
+                    .collect(Collectors.toMap(e -> (UUID) e.getKey(), e -> (User) e.getValue()));
+
         } catch (IOException | ClassNotFoundException e){
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }

@@ -21,6 +21,7 @@ import static com.sprint.mission.discodeit.entity.ChannelType.PUBLIC;
 
 public class JavaApplication {
     public static void main(String[] args) {
+
         // 1. Repository & Service 초기화 (File 테스트 시 JCF를 File로만 변경)
         UserRepository userRepository = new JCFUserRepository();
         ChannelRepository channelRepository = new JCFChannelRepository();
