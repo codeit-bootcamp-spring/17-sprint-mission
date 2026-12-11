@@ -16,4 +16,6 @@ public interface ChannelRepository {
     List<Channel> findByName(String name);
 
     void deleteById(UUID id);
+
+    boolean existsId(UUID id);
 }

@@ -40,4 +40,9 @@ public class JCFChannelRepository implements ChannelRepository {
     public void deleteById(UUID id) {
         data.remove(id);
     }
+
+    @Override
+    public boolean existsId(UUID id) {
+        return findAll().stream().anyMatch(x -> x.getId().equals(id));
+    }
 }

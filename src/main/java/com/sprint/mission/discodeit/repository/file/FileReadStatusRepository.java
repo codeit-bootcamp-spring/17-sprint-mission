@@ -51,6 +51,13 @@ public class FileReadStatusRepository implements ReadStatusRepository {
     }
 
     @Override
+    public Optional<ReadStatus> findByUserIdAndChannelId(UUID userId, UUID channelId) {
+        return findAll().stream()
+                .filter(x -> x.getUserId().equals(userId) && x.getChannelId().equals(channelId))
+                .findFirst();
+    }
+
+    @Override
     public void deleteById(UUID id) {
         IOUtils.delete(IOUtils.getFilePath(directory,id));
     }
