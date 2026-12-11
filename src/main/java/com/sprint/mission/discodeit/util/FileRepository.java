@@ -58,7 +58,7 @@ public class FileRepository<T> {
              ObjectOutputStream oos = new ObjectOutputStream(fos)) {
             oos.writeObject(data);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("파일 세이브 실패" + e);
         }
     }
 

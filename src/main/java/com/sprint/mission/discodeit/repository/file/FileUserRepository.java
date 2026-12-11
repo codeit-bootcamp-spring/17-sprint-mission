@@ -19,7 +19,7 @@ public class FileUserRepository implements UserRepository {
     private final FileRepository<User> repository;
 
     public FileUserRepository() {
-        this.repository = new FileRepository<User>(Path.of(System.getProperty("user.dir"), "data", "users"));
+        this.repository = new FileRepository<User>(Path.of(System.getProperty("user.dir"), "data", "Users"));
     }
 
 

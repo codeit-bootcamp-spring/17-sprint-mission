@@ -12,7 +12,7 @@ public record ChannelDto(
         Instant updatedAt,
         Channel.ChannelType channelType,
         String channelName,
-        List<UUID> particpantIds,
+        List<UUID> participantIds,
         Instant lastMessageAt
 ) {
 }

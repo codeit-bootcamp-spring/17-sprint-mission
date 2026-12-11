@@ -5,11 +5,13 @@ import com.sprint.mission.discodeit.entity.User;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
+import java.io.Serializable;
 import java.time.Instant;
 import java.util.UUID;
 
 @Getter
-public class ReadStatus {
+public class ReadStatus implements Serializable {
+    private static final long serialVersionUID = 1L;
     private final UUID id;
     private final UUID userId;
     private final UUID channelId;

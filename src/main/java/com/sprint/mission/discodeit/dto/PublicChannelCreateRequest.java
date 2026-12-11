@@ -6,8 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record PublicChannelCreateRequest(
-        Channel.ChannelType channelType,
         String channelName,
-        List<UUID> particpantIds
+        List<UUID> participantIds
 ) {
 }

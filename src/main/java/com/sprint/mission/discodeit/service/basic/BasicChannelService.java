@@ -8,6 +8,7 @@ import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
+import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.status.ReadStatus;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class BasicChannelService implements ChannelService {
     private final ChannelRepository channelRepository;
     private final ReadStatusRepository readStatusRepository;
     private final MessageRepository messageRepository;
+    private final UserRepository userRepository;
 
     private Channel findChannel(UUID channelId){
 
@@ -36,14 +38,14 @@ public class BasicChannelService implements ChannelService {
                 .max(Comparator.naturalOrder())
                 .orElse(null);
 
-        List<UUID> particpantIds = channel.getChannelType() == Channel.ChannelType.PRIVATE ?
+        List<UUID> participantIds = channel.getChannelType() == Channel.ChannelType.PRIVATE ?
                 readStatusRepository.findAllByChannelId(channel.getId()).stream()
                         .map(ReadStatus::getUserId)
                         .toList() : List.of();
 
 
         return new ChannelDto(channel.getId(),channel.getCreatedAt(), channel.getUpdatedAt(), channel.getChannelType(), channel.getChannelName(),
-                particpantIds, lastMessageAt);
+                participantIds, lastMessageAt);
     }
 
     @Override
@@ -57,11 +59,17 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto createPrivate(PrivateChannelCreateRequest request) {
+        for (UUID userId : request.participantIds()) {
+            if (userRepository.findById(userId).isEmpty()) {
+                throw new NoSuchElementException("User with id " + userId + " not found");
+            }
+        }
+
         Channel channel = new Channel(Channel.ChannelType.PRIVATE, null);
 
         channelRepository.save(channel);
 
-        for (UUID userId : request.particpantIds()) {
+        for (UUID userId : request.participantIds()) {
 
             ReadStatus readStatus = new ReadStatus(userId, channel.getId(), channel.getCreatedAt());
             readStatusRepository.save(readStatus);

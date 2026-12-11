@@ -22,7 +22,7 @@ import com.sprint.mission.discodeit.service.basic.BasicUserService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
-
+import java.util.List;
 import java.util.Optional;
 
 @SpringBootApplication
@@ -33,8 +33,13 @@ public class DiscodeitApplication {
     }
 
 
-    static ChannelDto setupChannel(ChannelService channelService, PublicChannelCreateRequest request) {
+    static ChannelDto setupPublicChannel(ChannelService channelService, PublicChannelCreateRequest request) {
         ChannelDto channel = channelService.createPublic(request);
+        return channel;
+    }
+
+    static ChannelDto setupPrivateChannel(ChannelService channelService, PrivateChannelCreateRequest request) {
+        ChannelDto channel = channelService.createPrivate(request);
         return channel;
     }
 
@@ -51,7 +56,6 @@ public class DiscodeitApplication {
 
 
         // 유저서비스 인스턴스 생성
-        UserRepository userRepository = new FileUserRepository();
         BasicUserService userService = context.getBean(BasicUserService.class);
 
         // maru3374라는 유저1 생성
@@ -77,38 +81,51 @@ public class DiscodeitApplication {
         // 모든 유저 조회
         System.out.println(userService.findByAll());
 
+
+
         //---------------------------------------------------------------------------------------------
+        System.out.println();
+        System.out.println();
+        System.out.println("---------------------채널 테스트------------------------------");
 
 
         // 채널서비스 인스턴스 생성
-        ChannelRepository channelRepository = new FileChannelRepository();
         BasicChannelService channelService = context.getBean(BasicChannelService.class);
 
         // 채널타입 PUBLIC이고 채널이름은 codeit인 채널1 생성
-        // 채널타입 PRIVATE이고 채널이름은 myChannel인 채널2 생성
-        ChannelDto ch1 = setupChannel(channelService,new PublicChannelCreateRequest(Channel.ChannelType.PUBLIC, "codeit", null));
+        ChannelDto ch1 = setupPublicChannel(channelService,new PublicChannelCreateRequest("codeit", null));
 
-        ChannelDto ch2 = setupChannel(channelService,new PublicChannelCreateRequest(Channel.ChannelType.PUBLIC, "myChannel", null));
+        ChannelDto ch2 = setupPublicChannel(channelService,new PublicChannelCreateRequest("myChannel", null));
+
+
+        ChannelDto ch3 = setupPrivateChannel(channelService,new PrivateChannelCreateRequest(List.of(u1.id())));
+
+
 
         // 모든 채널 조회
+        System.out.println(channelService.findAllByUserId(u1.id()));
         System.out.println(channelService.find(ch1.id()));
 
-        // 채널2의 이름을 mymyChannel로 수정하고 채널타입을 PUBLIC으로 수정
-        channelService.update(ch2.id(), new PublicChannelCreateRequest(Channel.ChannelType.PUBLIC, "mymyChannel", null));
+        // 채널2의 이름을 mymyChannel로 수정
+        channelService.update(ch2.id(), new PublicChannelCreateRequest("mymyChannel", null));
 
 
         // 채널1 삭제
         channelService.delete(ch1.id());
 
         // 모든 채널 조회
-        System.out.println(channelService.find(ch1.id()));
 
+        System.out.println(channelService.find(ch2.id()));
+        System.out.println(channelService.find(ch2.id()).channelName());
+        System.out.println(channelService.find(ch3.id()));
 
         //---------------------------------------------------------------------------------------------
 
+        System.out.println();
+        System.out.println();
+        System.out.println("---------------------메시지 테스트------------------------------");
 
         // 메시지서비스 인스턴스 생성
-        MessageRepository messageRepository = new FileMessageRepository();
         BasicMessageService messageService = context.getBean(BasicMessageService.class);
 
         // 채널2에 유저1이 작성한 메시지 1 생성
@@ -125,6 +142,9 @@ public class DiscodeitApplication {
 
         // 채널2에서 있던 메시지들 찾기
         System.out.println(messageService.findByChannel(ch2.id()));
+
+
+        System.out.println(messageService.findByUser(u1.id()));
     }
 
 }

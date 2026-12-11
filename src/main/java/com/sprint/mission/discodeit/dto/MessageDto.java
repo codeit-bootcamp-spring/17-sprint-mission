@@ -7,7 +7,7 @@ import java.util.UUID;
 public record MessageDto(
         UUID id,
         Instant createdAt,
-        Instant updateAt,
+        Instant updatedAt,
         UUID userId,
         UUID channelId,
         List<UUID> attachments
