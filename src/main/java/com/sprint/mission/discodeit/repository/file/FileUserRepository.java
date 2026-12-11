@@ -73,4 +73,9 @@ public class FileUserRepository implements UserRepository {
         data.remove(id);
         write(data);
     }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream().anyMatch(user -> user.getUsername().equals(username));
+    }
 }
