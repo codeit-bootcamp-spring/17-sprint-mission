@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit;
 
 import com.sprint.mission.discodeit.dto.*;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
@@ -29,6 +30,11 @@ import java.util.Optional;
 public class DiscodeitApplication {
     static UserDto setupUser(UserService userService, UserCreateRequest request) {
         UserDto user = userService.create(new UserCreateRequest(request.name(), request.email(), request.password()));
+        return user;
+    }
+
+    static UserDto setupUser(UserService userService, UserCreateRequest request, BinaryContentCreateRequest binaryContent) {
+        UserDto user = userService.create(new UserCreateRequest(request.name(), request.email(), request.password()), binaryContent);
         return user;
     }
 
@@ -62,8 +68,13 @@ public class DiscodeitApplication {
         // ch0318라는 유저2 생성
 
 
+
+        byte[] fakeImage = "fake-image-bytes".getBytes();
+
         UserDto u1 = setupUser(userService, new UserCreateRequest("maru3374", "nice2560@naver.com","1234"));
         UserDto u2 = setupUser(userService, new UserCreateRequest("ch0318", "love6786@gmail.com", "5678"));
+        UserDto u3 = setupUser(userService, new UserCreateRequest("jiwoo4679", "like3345@naver.com", "6574"),
+                new BinaryContentCreateRequest("profile.png", fakeImage));
 
 
         // 모든 유저 조회

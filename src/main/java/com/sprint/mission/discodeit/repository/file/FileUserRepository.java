@@ -3,6 +3,8 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.util.FileRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Repository;
 
@@ -15,11 +17,13 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "file")
 public class FileUserRepository implements UserRepository {
     private final FileRepository<User> repository;
 
-    public FileUserRepository() {
-        this.repository = new FileRepository<User>(Path.of(System.getProperty("user.dir"), "data", "Users"));
+    public FileUserRepository(
+        @Value("${discodeit.repository.file-directory:data}") String rootDir) {
+        this.repository = new FileRepository<User>(Path.of(System.getProperty("user.dir"), rootDir, "Users"));
     }
 
 

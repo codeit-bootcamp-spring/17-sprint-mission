@@ -35,6 +35,15 @@ public class BasicReadStatusService implements ReadStatusService {
                 .orElseThrow(() -> new NoSuchElementException("채널을 찾을 수 없습니다" + channelId));
     }
 
+    private void validateReadStatusNotExists(UUID userId, UUID channeId){
+        boolean isExists = readStatusRepository.findAllByUserId(userId).stream()
+                .anyMatch(r -> r.getChannelId().equals(channeId));
+
+        if (isExists)
+            throw new IllegalArgumentException("이미 존재하는 ReadStatus 입니다. userId : "
+                    + userId + ", channelId : " + channeId);
+    }
+
     private ReadStatusDto toDto(ReadStatus readStatus){
         return new ReadStatusDto(readStatus.getId(), readStatus.getCreatedAt(), readStatus.getUpdatedAt(),
                 readStatus.getUserId(), readStatus.getChannelId());

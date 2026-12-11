@@ -26,8 +26,13 @@ public class BasicUserStatusService implements UserStatusService {
                 .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다" + userId));
     }
 
+    private void validateUsrStatusNotExists(UUID userId){
+        if (userStatusRepository.findByUserId(userId).isPresent())
+            throw new IllegalArgumentException("이미 유저 정보가 존재합니다." + userId);
+    }
+
     private UserStatusDto toDto(UserStatus userStatus){
-        return new UserStatusDto(userStatus.getId(), userStatus.getUserId(), userStatus.getCreatedAt(), userStatus.getUpdateAt());
+        return new UserStatusDto(userStatus.getId(), userStatus.getCreatedAt(), userStatus.getUpdatedAt(), userStatus.getUserId());
     }
 
     private UserStatus findUserStatus(UUID id) {
@@ -38,6 +43,7 @@ public class BasicUserStatusService implements UserStatusService {
     @Override
     public UserStatusDto create(UserStatusCreateRequest request){
         validateUserExists(request.userId());
+        validateUsrStatusNotExists(request.userId());
 
         UserStatus userStatus = new UserStatus(request.userId(), request.lastActiveAt());
 

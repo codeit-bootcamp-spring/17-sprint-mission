@@ -3,17 +3,22 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.util.FileRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
 import java.util.*;
 
 @Repository
+@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "file")
 public class FileBinaryContentRepository implements BinaryContentRepository {
     private final FileRepository<BinaryContent> repository;
 
-    public FileBinaryContentRepository(){
-        this.repository = new FileRepository<BinaryContent>(Path.of(System.getProperty("user.dir"), "data", "BinaryContents"));
+    public FileBinaryContentRepository(
+            @Value("${discodeit.repository.file-directory:data}") String rootDir
+    ){
+        this.repository = new FileRepository<BinaryContent>(Path.of(System.getProperty("user.dir"), rootDir, "BinaryContents"));
     }
 
     @Override

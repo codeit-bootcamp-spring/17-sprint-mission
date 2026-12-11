@@ -5,8 +5,9 @@ import java.util.UUID;
 
 public record UserStatusDto(
         UUID id,
-        UUID userId,
         Instant createdAt,
-        Instant updateAt
+        Instant updateAt,
+        UUID userId
+
 ) {
 }

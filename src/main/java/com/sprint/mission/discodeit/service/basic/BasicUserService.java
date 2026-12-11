@@ -146,7 +146,6 @@ public class BasicUserService implements UserService {
         if (user.getProfileId() != null)
             binaryContentRepository.delete(user.getProfileId());
 
-
         userStatusRepository.deleteByUserId(userId);
 
         userRepository.delete(userId);

@@ -17,14 +17,14 @@ public class UserStatus implements Serializable {
 
 
     private final Instant createdAt;
-    private Instant updateAt;
+    private Instant updatedAt;
     private Instant lastActiveAt;
 
     public UserStatus(UUID userId, Instant lastActiveAt){
         this.id = UUID.randomUUID();
         this.userId = userId;
         this.createdAt = Instant.now();
-        this.updateAt = createdAt;
+        this.updatedAt = createdAt;
         this.lastActiveAt = lastActiveAt;
     }
 
@@ -32,7 +32,7 @@ public class UserStatus implements Serializable {
         if (!newActiveAt.equals(this.lastActiveAt)) {
             this.lastActiveAt = newActiveAt;
         }
-        this.updateAt = Instant.now();
+        this.updatedAt = Instant.now();
     }
 
     public boolean isOnline(){
