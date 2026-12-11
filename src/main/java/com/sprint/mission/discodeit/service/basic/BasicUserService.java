@@ -105,7 +105,7 @@ public class BasicUserService implements UserService {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id= " + userId));
     }
-    // User를 응당 DTO로 바꿉니다. find findAll이 같이 써서 결과가 어긋나지 않습니다.
+    // User를 응답 DTO로 바꿉니다. find findAll이 같이 써서 결과가 어긋나지 않습니다.
     private UserDto toDto(User user) {
         boolean online = userStatusRepository.findByUserId(user.getId())
                 .map(UserStatus::isOnline)
