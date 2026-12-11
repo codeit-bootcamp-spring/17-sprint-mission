@@ -1,6 +1,6 @@
 package com.sprint.mission.discodeit.service.basic;
 
-import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.dto.UserDto;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -15,27 +15,27 @@ public class BasicUserService implements UserService {
     private final UserRepository userRepository;
 
     @Override
-    public User create(String username, String email, String password){
-        User user = new User(username, email, password, null);
-        return userRepository.save(user);
+    public UserDto create(String username, String email, String password){
+        UserDto userdto = new userdto(username, email, password, null);
+        return userRepository.save(UserDto);
     }
 
     @Override
-    public  User find(UUID userId){
+    public  UserDto find(UUID userId){
         return userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + userId));
     }
 
     @Override
-    public List<User> findAll(){
+    public List<UserDto> findAll(){
         return userRepository.findAll();
     }
 
     @Override
-    public User update(UUID userId, String username, String email, String password){
-        User user = find(userId);
-        user.update(username, email, password);
-        return userRepository.save(user);
+    public UserDto update(UUID userId, String username, String email, String password){
+        UserDto userdto = find(userId);
+        UserDto.update(username, email, password);
+        return userRepository.save(UserDto);
     }
 
     @Override
