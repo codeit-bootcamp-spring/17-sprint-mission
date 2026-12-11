@@ -7,7 +7,7 @@ public class Message implements Serializable {
 
     private final UUID id;
     private final Long createdAt;
-    private Long updateAt;
+    private Long updatedAt;
 
     private String content;
     private final UUID channelId;
@@ -27,8 +27,8 @@ public class Message implements Serializable {
     public Long getCreatedAt() {
         return createdAt;
     }
-    public Long getUpdateAt() {
-        return updateAt;
+    public Long getUpdatedAt() {
+        return updatedAt;
     }
     public String getContent() {
         return content;
@@ -41,7 +41,7 @@ public class Message implements Serializable {
     }
     public void update(String content) {
         this.content = content;
-        this.updateAt = System.currentTimeMillis();
+        this.updatedAt = System.currentTimeMillis();
     }
     @Override
     public String toString() {

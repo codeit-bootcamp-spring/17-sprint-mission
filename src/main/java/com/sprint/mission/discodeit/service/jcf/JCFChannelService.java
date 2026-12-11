@@ -33,6 +33,7 @@ public class JCFChannelService implements ChannelService{
         }
         return channel;
     }
+    @Override
     public List<Channel> findAll() {
         return new ArrayList<>(data.values());
     }

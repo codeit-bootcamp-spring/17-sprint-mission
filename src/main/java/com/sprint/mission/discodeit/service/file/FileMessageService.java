@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.UUID;
 
 public class FileMessageService implements MessageService {
-    private final Path filePath = Path.of("file-data", "mesaage.ser");
+    private final Path filePath = Path.of("file-data", "message.ser");
 
     private final UserService userService;
     private final ChannelService channelService;
