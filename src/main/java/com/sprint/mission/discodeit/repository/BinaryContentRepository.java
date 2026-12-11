@@ -10,6 +10,7 @@ public interface BinaryContentRepository {
     BinaryContent save(BinaryContent binaryContent);
     Optional<BinaryContent> findById(UUID id);
     List<BinaryContent> findAll();
+    List<BinaryContent> findAllByIdIn(List<UUID> ids);
     boolean existsById(UUID id);
     void deleteById(UUID id);
 }
