@@ -17,9 +17,7 @@ import com.sprint.mission.discodeit.repository.jcf.JCFUserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
-import com.sprint.mission.discodeit.service.basic.BasicChannelService;
-import com.sprint.mission.discodeit.service.basic.BasicMessageService;
-import com.sprint.mission.discodeit.service.basic.BasicUserService;
+import com.sprint.mission.discodeit.service.basic.*;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -64,6 +62,13 @@ public class DiscodeitApplication {
         // 유저서비스 인스턴스 생성
         BasicUserService userService = context.getBean(BasicUserService.class);
 
+        // 유저 스테이터스 서비스 생성
+        BasicUserStatusService userStatusService = context.getBean(BasicUserStatusService.class);
+
+        // BinaryContent 서비스 생성
+        BasicBinaryContentService binaryContentService = context.getBean(BasicBinaryContentService.class);
+
+
         // maru3374라는 유저1 생성
         // ch0318라는 유저2 생성
 
@@ -73,6 +78,8 @@ public class DiscodeitApplication {
 
         UserDto u1 = setupUser(userService, new UserCreateRequest("maru3374", "nice2560@naver.com","1234"));
         UserDto u2 = setupUser(userService, new UserCreateRequest("ch0318", "love6786@gmail.com", "5678"));
+
+        // 가짜 프로필을 유저3에게 추가
         UserDto u3 = setupUser(userService, new UserCreateRequest("jiwoo4679", "like3345@naver.com", "6574"),
                 new BinaryContentCreateRequest("profile.png", fakeImage));
 
@@ -89,6 +96,9 @@ public class DiscodeitApplication {
         // 유저2를 삭제
         userService.delete(u2.id());
 
+        // 유저 스테이터스 조회
+        System.out.println(userStatusService.findAll());
+
         // 모든 유저 조회
         System.out.println(userService.findByAll());
 
@@ -102,6 +112,9 @@ public class DiscodeitApplication {
 
         // 채널서비스 인스턴스 생성
         BasicChannelService channelService = context.getBean(BasicChannelService.class);
+
+        // ReadStatus 서비스 생성
+        BasicReadStatusService readStatusService = context.getBean(BasicReadStatusService.class);
 
         // 채널타입 PUBLIC이고 채널이름은 codeit인 채널1 생성
         ChannelDto ch1 = setupPublicChannel(channelService,new PublicChannelCreateRequest("codeit", null));
@@ -129,6 +142,10 @@ public class DiscodeitApplication {
         System.out.println(channelService.find(ch2.id()));
         System.out.println(channelService.find(ch2.id()).channelName());
         System.out.println(channelService.find(ch3.id()));
+
+
+        // 유저1 (messi8796)의 ReadStatus 조회
+        System.out.println(readStatusService.findAllByUserId(u1.id()));
 
         //---------------------------------------------------------------------------------------------
 
