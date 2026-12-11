@@ -1,9 +1,12 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
-
+@Getter
 public class Channel implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -11,43 +14,31 @@ public class Channel implements Serializable {
 
     private final UUID id;
 
-    private final Long createdAt;
+    private final Instant createdAt;
 
-    private Long updatedAt;
+    private Instant updatedAt;
 
     private String channelName;
     private ChannelType channelType;
 
     public Channel(ChannelType channelType, String channelName) {
         this.id = UUID.randomUUID();
-        this.createdAt = System.currentTimeMillis();
+        this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
 
         this.channelName = channelName;
         this.channelType = channelType;
     }
 
-    public UUID getChannelId() {
-        return this.id;
-    }
-
-    public Long getCreatedAt() {
-        return this.createdAt;
-    }
-
-    public String getChannelName() {
-        return this.channelName;
-    }
-
-    public ChannelType getChannelType() {
-        return this.channelType;
-    }
-
-    public void update(String channelName, ChannelType channelType) {
-        this.updatedAt = System.currentTimeMillis();
+    public void update(String channelName) {
+        this.updatedAt = Instant.now();
 
         this.channelName = channelName;
-        this.channelType = channelType;
+    }
+
+    @Override
+    public String toString() {
+        return "Channel { channelType : '" + channelType + ", " + "channelName : " + channelName + "' }";
     }
 
 
