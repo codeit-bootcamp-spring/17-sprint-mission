@@ -44,6 +44,13 @@ public class FileBinaryContentRepository implements BinaryContentRepository {
     }
 
     @Override
+    public List<BinaryContent> findAllByIdIn(List<UUID> ids) {
+        return findAll().stream()
+                .filter(x -> ids.contains(x.getId()))
+                .toList();
+    }
+
+    @Override
     public void deleteById(UUID id) {
         IOUtils.delete(IOUtils.getFilePath(directory,id));
     }

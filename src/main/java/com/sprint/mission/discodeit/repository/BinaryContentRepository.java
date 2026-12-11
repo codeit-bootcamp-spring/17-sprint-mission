@@ -15,5 +15,7 @@ public interface BinaryContentRepository {
 
     Optional<BinaryContent> findByName(String name);
 
+    List<BinaryContent> findAllByIdIn(List<UUID> ids);
+
     void deleteById(UUID id);
 }
