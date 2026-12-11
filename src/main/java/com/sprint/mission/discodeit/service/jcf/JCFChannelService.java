@@ -25,7 +25,7 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public Channel read(UUID id) {
+    public Channel find(UUID id) {
         return data.stream()
                 .filter(x -> x.getId().equals(id))
                 .findFirst()
@@ -33,19 +33,19 @@ public class JCFChannelService implements ChannelService {
     }
 
     @Override
-    public List<Channel> readAll() {
+    public List<Channel> findAll() {
         return List.copyOf(data);
     }
 
     @Override
     public void update(UUID id, String name) {
-        Channel channel = read(id);
+        Channel channel = find(id);
         if(channel != null) channel.updateName(name);
     }
 
     @Override
     public void delete(UUID id) {
-        Channel channel = read(id);
+        Channel channel = find(id);
         if(channel !=null) data.remove(channel);
     }
 

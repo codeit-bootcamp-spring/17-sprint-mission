@@ -1,10 +1,10 @@
 package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
-import com.sprint.mission.discodeit.service.ChannelService;
+import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.MessageService;
-import com.sprint.mission.discodeit.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,17 +15,17 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Service
 public class BasicMessageService implements MessageService {
-    private final MessageRepository repo;
-    private final UserService userService;
-    private final ChannelService channelService;
+    private final MessageRepository messageRepository;
+    private final UserRepository userRepository;
+    private final ChannelRepository channelRepository;
 
     private void validateId(UUID userId, UUID channelId){
-        if (userService.find(userId) == null) {
-            throw new IllegalArgumentException("존재하지 않는 사용자입니다.");
+        if (userRepository.findById(userId).isEmpty()) {
+            throw new IllegalArgumentException("존재하지 않는 사용자입니다." + userId);
         }
 
-        if (channelService.read(channelId) == null) {
-            throw new IllegalArgumentException("존재하지 않는 채널입니다.");
+        if (channelRepository.findById(channelId).isEmpty()) {
+            throw new IllegalArgumentException("존재하지 않는 채널입니다." + channelId);
         }
     }
 
@@ -33,34 +33,34 @@ public class BasicMessageService implements MessageService {
     public Message create(UUID userId, UUID channelId, List<UUID> attachmentIds, String text) {
         validateId(userId, channelId);
         Message message = new Message(userId,channelId, attachmentIds, text);
-        return repo.save(message);
+        return messageRepository.save(message);
     }
 
     @Override
-    public Message read(UUID id) {
-        return repo.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다." + id));
+    public Message find(UUID id) {
+        return messageRepository.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다." + id));
     }
 
     @Override
-    public List<Message> readAll() {
-        return repo.findAll();
+    public List<Message> findAll() {
+        return messageRepository.findAll();
     }
 
     @Override
     public void update(UUID id, String text) {
-        Message message = read(id);
+        Message message = find(id);
 
         message.updateText(text);
-        repo.save(message);
+        messageRepository.save(message);
     }
 
     @Override
     public void delete(UUID id) {
-        repo.deleteById(id);
+        messageRepository.deleteById(id);
     }
 
     @Override
     public List<Message> findByText(String text) {
-        return repo.findByText(text);
+        return messageRepository.findByText(text);
     }
 }

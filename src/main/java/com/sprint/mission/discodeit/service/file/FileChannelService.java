@@ -26,21 +26,21 @@ public class FileChannelService  implements ChannelService{
     }
 
     @Override
-    public Channel read(UUID id) {
-        return readAll().stream()
+    public Channel find(UUID id) {
+        return findAll().stream()
                 .filter(x -> x.getId().equals(id))
                 .findFirst()
                 .orElse(null);
     }
 
     @Override
-    public List<Channel> readAll() {
+    public List<Channel> findAll() {
         return IOUtils.load(directory,Channel.class);
     }
 
     @Override
     public void update(UUID id, String name) {
-        Channel channel = read(id);
+        Channel channel = find(id);
         if(channel != null){
             channel.updateName(name);
             IOUtils.save(IOUtils.getFilePath(directory, id), channel);
@@ -54,7 +54,7 @@ public class FileChannelService  implements ChannelService{
 
     @Override
     public List<Channel> findByText(String text) {
-        return readAll().stream()
+        return findAll().stream()
                 .filter(x -> x.getName().equals(text))
                 .toList();
     }

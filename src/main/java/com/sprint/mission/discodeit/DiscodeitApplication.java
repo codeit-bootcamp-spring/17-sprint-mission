@@ -5,8 +5,6 @@ import com.sprint.mission.discodeit.dto.UserDto;
 import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
-import com.sprint.mission.discodeit.entity.Message;
-import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
@@ -14,9 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
-
-import java.util.List;
-import java.util.UUID;
 
 @Slf4j
 @SpringBootApplication
@@ -56,9 +51,9 @@ public class DiscodeitApplication {
 		System.out.println("유저 조회:");
 		userService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.username(), x.id())));
 		System.out.println("\n채널 조회:");
-		channelService.readAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getName(), x.getId())));
+		channelService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getName(), x.getId())));
 		System.out.println("\n메세지 조회:");
-		messageService.readAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getText(), x.getId())));
+		messageService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getText(), x.getId())));
 
 
 		System.out.println("\n1명 조회:");

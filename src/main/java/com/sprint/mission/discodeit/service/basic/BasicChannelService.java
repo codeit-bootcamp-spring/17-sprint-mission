@@ -22,18 +22,18 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public Channel read(UUID id) {
+    public Channel find(UUID id) {
         return repo.findById(id).orElseThrow(() -> new RuntimeException("채널을 찾을 수 없습니다: " + id));
     }
 
     @Override
-    public List<Channel> readAll() {
+    public List<Channel> findAll() {
         return repo.findAll();
     }
 
     @Override
     public void update(UUID id, String text) {
-        Channel channel = read(id);
+        Channel channel = find(id);
 
         channel.updateName(text);
         repo.save(channel);
