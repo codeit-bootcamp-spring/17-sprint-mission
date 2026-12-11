@@ -1,25 +1,27 @@
 package com.sprint.mission.discodeit.entity;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
-public class User  implements Serializable {
+public class User implements Serializable {
     private static final long serialVersionUID = 1L;
-    //객체 User 정보 입력
-    private final UUID id;
-    private final Long createdAt;
+
+    private UUID id;
+    private Long createdAt;
     private Long updatedAt;
+    //
     private String username;
     private String email;
     private String password;
 
     public User(String username, String email, String password) {
         this.id = UUID.randomUUID();
-        this.createdAt = System.currentTimeMillis();
+        this.createdAt = Instant.now().getEpochSecond();
+        //
         this.username = username;
         this.email = email;
         this.password = password;
-
     }
 
     public UUID getId() {
@@ -46,14 +48,23 @@ public class User  implements Serializable {
         return password;
     }
 
-    public void update(String username, String email, String password) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.updatedAt = System.currentTimeMillis();
-    }
-    @Override
-    public String toString() {
-        return "User{id=" + id + ", username='" + username + "', email='" + email + "'}";
+    public void update(String newUsername, String newEmail, String newPassword) {
+        boolean anyValueUpdated = false;
+        if (newUsername != null && !newUsername.equals(this.username)) {
+            this.username = newUsername;
+            anyValueUpdated = true;
+        }
+        if (newEmail != null && !newEmail.equals(this.email)) {
+            this.email = newEmail;
+            anyValueUpdated = true;
+        }
+        if (newPassword != null && !newPassword.equals(this.password)) {
+            this.password = newPassword;
+            anyValueUpdated = true;
+        }
+
+        if (anyValueUpdated) {
+            this.updatedAt = Instant.now().getEpochSecond();
+        }
     }
 }
