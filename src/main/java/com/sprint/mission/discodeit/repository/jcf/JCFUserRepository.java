@@ -3,10 +3,7 @@ package com.sprint.mission.discodeit.repository.jcf;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class JCFUserRepository implements UserRepository {
@@ -28,19 +25,34 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public User findById(UUID id) {
-        return data.get(id);
+    public Optional<User> findById(UUID id) {
+        return Optional.ofNullable(data.get(id));
     }
 
     @Override
-    public List<User> findByName(String name) {
+    public Optional<User> findByName(String name) {
         return data.values().stream()
                 .filter(x -> x.getName().equals(name))
-                .collect(Collectors.toList());
+                .findFirst();
     }
 
     @Override
     public void deleteById(UUID id) {
         data.remove(id);
+    }
+
+    @Override
+    public boolean existsId(UUID id) {
+        return findAll().stream().anyMatch(x -> x.getId().equals(id));
+    }
+
+    @Override
+    public boolean existsName(String name) {
+        return findAll().stream().anyMatch(x -> x.getName().equals(name));
+    }
+
+    @Override
+    public boolean existsEmail(String email) {
+        return findAll().stream().anyMatch(x -> x.getEmail().equals(email));
     }
 }

@@ -3,13 +3,16 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.service.util.IOUtils;
+import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Repository
 public class FileMessageRepository implements MessageRepository {
     private final Path directory;
 
@@ -30,8 +33,15 @@ public class FileMessageRepository implements MessageRepository {
     }
 
     @Override
-    public Message findById(UUID id) {
-        return IOUtils.loadOne(IOUtils.getFilePath(directory,id),Message.class);
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(x -> x.getChannelId().equals(channelId))
+                .toList();
+    }
+
+    @Override
+    public Optional<Message> findById(UUID id) {
+        return Optional.ofNullable(IOUtils.loadOne(IOUtils.getFilePath(directory,id),Message.class));
     }
 
     @Override
@@ -44,5 +54,10 @@ public class FileMessageRepository implements MessageRepository {
     @Override
     public void deleteById(UUID id) {
         IOUtils.delete(IOUtils.getFilePath(directory,id));
+    }
+
+    @Override
+    public void deleteByChannelId(UUID channelId) {
+        findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
     }
 }

@@ -1,35 +1,34 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
+import java.util.List;
 import java.util.UUID;
 
+@Getter
 public class Message extends Entity{
     private static final long serialVersionUID = 1L;
 
-    private final UUID userId;
-    public UUID getUserId() {
-        return userId;
-    }
-
+    private final UUID authorId;
     private final UUID channelId;
-    public UUID getChannelId() {
-        return channelId;
-    }
-
+    private List<UUID> attachmentIds;
     private String text;
-    public String getText(){
-        return text;
-    }
 
+    public Message(UUID authorId, UUID channelId, List<UUID> attachmentIds, String text){
+        this.authorId = authorId;
+        this.channelId = channelId;
+        this.attachmentIds = attachmentIds;
+        this.text = text;
+    }
 
     public void updateText(String text){
         this.text = text;
         updateTimestamp();
     }
 
-    public Message(UUID userId, UUID channelId, String text){
-        this.userId = userId;
-        this.channelId = channelId;
-        this.text = text;
+    public void updateContents(List<UUID> attachmentIds){
+        this.attachmentIds = attachmentIds;
+        updateTimestamp();
     }
 
 }
