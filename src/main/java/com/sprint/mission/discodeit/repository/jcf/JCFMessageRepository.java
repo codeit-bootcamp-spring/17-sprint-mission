@@ -30,6 +30,13 @@ public class JCFMessageRepository implements MessageRepository {
     }
 
     @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(x -> x.getChannelId().equals(channelId))
+                .toList();
+    }
+
+    @Override
     public List<Message> findByText(String text) {
         return data.values().stream()
                 .filter(x -> x.getText().equals(text))
@@ -39,5 +46,10 @@ public class JCFMessageRepository implements MessageRepository {
     @Override
     public void deleteById(UUID id) {
         data.remove(id);
+    }
+
+    @Override
+    public void deleteByChannelId(UUID channelId) {
+        findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
     }
 }

@@ -42,6 +42,11 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
+    public boolean existsId(UUID id) {
+        return findAll().stream().anyMatch(x -> x.getId().equals(id));
+    }
+
+    @Override
     public boolean existsName(String name) {
         return findAll().stream().anyMatch(x -> x.getName().equals(name));
     }

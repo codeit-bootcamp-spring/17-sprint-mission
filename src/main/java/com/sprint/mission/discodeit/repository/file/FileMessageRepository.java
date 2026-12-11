@@ -33,6 +33,13 @@ public class FileMessageRepository implements MessageRepository {
     }
 
     @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(x -> x.getChannelId().equals(channelId))
+                .toList();
+    }
+
+    @Override
     public Optional<Message> findById(UUID id) {
         return Optional.ofNullable(IOUtils.loadOne(IOUtils.getFilePath(directory,id),Message.class));
     }
@@ -47,5 +54,10 @@ public class FileMessageRepository implements MessageRepository {
     @Override
     public void deleteById(UUID id) {
         IOUtils.delete(IOUtils.getFilePath(directory,id));
+    }
+
+    @Override
+    public void deleteByChannelId(UUID channelId) {
+        findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
     }
 }

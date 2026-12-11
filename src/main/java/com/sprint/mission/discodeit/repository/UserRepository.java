@@ -17,6 +17,7 @@ public interface UserRepository {
 
     void deleteById(UUID id);
 
+    boolean existsId(UUID id);
     boolean existsName(String name);
     boolean existsEmail(String email);
 }

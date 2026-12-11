@@ -13,7 +13,11 @@ public interface MessageRepository {
 
     Optional<Message> findById(UUID id);
 
+    List<Message> findAllByChannelId(UUID channelId);
+
     List<Message> findByText(String text);
 
     void deleteById(UUID id);
+
+    void deleteByChannelId(UUID channelId);
 }

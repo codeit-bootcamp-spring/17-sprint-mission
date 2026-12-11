@@ -21,4 +21,9 @@ public class Channel extends Entity{
         updateTimestamp();
     }
 
+    public void updateDescription(String description){
+        this.description = description;
+        updateTimestamp();
+    }
+
 }

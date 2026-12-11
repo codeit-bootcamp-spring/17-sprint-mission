@@ -14,7 +14,10 @@ public interface ReadStatusRepository {
 
     Optional<ReadStatus> findById(UUID id);
 
-    List<ReadStatus> findByName(String name);
+    List<ReadStatus> findAllByChannelId(UUID channelId);
+
+    List<ReadStatus> findAllByUserId(UUID userId);
 
     void deleteById(UUID id);
+    void deleteByChannelId(UUID channelId);
 }
