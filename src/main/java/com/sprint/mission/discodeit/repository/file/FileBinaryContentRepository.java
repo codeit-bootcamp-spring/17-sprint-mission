@@ -3,6 +3,8 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
@@ -11,9 +13,14 @@ import java.nio.file.Path;
 import java.util.*;
 
 @Repository
+@ConditionalOnProperty(name= "discodeit.repository.type",
+havingValue = "file")
 public class FileBinaryContentRepository implements BinaryContentRepository {
-    private final Path filePath = Path.of("file-data", "binary-contents.ser");   // 파일 이름 겹치지 않게
+    private final Path filePath;
 
+    public FileBinaryContentRepository(@Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory) {
+        this.filePath = Path.of(fileDirectory, "binary-content.ser");
+    }
     @SuppressWarnings("unchecked")
     private Map<UUID, BinaryContent> load() {
         if (!Files.exists(filePath)) {

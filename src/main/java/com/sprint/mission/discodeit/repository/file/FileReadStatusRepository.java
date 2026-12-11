@@ -2,6 +2,8 @@ package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
@@ -10,9 +12,14 @@ import java.nio.file.Path;
 import java.util.*;
 
 @Repository
+@ConditionalOnProperty(name= "discodeit.repository.type",
+        havingValue = "file")
 public class FileReadStatusRepository implements ReadStatusRepository {
-    private final Path filePath = Path.of("file-data", "read-statuses.ser");   // 파일 이름 겹치지 않게
+    private final Path filePath;
 
+    public FileReadStatusRepository(@Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory) {
+        this.filePath = Path.of(fileDirectory, "read-status.ser");
+    }
     @SuppressWarnings("unchecked")
     private Map<UUID, ReadStatus> load() {
         if (!Files.exists(filePath)) {

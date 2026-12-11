@@ -3,6 +3,8 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.MessageRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
@@ -10,9 +12,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 @Repository
+@ConditionalOnProperty(name= "discodeit.repository.type",
+        havingValue = "file")
 public class FileMessageRepository implements MessageRepository {
-    private final Path filePath = Path.of("file-data", "message.ser");
+    private final Path filePath;
 
+    public FileMessageRepository(@Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory) {
+        this.filePath = Path.of(fileDirectory, "message.ser");
+    }
     @SuppressWarnings("unchecked")
     private Map<UUID, Message> load() {
         if (!Files.exists(filePath)) {
