@@ -61,12 +61,38 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile){
-        throw new UnsupportedOperationException("아직 만들지 않았습니다.");
+        User user = findUser(userId);
+
+        if(!user.getUsername().equals(request.username()) && userRepository.existsByUsername(request.username())){
+          throw new IllegalStateException("이미 있는 username입니다: " + request.username());
+        }
+        if(!user.getEmail().equals(request.email()) && userRepository.existsByEmail(request.email())){
+            throw new IllegalStateException("이미 있는 email입니다: " + request.email());
+        }
+
+        UUID profileId = user.getProfileId();
+        if(profile.isPresent()){
+            if (profileId != null){
+                binaryContentRepository.deleteById(profileId);
+            }
+            BinaryContentCreateRequest p = profile.get();
+            profileId = binaryContentRepository.save(new BinaryContent(p.filename(), p.contentType(), p.bytes())).getId();
+        }
+
+        user.update(request.username(), request.email(), request.password(), profileId);
+        return toDto(userRepository.save(user));
     }
 
     @Override
     public void delete(UUID userId){
-        throw new UnsupportedOperationException("아직 만들지 않았습니다.");
+       User user = findUser(userId);
+
+       if(user.getProfileId() != null){
+           binaryContentRepository.deleteById(user.getProfileId());
+       }
+
+       userStatusRepository.deleteByUserId(userId);
+       userRepository.deleteById(userId);
     }
 
     private User findUser(UUID userId){
