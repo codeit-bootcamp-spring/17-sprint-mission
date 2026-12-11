@@ -41,9 +41,10 @@ public class DiscodeitApplication {
 		test(() -> channelService.createPrivate(new PrivateChannelCreateRequest(List.of(user.id()))));
 		test(() -> channelService.createPublic(new PublicChannelCreateRequest("채널3", "채널3입니다", List.of(user.id()))));
 		ChannelDto channel = channelService.findAll().getFirst();
-		messageService.create(user.id(), channel.id(),null, "메세지1");
-		messageService.create(user.id(), channel.id(),null, "메세지2");
-		messageService.create(user.id(), channel.id(),null, "메세지3");
+
+		test(() -> messageService.create(new MessageCreateRequest(user.id(), channel.id(),null, "메세지1")));
+		test(() -> messageService.create(new MessageCreateRequest(user.id(), channel.id(),null, "메세지2")));
+		test(() -> messageService.create(new MessageCreateRequest(user.id(), channel.id(),null, "메세지3")));
 
 
 		System.out.println("\n===== 조회(단건, 다건) =====");

@@ -26,4 +26,9 @@ public class Message extends Entity{
         updateTimestamp();
     }
 
+    public void updateContents(List<UUID> attachmentIds){
+        this.attachmentIds = attachmentIds;
+        updateTimestamp();
+    }
+
 }

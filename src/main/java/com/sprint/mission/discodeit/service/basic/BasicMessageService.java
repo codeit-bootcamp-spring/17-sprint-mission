@@ -1,6 +1,11 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.dto.BinaryContentRequest;
+import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
@@ -8,6 +13,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
@@ -18,6 +24,7 @@ public class BasicMessageService implements MessageService {
     private final MessageRepository messageRepository;
     private final UserRepository userRepository;
     private final ChannelRepository channelRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
     private void validateId(UUID userId, UUID channelId){
         if (userRepository.findById(userId).isEmpty()) {
@@ -29,10 +36,22 @@ public class BasicMessageService implements MessageService {
         }
     }
 
+    private List<UUID> resolveBinaryContentsRequest(List<BinaryContentRequest> req){
+        List<UUID> result = new ArrayList<>();
+        if(req == null || req.isEmpty()) return result;
+
+        req.forEach(x -> result.add(
+                binaryContentRepository.save(new BinaryContent(x.fileName(), x.contentType(), x.bytes())).getId()));
+
+        return result;
+    }
+
     @Override
-    public Message create(UUID userId, UUID channelId, List<UUID> attachmentIds, String text) {
-        validateId(userId, channelId);
-        Message message = new Message(userId,channelId, attachmentIds, text);
+    public Message create(MessageCreateRequest req) {
+        validateId(req.userId(), req.channelId());
+        List<UUID> attachmentIds = resolveBinaryContentsRequest(req.attachments());
+
+        Message message = new Message(req.userId(), req.channelId(), attachmentIds, req.text());
         return messageRepository.save(message);
     }
 
@@ -47,15 +66,30 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public void update(UUID id, String text) {
-        Message message = find(id);
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return messageRepository.findAllByChannelId(channelId);
+    }
 
-        message.updateText(text);
+    @Override
+    public void update(MessageUpdateRequest req) {
+        Message message = find(req.messageId());
+        if(!message.getAuthorId().equals(req.userId())) throw new IllegalStateException("작성자만 수정할 수 있습니다.");
+
+        if(req.text() != null && !req.text().isBlank() && !req.text().equals(message.getText())){
+            message.updateText(req.text());
+        }
+        if(req.attachments() != null){
+            message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
+            message.updateContents(resolveBinaryContentsRequest(req.attachments()));
+        }
         messageRepository.save(message);
     }
 
     @Override
     public void delete(UUID id) {
+        Message message = messageRepository.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + id));
+        message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
+
         messageRepository.deleteById(id);
     }
 
