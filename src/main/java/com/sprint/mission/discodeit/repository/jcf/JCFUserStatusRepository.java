@@ -2,64 +2,24 @@ package com.sprint.mission.discodeit.repository.jcf;
 
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
-import org.springframework.stereotype.Repository;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 
 public class JCFUserStatusRepository implements UserStatusRepository {
-    private final Path filePath = Path.of("file-data", "user-statuses.ser");
-
-    @SuppressWarnings("unchecked")
-    private Map<UUID, UserStatus> load() {
-        if (!Files.exists(filePath)) {
-            return new HashMap<>();
-        }
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
-            return (Map<UUID, UserStatus>) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException("파일을 읽지 못했습니다. : " + filePath, e);
-        }
-    }
-
-    private void write(Map<UUID, UserStatus> data) {
-        try {
-            Files.createDirectories(filePath.getParent());
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
-                out.writeObject(data);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다. : " + filePath, e);
-        }
-    }
+    private final Map<UUID, UserStatus> data = new HashMap<>();
 
     @Override
     public UserStatus save(UserStatus userStatus) {
-        Map<UUID, UserStatus> data = load();
         data.put(userStatus.getId(), userStatus);
-        write(data);
-        return userStatus;
-    }
+        return userStatus; }
     @Override
-    public Optional<UserStatus> findById(UUID id) {
-        return Optional.ofNullable(load().get(id));
-    }
+    public Optional<UserStatus> findById(UUID id) { return Optional.ofNullable(data.get(id)); }
     @Override
-    public List<UserStatus> findAll() {
-        return new ArrayList<>(load().values());
-    }
+    public List<UserStatus> findAll() { return new ArrayList<>(data.values()); }
     @Override
-    public boolean existsById(UUID id) {
-        return load().containsKey(id);
-    }
+    public boolean existsById(UUID id) { return data.containsKey(id); }
     @Override
-    public void deleteById(UUID id) {
-        Map<UUID, UserStatus> data = load();
-        data.remove(id);
-        write(data);
-    }
+    public void deleteById(UUID id) { data.remove(id); }
     @Override
     public Optional<UserStatus> findByUserId(UUID userId) {
         return findAll().stream()
@@ -70,6 +30,6 @@ public class JCFUserStatusRepository implements UserStatusRepository {
     public void deleteByUserId(UUID userId) {
         findById(userId).ifPresent(u -> deleteById(u.getId()));
     }
+    }
 
 
-}

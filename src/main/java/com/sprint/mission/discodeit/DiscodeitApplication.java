@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit;
 
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
@@ -10,20 +11,25 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import java.util.List;
+import java.util.Optional;
+
+
+
 @SpringBootApplication
 public class DiscodeitApplication {
-//	 static User setupUser(UserService userService) {
-//		User user = userService.create("woody", "woody@codeit.com", "woody1234");
-//		return user;
-//	}
-//	static Channel setupChannel(ChannelService channelService) {
-//		Channel channel = channelService.create(Channel.ChannelType.PUBLIC, "공지", "공지 채널입니다.");
-//		return channel;
-//	}
-//	static void messageCreateTest(MessageService messageService, Channel channel, User author) {
-//		Message message = messageService.create("hi", channel.getId(), author.getId());
-//		System.out.println("메시지 생성: " + message.getId()); //이 아이디는 메세지의 고유 아이디이다
-//	}
+	 static UserDto setupUser(UserService userService) {
+		UserDto user = userService.create(new UserCreateRequest("woody","woody@codeit.com", "1234"), Optional.empty());
+		return user;
+	}
+	static ChannelDto setupChannel(ChannelService channelService) {
+		ChannelDto channel = channelService.createPublic(new PublicChannelCreateRequest("공지", "공지채널입니다"));
+		return channel;
+	}
+	static void messageCreateTest(MessageService messageService, ChannelDto channel, UserDto author) {
+		Message message = messageService.create(new MessageCreateRequest("Hello", channel.id(), author.id()), List.of());
+		System.out.println("메시지 생성: " + message.getId()); //이 아이디는 메세지의 고유 아이디이다
+	}
 
 	public static void main(String[] args) {
 		ConfigurableApplicationContext context = SpringApplication.run(DiscodeitApplication.class, args);
@@ -33,11 +39,8 @@ public class DiscodeitApplication {
 		ChannelService channelService = context.getBean(ChannelService.class);
 		MessageService messageService = context.getBean(MessageService.class);
 
-		//셋업
-		//User user = setupUser(userService);
-		//Channel channel = setupChannel(channelService);
-		// test
-		//messageCreateTest(messageService, channel, user); //<-- author
-		//jcf에 @Repository 를 붙이게 된다면 같은 타입의 Bean 이 두개가 되어서 실패하게 된다 1209수요일 실습의 연장선
+		UserDto user = setupUser(userService);
+		ChannelDto channel = setupChannel(channelService);
+		messageCreateTest(messageService, channel, user);
 	}
 }
