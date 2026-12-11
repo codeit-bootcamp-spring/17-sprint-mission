@@ -22,7 +22,7 @@ public class JCFMessageService implements MessageService {
     }
 
     private void validateId(UUID userId, UUID channelId){
-        if (userService.read(userId) == null) {
+        if (userService.find(userId) == null) {
             throw new IllegalArgumentException("존재하지 않는 사용자입니다.");
         }
 

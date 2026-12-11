@@ -1,6 +1,5 @@
 package com.sprint.mission.discodeit.service.basic;
 
-import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
@@ -21,7 +20,7 @@ public class BasicMessageService implements MessageService {
     private final ChannelService channelService;
 
     private void validateId(UUID userId, UUID channelId){
-        if (userService.read(userId) == null) {
+        if (userService.find(userId) == null) {
             throw new IllegalArgumentException("존재하지 않는 사용자입니다.");
         }
 

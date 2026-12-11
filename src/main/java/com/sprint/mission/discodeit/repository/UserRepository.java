@@ -13,7 +13,10 @@ public interface UserRepository {
 
     Optional<User> findById(UUID id);
 
-    List<User> findByName(String name);
+    Optional<User> findByName(String name);
 
     void deleteById(UUID id);
+
+    boolean existsName(String name);
+    boolean existsEmail(String email);
 }

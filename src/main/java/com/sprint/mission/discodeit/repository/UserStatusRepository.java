@@ -14,7 +14,7 @@ public interface UserStatusRepository {
 
     Optional<UserStatus> findById(UUID id);
 
-    List<UserStatus> findByName(String name);
+    Optional<UserStatus> findByUserId(UUID userId);
 
     void deleteById(UUID id);
 }

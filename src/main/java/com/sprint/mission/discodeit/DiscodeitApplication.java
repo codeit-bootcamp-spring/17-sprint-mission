@@ -1,5 +1,8 @@
 package com.sprint.mission.discodeit;
 
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
+import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
@@ -18,20 +21,6 @@ import java.util.UUID;
 @Slf4j
 @SpringBootApplication
 public class DiscodeitApplication {
-	static User setupUser(UserService userService) {
-		User user = userService.create("woody", "woody@codeit.com", "woody1234", null);
-		return user;
-	}
-
-	static Channel setupChannel(ChannelService channelService) {
-		Channel channel = channelService.create(ChannelType.PUBLIC, "공지", "공지 채널입니다.");
-		return channel;
-	}
-
-	static void messageCreateTest(MessageService messageService, Channel channel, List<UUID> attachmentIds, User author) {
-		Message message = messageService.create(author.getId(), channel.getId(), attachmentIds, "안녕하세요.");
-		System.out.println("메시지 생성: " + message.getId());
-	}
 
 	public static void main(String[] args) {
 		ConfigurableApplicationContext ctx = SpringApplication.run(DiscodeitApplication.class, args);
@@ -47,29 +36,25 @@ public class DiscodeitApplication {
 		ChannelService channelService = ctx.getBean(ChannelService.class);
 		MessageService messageService = ctx.getBean(MessageService.class);
 
-		User author = setupUser(userService);
-		Channel testChannel = setupChannel(channelService);
-		messageCreateTest(messageService, testChannel, null, author);
+		test(() -> userService.create(new UserCreateRequest("김코딩", "kimcoding@codeit.com", "kim1234"), null));
+		test(() -> userService.create(new UserCreateRequest("이코딩", "leecoding@codeit.com", "lee1234"), null));
+		test(() -> userService.create(new UserCreateRequest("최코딩", "choicoding@codeit.com", "choi1234"), null));
 
-
-		System.out.println("===== 등록 =====");
-		User user = userService.create("김코딩", "kimcoding@codeit.com", "kim1234", null);
-		userService.create("이코딩", "leecoding@codeit.com", "lee1234", null);
-		userService.create("최코딩", "choicoding@codeit.com", "choi1234", null);
+		UserDto user = userService.findByName("김코딩");
 
 		Channel channel = channelService.create(ChannelType.PUBLIC, "채널1", "공개 채널입니다");
 
 		channelService.create(ChannelType.PRIVATE, "채널2", "비공개 채널입니다");
 		channelService.create(ChannelType.PUBLIC, "채널3", "채널3입니다");
 
-		messageService.create(user.getId(), channel.getId(),null, "메세지1");
-		messageService.create(user.getId(), channel.getId(),null, "메세지2");
-		messageService.create(user.getId(), channel.getId(),null, "메세지3");
+		messageService.create(user.id(), channel.getId(),null, "메세지1");
+		messageService.create(user.id(), channel.getId(),null, "메세지2");
+		messageService.create(user.id(), channel.getId(),null, "메세지3");
 
 
 		System.out.println("\n===== 조회(단건, 다건) =====");
 		System.out.println("유저 조회:");
-		userService.readAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getName(), x.getId())));
+		userService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.username(), x.id())));
 		System.out.println("\n채널 조회:");
 		channelService.readAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getName(), x.getId())));
 		System.out.println("\n메세지 조회:");
@@ -77,25 +62,34 @@ public class DiscodeitApplication {
 
 
 		System.out.println("\n1명 조회:");
-		User foundUser = userService.read(user.getId());
-		System.out.printf("%s(%s)%n", foundUser.getName(), foundUser.getId());
+		UserDto foundUser = userService.find(user.id());
+		System.out.printf("%s(%s)%n", foundUser.username(), foundUser.id());
 
 
 		System.out.println("\n===== 수정 =====");
-		userService.update(user.getId(), "박수정");
+		userService.update(new UserUpdateRequest(user.id(), "박수정","",""), null);
 
 		System.out.println("\n===== 수정된 데이터 조회 =====");
-		userService.readAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getName(), x.getId())));
+		userService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.username(), x.id())));
 
 
 		System.out.println("\n===== 삭제 =====");
-		userService.delete(user.getId());
+		userService.delete(user.id());
 
 
 		System.out.println("\n===== 삭제 조회 =====");
-		userService.readAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getName(), x.getId())));
+		userService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.username(), x.id())));
 
 
+	}
+
+
+	private static void test(Runnable body) {
+		try {
+			body.run();
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
 	}
 
 }

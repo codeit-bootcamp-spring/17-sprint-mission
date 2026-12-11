@@ -25,4 +25,19 @@ public class User extends Entity{
         updateTimestamp();
     }
 
+    public void updateEmail(String email){
+        this.email = email;
+        updateTimestamp();
+    }
+
+    public void updatePassword(String password){
+        this.password = password;
+        updateTimestamp();
+    }
+
+    public void updateProfile(UUID profileId){
+        this.profileId = profileId;
+        updateTimestamp();
+    }
+
 }

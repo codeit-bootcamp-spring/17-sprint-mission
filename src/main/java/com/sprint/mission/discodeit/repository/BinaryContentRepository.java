@@ -13,7 +13,7 @@ public interface BinaryContentRepository {
 
     Optional<BinaryContent> findById(UUID id);
 
-    List<BinaryContent> findByName(String name);
+    Optional<BinaryContent> findByName(String name);
 
     void deleteById(UUID id);
 }
