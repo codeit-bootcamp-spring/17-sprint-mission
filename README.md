@@ -48,3 +48,56 @@ Repository 후 구조
 의존성 주입
 - BasicService가 Repository 인터페이스를 필드로 선언하고 생성자를 통해 주입받음.
 - JCFRepository와 FileRepository를 교체하더라도 BasicService의 비즈니스 로직을 수정할 필요가 없음.
+
+# 3차 미션
+- Spring Boot 프로젝트로 마이그레이션
+- Spring IoC Container를 활용한 객체 생성 및 의존성 관리
+- @Repository, @Service 조회 및 기준 CRUD 테스트 실행
+
+## Spring 핵심 개념 이해하기
+### 1. IoC Container
+IoC는 객체의 생성과 의존 관계를 관리하는 제어권을 개발자 코드에서 프레임워크로 넘기는 개념이다.
+Spring의 IoC Container는 Bean을 생성하고, 필요한 의존성을 연결하며, 객체의 생명주기를 관리함
+- JavaApplication : 개발자가 new를 사용해 Repository와 Service 객체를 직접 생성하고 연결.
+- DiscodeitApplication : Spring IoC Container가 @Repository, @Servicer가 선언된 클래스를 탐색하여 객체를 생성하고 관리함.
+
+애플리케이션의 진입점에서 Repository와 Service를 직접 생성할 필요가 없어진다.
+### 2. Dependency Injection (의존성 주입)
+DI는 객체가 필요로 하는 의존 객체를 외부에서 전달받는 방식
+2차 미션에서 BasicService가 Repository 인터페이스를 생성자로 전달받도록 구현했으므로 의존성 주입을 사용중임
+#### JavaApplication - 수동 의존성 주입
+```UserRepository userRepository = new FileUserRepository();
+UserService userService = new FileUserRepository();
+UserService userService = new(userRepository);
+```
+- 개발자가 Repository 구현체를 선택.
+- new로 Repository와 Service 객체를 생성.
+- Service 생성자에 Repository 객체를 직접 전달.
+
+#### DiscodeitApplication - Spring을 통한 의존성 주입
+```
+ConfigurableApplicationContext context = 
+        SpringApplication.run(DiscodeitApplication.calss, args);
+UserService userService = context.getBean(UserService.class);
+```
+- Spring이 등록된 FileUserRepository Bean을 생성.
+- Spring이 BasicUserService의 생성자를 통해 Repository Bean을 주입.
+- context.getBean()으로 이미 생성된 Service Bean을 조회.
+
+Spring의 생성자 주입을 사용하면 Service에서 필요한 의존성을 명시하면서도 객체를 조립하는 코드를 애플리케이션 진입점에서 제거할 수 있다.
+
+### 3.Bean
+Bean은 Spring IoC Container가 생성하고 관리하는 객체이다.
+3차 미션에서는 @Repository와 @Service 어노테이션을 사용하여 Bean을 등록함.
+- @Repository : 데이터 저장을 담당하는 Repository Bean 등록
+- @Service : 비즈니스 로직을 담당하는 Service Bean 등록
+
+실행하면 컴포넌트 스캔을 통해 Bean들이 등록됨.
+
+### 4. 정리
+|질문|JavaApplication|DiscodeitApplication|
+|-|-|-|
+Repository와 Service 객체는 누가 만드는가?|개발자가 new를 사용하여 직접 생성|Spring IoC Container가 선언된 클래스를 Bean으로 생성
+|Service에 어떤 Repository를 넣을지 누가 정하는가?|개발자가 FilePepository 구현체를 직접 선택하고 Service 생성자에 전달|개발자가 Bean으로 등록한 Repository 구현체를 Spring IoC container가 찾아 Service에 주입한다.
+|Service에 Repository가 들어가는 통로는 무엇인가?|개발자가 Service의 생성자에 Repository 객체를 직접 전달한다.|Spring IoC Container가 Service의 생성자를 호출하면서 Repository Bean을 주입한다.
+|만들어진 객체는 어디에 보관되고 어떻게 꺼내는가?|main() 에서 생성한 객체를 지역 변수에 저장하고 해당 변수를 통해 사용한다.| Spring IoC Container가 Bean을 관리하며, context.getBean와 같은 메서드로 조회한다.

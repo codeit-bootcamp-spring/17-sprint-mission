@@ -12,7 +12,9 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.UUID;
 import java.util.Optional;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class FileUserRepository implements UserRepository{
 
     private final Path filePath = Path.of("file-data", "users.ser");

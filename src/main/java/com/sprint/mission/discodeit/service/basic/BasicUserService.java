@@ -6,7 +6,9 @@ import com.sprint.mission.discodeit.repository.UserRepository;
 
 import java.util.List;
 import java.util.UUID;
+import org.springframework.stereotype.Service;
 
+@Service
 public class BasicUserService implements UserService {
 
     private final UserRepository userRepository;
