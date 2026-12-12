@@ -75,4 +75,17 @@ public class FileMessageRepository implements MessageRepository {
         data.remove(id);
         write(data);
     }
+
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(message -> message.getChannelId().equals(channelId))
+                .toList();
+    }
+
+    @Override
+    public void deleteAllByChannelId(UUID channelId) {
+        findAllByChannelId(channelId)
+                .forEach(message -> deleteById(message.getId()));
+    }
 }

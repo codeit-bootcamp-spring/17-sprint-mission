@@ -17,18 +17,23 @@ public class User implements Serializable {
     private String email;
     private String password;
 
-    public User(String username, String email, String password) {
+    private UUID profileId; //프로필 이미지의 id, 없으면 null
+
+    public User(String username, String email, String password, UUID profileId) {
         this.id = UUID.randomUUID();
         this.createdAt = Instant.now(); //지금 시각
         this.username = username;
         this.email = email;
         this.password = password;
+
+        this.profileId = profileId;
     }
 
-    public void update(String username, String email, String password) {
+    public void update(String username, String email, String password, UUID profileId) {
         this.username = username;
         this.email = email;
         this.password = password;
+        this.profileId = profileId;
         this.updatedAt = Instant.now();
     }
 

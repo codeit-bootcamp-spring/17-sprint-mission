@@ -59,16 +59,16 @@ Repository 후 구조
 IoC는 객체의 생성과 의존 관계를 관리하는 제어권을 개발자 코드에서 프레임워크로 넘기는 개념이다.
 Spring의 IoC Container는 Bean을 생성하고, 필요한 의존성을 연결하며, 객체의 생명주기를 관리함
 - JavaApplication : 개발자가 new를 사용해 Repository와 Service 객체를 직접 생성하고 연결.
-- DiscodeitApplication : Spring IoC Container가 @Repository, @Servicer가 선언된 클래스를 탐색하여 객체를 생성하고 관리함.
+- DiscodeitApplication : Spring IoC Container가 @Repository, @Service가 선언된 클래스를 탐색하여 객체를 생성하고 관리함.
 
 애플리케이션의 진입점에서 Repository와 Service를 직접 생성할 필요가 없어진다.
 ### 2. Dependency Injection (의존성 주입)
 DI는 객체가 필요로 하는 의존 객체를 외부에서 전달받는 방식
 2차 미션에서 BasicService가 Repository 인터페이스를 생성자로 전달받도록 구현했으므로 의존성 주입을 사용중임
 #### JavaApplication - 수동 의존성 주입
-```UserRepository userRepository = new FileUserRepository();
-UserService userService = new FileUserRepository();
-UserService userService = new(userRepository);
+```
+UserRepository userRepository = new FileUserRepository();
+UserService userService = new BasicUserService(userRepository);
 ```
 - 개발자가 Repository 구현체를 선택.
 - new로 Repository와 Service 객체를 생성.
@@ -77,7 +77,7 @@ UserService userService = new(userRepository);
 #### DiscodeitApplication - Spring을 통한 의존성 주입
 ```
 ConfigurableApplicationContext context = 
-        SpringApplication.run(DiscodeitApplication.calss, args);
+        SpringApplication.run(DiscodeitApplication.class, args);
 UserService userService = context.getBean(UserService.class);
 ```
 - Spring이 등록된 FileUserRepository Bean을 생성.

@@ -20,7 +20,7 @@ import java.util.UUID;
 public class DiscodeitApplication {
 	private record TestUsers(User woody, User buzz) {}
 	private record TestMessages(Message hello, Message bye) {}
-
+	/*
 	//미션2
 	static User setupUser(UserService userService) {
 		return userService.create("woody","woody@codeit.com","woody1234");
@@ -34,6 +34,7 @@ public class DiscodeitApplication {
 		Message message = messageService.create("안녕하세요", channel.getId(), author.getId());
 		System.out.println("메세지 생성: " + message.getId());
 	}
+
 	//User CRU 테스트
 	private static TestUsers userTest(UserService userService) {
 		System.out.println("==== UserService 테스트 ====");
@@ -150,7 +151,7 @@ public class DiscodeitApplication {
 		System.out.println("메세지: " + messageService.findAll().size() + "개");
 		messageService.findAll().forEach(System.out::println);
 	}
-
+	*/
 	public static void main(String[] args) {
 		//Spring Boot 실행 및 Ioc Container 초기화
 		ConfigurableApplicationContext context =
@@ -159,7 +160,7 @@ public class DiscodeitApplication {
 		UserService userService = context.getBean(UserService.class);
 		ChannelService channelService = context.getBean(ChannelService.class);
 		MessageService messageService = context.getBean(MessageService.class);
-
+		/*
 		printStoredData("기존 저장 데이터", userService, channelService, messageService);
 
 		//CRU
@@ -178,5 +179,6 @@ public class DiscodeitApplication {
 		//삭제
 		deleteTest(userService, channelService, messageService, users.woody(), notice, messages);
 		printStoredData("종료 전 저장 데이터", userService, channelService, messageService);
+		*/
 	}
 }
