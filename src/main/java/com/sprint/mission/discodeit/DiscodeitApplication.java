@@ -1,5 +1,11 @@
 package com.sprint.mission.discodeit;
 
+import com.sprint.mission.discodeit.dto.ChannelDto;
+import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
+import com.sprint.mission.discodeit.dto.UserDto;
+
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
@@ -15,26 +21,42 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
 import java.util.UUID;
+import java.util.List;
+import java.util.Optional;
 
 @SpringBootApplication
 public class DiscodeitApplication {
 	private record TestUsers(User woody, User buzz) {}
 	private record TestMessages(Message hello, Message bye) {}
-	/*
-	//미션2
-	static User setupUser(UserService userService) {
-		return userService.create("woody","woody@codeit.com","woody1234");
+
+
+	static UserDto setupUser(UserService userService) {
+		UserDto user = userService.create(
+				new UserCreateRequest("woody","woody@codeit.com","woody1234"),
+				Optional.empty()
+		);
+		return user;
+		}
+
+	static ChannelDto setupChannel(ChannelService channelService) {
+		ChannelDto channel = channelService.createPublic(
+				new PublicChannelCreateRequest("공지","공지 채널입니다.")
+		);
+		return channel;
 	}
 
-	static Channel setupChannel(ChannelService channelService) {
-		return channelService.create(ChannelType.PUBLIC,"공지","공지 채널 입니다.");
-	}
+	static void messageCreateTest(MessageService messageService,
+								  ChannelDto channel,
+								  UserDto author)
+	{
+		Message message = messageService.create(
+				new MessageCreateRequest("안녕하세요.", channel.id(),author.id()),
+				List.of()
+		);
 
-	static void messageCreateTest(MessageService messageService, Channel channel, User author) {
-		Message message = messageService.create("안녕하세요", channel.getId(), author.getId());
 		System.out.println("메세지 생성: " + message.getId());
 	}
-
+	/*
 	//User CRU 테스트
 	private static TestUsers userTest(UserService userService) {
 		System.out.println("==== UserService 테스트 ====");
@@ -160,6 +182,10 @@ public class DiscodeitApplication {
 		UserService userService = context.getBean(UserService.class);
 		ChannelService channelService = context.getBean(ChannelService.class);
 		MessageService messageService = context.getBean(MessageService.class);
+
+		UserDto user = setupUser(userService);
+		ChannelDto channel = setupChannel(channelService);
+		messageCreateTest(messageService, channel, user);
 		/*
 		printStoredData("기존 저장 데이터", userService, channelService, messageService);
 
