@@ -80,7 +80,7 @@ ConfigurableApplicationContext context =
         SpringApplication.run(DiscodeitApplication.class, args);
 UserService userService = context.getBean(UserService.class);
 ```
-- Spring이 등록된 FileUserRepository Bean을 생성.
+- Spring이 설정값에 따라 JCF 또는 File Repository Bean을 등록하고 생성한다.
 - Spring이 BasicUserService의 생성자를 통해 Repository Bean을 주입.
 - context.getBean()으로 이미 생성된 Service Bean을 조회.
 
