@@ -13,10 +13,28 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Repository;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.beans.factory.annotation.Value;
 
 @Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileMessageRepository implements MessageRepository {
-    private final Path filePath = Path.of("file-data", "message.ser");
+    private final Path filePath;
+
+    public FileMessageRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                Message.class.getSimpleName(),
+                "messages.ser"
+        );
+    }
 
     @SuppressWarnings("unchecked")
     private Map<UUID, Message> load() {

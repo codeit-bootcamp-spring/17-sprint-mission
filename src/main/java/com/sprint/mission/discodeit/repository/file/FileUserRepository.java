@@ -14,11 +14,29 @@ import java.util.UUID;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
+import org.springframework.beans.factory.annotation.Value;
 @Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileUserRepository implements UserRepository{
 
-    private final Path filePath = Path.of("file-data", "users.ser");
+    private final Path filePath;
 
+    public FileUserRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                User.class.getSimpleName(),
+                "users.ser"
+        );
+    }
     @SuppressWarnings("unchecked")
     private Map<UUID, User> load() {
         if (!Files.exists(filePath)) {

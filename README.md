@@ -98,6 +98,6 @@ Bean은 Spring IoC Container가 생성하고 관리하는 객체이다.
 |질문|JavaApplication|DiscodeitApplication|
 |-|-|-|
 Repository와 Service 객체는 누가 만드는가?|개발자가 new를 사용하여 직접 생성|Spring IoC Container가 선언된 클래스를 Bean으로 생성
-|Service에 어떤 Repository를 넣을지 누가 정하는가?|개발자가 FilePepository 구현체를 직접 선택하고 Service 생성자에 전달|개발자가 Bean으로 등록한 Repository 구현체를 Spring IoC container가 찾아 Service에 주입한다.
+|Service에 어떤 Repository를 넣을지 누가 정하는가?|개발자가 FileRepository 구현체를 직접 선택하고 Service 생성자에 전달|개발자가 Bean으로 등록한 Repository 구현체를 Spring IoC container가 찾아 Service에 주입한다.
 |Service에 Repository가 들어가는 통로는 무엇인가?|개발자가 Service의 생성자에 Repository 객체를 직접 전달한다.|Spring IoC Container가 Service의 생성자를 호출하면서 Repository Bean을 주입한다.
 |만들어진 객체는 어디에 보관되고 어떻게 꺼내는가?|main() 에서 생성한 객체를 지역 변수에 저장하고 해당 변수를 통해 사용한다.| Spring IoC Container가 Bean을 관리하며, context.getBean와 같은 메서드로 조회한다.

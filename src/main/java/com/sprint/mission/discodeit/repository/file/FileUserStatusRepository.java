@@ -8,11 +8,28 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import org.springframework.stereotype.Repository;
-
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.beans.factory.annotation.Value;
 @Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileUserStatusRepository implements UserStatusRepository{
 
-    private final Path filePath = Path.of("file-data", "user-statuses.ser");
+    private final Path filePath;
+
+    public FileUserStatusRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                UserStatus.class.getSimpleName(),
+                "user-statuses.ser"
+        );
+    }
 
     @SuppressWarnings("unchecked")
     private Map<UUID, UserStatus> load() {

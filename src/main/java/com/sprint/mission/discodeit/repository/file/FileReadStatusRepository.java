@@ -9,10 +9,29 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.beans.factory.annotation.Value;
 @Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileReadStatusRepository implements ReadStatusRepository{
 
-    private final Path filePath = Path.of("file-data", "read-statuses.ser");
+    private final Path filePath;
+
+    public FileReadStatusRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                ReadStatus.class.getSimpleName(),
+                "read-statuses.ser"
+        );
+    }
+
 
     @SuppressWarnings("unchecked")
     private Map<UUID, ReadStatus> load() {

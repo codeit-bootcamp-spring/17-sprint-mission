@@ -8,12 +8,28 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
-
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.beans.factory.annotation.Value;
 @Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileBinaryContentRepository implements BinaryContentRepository{
 
-    private final Path filePath = Path.of("file-data", "binary-contents.ser");
+    private final Path filePath;
 
+    public FileBinaryContentRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                BinaryContent.class.getSimpleName(),
+                "binary-contents.ser"
+        );
+    }
     @SuppressWarnings("unchecked")
     private Map<UUID, BinaryContent> load() {
         if (!Files.exists(filePath)) {
