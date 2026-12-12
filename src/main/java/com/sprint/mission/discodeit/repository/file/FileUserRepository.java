@@ -1,23 +1,33 @@
 package com.sprint.mission.discodeit.repository.file;
 
+import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
+import org.springframework.stereotype.Repository;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Collectors;
 
+@Repository
 public class FileUserRepository implements UserRepository {
     private final Path filePath = Path.of("file-data", "users.ser");
 
-    @SuppressWarnings("unchecked")
     private Map<UUID, User> load() {
         if(!Files.exists(filePath)){
             return new HashMap<>();
         }
+
         try(ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))){
-            return (Map<UUID, User>) in.readObject();
+            if (!(in.readObject() instanceof Map<?, ?> rawMap)) {
+                throw new IllegalStateException("잘못된 파일 형식입니다.");
+            }
+            return rawMap.entrySet().stream()
+                    .filter(e -> e.getKey() instanceof UUID && e.getValue() instanceof User)
+                    .collect(Collectors.toMap(e -> (UUID) e.getKey(), e -> (User) e.getValue()));
+
         } catch (IOException | ClassNotFoundException e){
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }
@@ -62,5 +72,22 @@ public class FileUserRepository implements UserRepository {
         Map<UUID, User> data = load();
         data.remove(id);
         write(data);
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream().anyMatch(user -> user.getUsername().equals(username));
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return false;
+    }
+
+    @Override
+    public Optional<User> findByUsername(String username) {
+        return findAll().stream()
+                .filter(user -> user.getUsername().equals(username))
+                .findFirst();
     }
 }

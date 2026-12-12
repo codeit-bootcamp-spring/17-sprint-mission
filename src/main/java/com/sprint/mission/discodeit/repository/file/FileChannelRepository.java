@@ -1,23 +1,33 @@
 package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
+import org.springframework.stereotype.Repository;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Collectors;
 
+@Repository
 public class FileChannelRepository implements ChannelRepository {
     private final Path filePath = Path.of("file-data", "channels.ser");
 
-    @SuppressWarnings("unchecked")
     private Map<UUID, Channel> load() {
         if(!Files.exists(filePath)){
             return new HashMap<>();
         }
+
         try(ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))){
-            return (Map<UUID, Channel>) in.readObject();
+            if (!(in.readObject() instanceof Map<?, ?> rawMap)) {
+                throw new IllegalStateException("잘못된 파일 형식입니다.");
+            }
+            return rawMap.entrySet().stream()
+                    .filter(e -> e.getKey() instanceof UUID && e.getValue() instanceof Channel)
+                    .collect(Collectors.toMap(e -> (UUID) e.getKey(), e -> (Channel) e.getValue()));
+
         } catch (IOException | ClassNotFoundException e){
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }
