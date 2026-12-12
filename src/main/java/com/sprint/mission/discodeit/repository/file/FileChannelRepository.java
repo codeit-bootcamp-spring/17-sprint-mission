@@ -12,9 +12,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.stereotype.Repository;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
+import org.springframework.beans.factory.annotation.Value;
+@Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileChannelRepository implements ChannelRepository{
-    private final Path filePath = Path.of("file-data", "channels.ser");
+    private final Path filePath;
+
+    public FileChannelRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                Channel.class.getSimpleName(),
+                "channels.ser"
+        );
+    }
 
     @SuppressWarnings("unchecked")
     private Map<UUID, Channel> load() {

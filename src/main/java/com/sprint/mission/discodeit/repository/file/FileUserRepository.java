@@ -12,11 +12,31 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.UUID;
 import java.util.Optional;
+import org.springframework.stereotype.Repository;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
+import org.springframework.beans.factory.annotation.Value;
+@Repository
+@ConditionalOnProperty(
+        prefix = "discodeit.repository",
+        name = "type",
+        havingValue = "file"
+)
 public class FileUserRepository implements UserRepository{
 
-    private final Path filePath = Path.of("file-data", "users.ser");
+    private final Path filePath;
 
+    public FileUserRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.filePath = Path.of(
+                System.getProperty("user.dir"),
+                fileDirectory,
+                User.class.getSimpleName(),
+                "users.ser"
+        );
+    }
     @SuppressWarnings("unchecked")
     private Map<UUID, User> load() {
         if (!Files.exists(filePath)) {
@@ -73,5 +93,23 @@ public class FileUserRepository implements UserRepository{
 
         data.remove(id);
         write(data);
+    }
+    @Override
+    public Optional<User> findByUsername(String username) {
+        return findAll().stream()
+                .filter(user -> user.getUsername().equals(username))
+                .findFirst();
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream()
+                .anyMatch(user -> user.getUsername().equals(username));
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return findAll().stream()
+                .anyMatch(user -> user.getEmail().equals(email));
     }
 }
