@@ -72,4 +72,11 @@ public class FileMessageRepository implements MessageRepository {
         data.remove(id);
         write(data);
     }
+
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return load().values().stream()
+                .filter(message -> message.getChannelId().equals(channelId))
+                .toList();
+    }
 }

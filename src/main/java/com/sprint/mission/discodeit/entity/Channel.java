@@ -26,10 +26,13 @@ public class Channel implements Serializable {
         this.description = description;
     }
 
-    public void update(ChannelType type, String name, String description){
-        this.type = type;
-        this.name = name;
-        this.description = description;
+    public void update(String newName, String newDescription) {
+        if (newName != null && !newName.equals(this.name)) {
+            this.name = newName;
+        }
+        if (newDescription != null && !newDescription.equals(this.description)) {
+            this.description = newDescription;
+        }
         this.updatedAt = Instant.now();
     }
 }
