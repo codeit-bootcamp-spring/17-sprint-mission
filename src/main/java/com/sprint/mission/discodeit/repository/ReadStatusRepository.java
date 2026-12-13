@@ -2,15 +2,19 @@ package com.sprint.mission.discodeit.repository;
 
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.entity.UserStatus;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
+@Repository
 public interface ReadStatusRepository {
     ReadStatus save(ReadStatus readStatus);
     Optional<ReadStatus> findById(UUID id);
     List<ReadStatus> findAll();
     boolean existsById(UUID id);
     void deleteById(UUID id);
+    List<ReadStatus> findAllByUserId(UUID id);
+    List<ReadStatus> findAllByChannelId(UUID id);
+    List<ReadStatus> deleteAllByChannelId(UUID id);
 }

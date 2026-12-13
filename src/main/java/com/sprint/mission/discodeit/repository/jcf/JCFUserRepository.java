@@ -37,4 +37,14 @@ public class JCFUserRepository implements UserRepository {
     public void deleteById(UUID id) {
         this.data.remove(id);
     }
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream().anyMatch((User user) -> user.getUsername().equals(username));
+    }
+    public Optional<User> findByUsername(String username){
+        return findAll().stream().filter((User user) -> user.getUsername().equals(username)).findFirst();
+    }
+    public boolean existsByEmail(String email){
+        return findAll().stream().anyMatch((User user) -> user.getEmail().equals(email));
+    }
 }

@@ -99,4 +99,15 @@ public class FileMessageRepository implements MessageRepository {
             throw new RuntimeException(e);
         }
     }
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream().filter((Message message) -> message.getChannelId().equals(channelId)).toList();
+    }
+    @Override
+    public void deleteAllByChannelId(UUID channelId){
+        for(Message message : findAllByChannelId(channelId)){
+            deleteById(message.getId());
+        }
+
+    }
 }
