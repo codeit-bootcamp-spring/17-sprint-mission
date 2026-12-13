@@ -44,8 +44,8 @@ public class UserStatus implements Serializable {
     public boolean isOnline(){
         Instant now = Instant.now();
 
-        if (updatedAt.isBefore(now)) {
-            return Duration.between(updatedAt, now).toMinutes() <= 5;
+        if (lastActiveAt.isBefore(now)) {
+            return Duration.between(lastActiveAt, now).toMinutes() <= 5;
         }
         return false;
     }

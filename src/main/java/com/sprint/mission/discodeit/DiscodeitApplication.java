@@ -1,6 +1,6 @@
 package com.sprint.mission.discodeit;
 
-import com.sprint.mission.discodeit.dto.UserCreateRequest;
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.*;
 
 import com.sprint.mission.discodeit.service.ChannelService;
@@ -11,25 +11,26 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import java.util.List;
+import java.util.Optional;
+
 @SpringBootApplication
 public class DiscodeitApplication {
 
-//	static User setupUser(UserService userService) {
-//
-//		UserCreateRequest userRequest = new UserCreateRequest("woody", "woody@codeit.com", "woody1234");
-//		User user = userService.create(userRequest, Optional.empty());
-//		return user;
-//	}
-//
-//	static Channel setupChannel(ChannelService channelService) {
-//		Channel channel = channelService.create(ChannelType.PUBLIC, "공지", "공지 채널입니다.");
-//		return channel;
-//	}
-//
-//	static void messageCreateTest(MessageService messageService, Channel channel, User author) {
-//		Message message = messageService.create("안녕하세요.", channel.getId(), author.getId());
-//		System.out.println("메시지 생성: " + message.getId());
-//	}
+	static UserDto setupUser(UserService userService) {
+		UserDto user = userService.create(new UserCreateRequest("woody", "woody@codeit.com", "woody1234"), Optional.empty());
+		return user;
+	}
+
+	static ChannelDto setupChannel(ChannelService channelService) {
+		ChannelDto channel = channelService.createPublic(new PublicChannelCreateRequest("공지", "공지 채널입니다."));
+		return channel;
+	}
+
+	static void messageCreateTest(MessageService messageService, ChannelDto channel, UserDto author) {
+		MessageDto message = messageService.create(new MessageCreateRequest("안녕하세요.", channel.id(), author.id()), List.of());
+		System.out.println("메시지 생성: " + message.id());
+	}
 
 
 	public static void main(String[] args) {
@@ -41,10 +42,10 @@ public class DiscodeitApplication {
 		ChannelService channelService = context.getBean(ChannelService.class);
 		MessageService messageService = context.getBean(MessageService.class);
 
-//		User user = setupUser(userService);
-//		Channel channel = setupChannel(channelService);
-//		// 테스트
-//		messageCreateTest(messageService, channel, user);
+		UserDto user = setupUser(userService);
+		ChannelDto channel = setupChannel(channelService);
+		// 테스트
+		messageCreateTest(messageService, channel, user);
 
 	}
 
