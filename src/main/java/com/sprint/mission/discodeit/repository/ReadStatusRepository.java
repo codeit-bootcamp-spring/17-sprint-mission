@@ -16,5 +16,5 @@ public interface ReadStatusRepository {
     void deleteById(UUID id);
     List<ReadStatus> findAllByUserId(UUID id);
     List<ReadStatus> findAllByChannelId(UUID id);
-    List<ReadStatus> deleteAllByChannelId(UUID id);
+    void deleteAllByChannelId(UUID id);
 }
