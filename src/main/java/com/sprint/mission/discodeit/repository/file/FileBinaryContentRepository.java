@@ -3,6 +3,8 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
@@ -11,19 +13,21 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
+@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "file")
 @Repository
 public class FileBinaryContentRepository implements BinaryContentRepository {
 
-    Path DIRECTORY;
-    private final Path filePath = Path.of("file-data", "binary-contens.ser");
+    private final Path DIRECTORY;
+    private final String EXTENSION = ".ser";
 
-    FileBinaryContentRepository(){
+    public FileBinaryContentRepository(@Value("${discodeit.repository.file-directory:file-data}") String fileDirectory){
         this.DIRECTORY = Paths.get(System.getProperty("user.dir"),
-                "file-data", BinaryContent.class.getSimpleName());
+                fileDirectory, BinaryContent.class.getSimpleName());
     }
 
     @SuppressWarnings("unchecked")
     public Map<UUID, BinaryContent> load() {
+        Path filePath = DIRECTORY.resolve("binary-contents"+EXTENSION);
         if (!Files.exists(filePath)) {
             return new HashMap<>();
         }
@@ -33,17 +37,19 @@ public class FileBinaryContentRepository implements BinaryContentRepository {
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }
     }
-
     public void write(Map<UUID, BinaryContent> data) {
         try {
-            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
+            Files.createDirectories(DIRECTORY);
+            Path filePath = DIRECTORY.resolve("binary-contents"+EXTENSION);
+
             try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
                 out.writeObject(data);
             }
         } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
+            throw new RuntimeException("파일에 쓰지 못했습니다: " + DIRECTORY, e);
         }
     }
+
     @Override
     public BinaryContent save(BinaryContent binaryContent) {
         Map<UUID, BinaryContent> data = load();

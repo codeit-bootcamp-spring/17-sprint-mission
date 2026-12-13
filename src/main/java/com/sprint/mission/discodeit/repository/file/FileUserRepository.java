@@ -2,21 +2,32 @@ package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 
+@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "file")
 @Repository
 public class FileUserRepository implements UserRepository {
 
-    private final Path filePath = Path.of("file-data", "users.ser");
+    private final Path DIRECTORY;
+    private final String EXTENSION = ".ser";
+
+    public FileUserRepository(@Value("${discodeit.repository.file-directory:file-data}") String fileDirectory){
+        this.DIRECTORY = Paths.get(System.getProperty("user.dir"),
+                fileDirectory, User.class.getSimpleName());
+    }
 
     @SuppressWarnings("unchecked")
     public Map<UUID, User> load() {
+        Path filePath = DIRECTORY.resolve("users"+EXTENSION);
         if (!Files.exists(filePath)) {
             return new HashMap<>();
         }
@@ -26,17 +37,16 @@ public class FileUserRepository implements UserRepository {
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }
     }
-
-    // 기존 FileUserService의 save()에서 옮겨와 이름 변경
-    // 사용자 Map 전체를 파일에 기록
     public void write(Map<UUID, User> data) {
         try {
-            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
+            Files.createDirectories(DIRECTORY);
+            Path filePath = DIRECTORY.resolve("users"+EXTENSION);
+
             try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
                 out.writeObject(data);
             }
         } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
+            throw new RuntimeException("파일에 쓰지 못했습니다: " + DIRECTORY, e);
         }
     }
 

@@ -2,21 +2,32 @@ package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 
+@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "file")
 @Repository
 public class FileChannelRepository implements ChannelRepository {
 
-    private final Path filePath = Path.of("file-data", "channels.ser");
+    private final Path DIRECTORY;
+    private final String EXTENSION = ".ser";
+
+    public FileChannelRepository(@Value("${discodeit.repository.file-directory:file-data}") String fileDirectory){
+        this.DIRECTORY = Paths.get(System.getProperty("user.dir"),
+                fileDirectory, Channel.class.getSimpleName());
+    }
 
     @SuppressWarnings("unchecked")
     public Map<UUID, Channel> load() {
+        Path filePath = DIRECTORY.resolve("channels"+EXTENSION);
         if (!Files.exists(filePath)) {
             return new HashMap<>();
         }
@@ -26,16 +37,16 @@ public class FileChannelRepository implements ChannelRepository {
             throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
         }
     }
-
-    // 채널 Map 전체를 파일에 기록
     public void write(Map<UUID, Channel> data) {
         try {
-            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
+            Files.createDirectories(DIRECTORY);
+            Path filePath = DIRECTORY.resolve("channels"+EXTENSION);
+
             try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
                 out.writeObject(data);
             }
         } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
+            throw new RuntimeException("파일에 쓰지 못했습니다: " + DIRECTORY, e);
         }
     }
 

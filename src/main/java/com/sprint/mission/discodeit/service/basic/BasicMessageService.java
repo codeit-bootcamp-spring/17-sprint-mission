@@ -44,7 +44,7 @@ public class BasicMessageService implements MessageService {
         }
         Message message = new Message(request.content(), request.channelId(), request.authorId(),
                 attachmentIds);
-
+        messageRepository.save(message);
         return toDto(message);
     }
 
