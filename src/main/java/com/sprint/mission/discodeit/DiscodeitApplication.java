@@ -2,10 +2,7 @@ package com.sprint.mission.discodeit;
 
 import com.sprint.mission.discodeit.dto.request.*;
 import com.sprint.mission.discodeit.entity.*;
-import com.sprint.mission.discodeit.service.AuthService;
-import com.sprint.mission.discodeit.service.ChannelService;
-import com.sprint.mission.discodeit.service.MessageService;
-import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.*;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -47,6 +44,9 @@ public class DiscodeitApplication {
         ChannelService channelService = context.getBean(ChannelService.class);
         MessageService messageService = context.getBean(MessageService.class);
         AuthService authService = context.getBean(AuthService.class);
+        ReadStatusService readStatusService = context.getBean(ReadStatusService.class);
+        UserStatusService userStatusService = context.getBean(UserStatusService.class);
+        BinaryContentService binaryContentService = context.getBean(BinaryContentService.class);
 
         // 셋업
         User user = setupUser(userService);
@@ -63,7 +63,10 @@ public class DiscodeitApplication {
         privateChannelTest(channelService, userService);
         messageTest(messageService, userService, channelService);
         messageValidationTest(messageService, userService, channelService);
-
+        attachmentTest(messageService, userService, channelService, binaryContentService);
+        channelRuleTest(channelService, userService, messageService, readStatusService);
+        readStatusTest(readStatusService, userService, channelService);
+        userStatusTest(userStatusService, userService);
         beanSingletonTest(context);
     }
 
@@ -281,5 +284,111 @@ public class DiscodeitApplication {
             System.out.println("실패: " + e.getMessage());
         }
         System.out.println();
+    }
+
+    private static void attachmentTest(MessageService messageService, UserService userService,
+                                       ChannelService channelService, BinaryContentService binaryContentService) {
+        System.out.println();
+        System.out.println("========== 첨부파일 테스트 ==========");
+        User author = userService.create(
+                new UserCreateRequest("uploader", "uploader@example.com", "0000"), Optional.empty());
+        Channel channel = channelService.createPublic(new PublicChannelCreateRequest("자료실", "파일 공유"));
+
+        System.out.println("[첨부] 1.첨부파일 2개와 함께 메시지 생성");
+        Message message = messageService.create(
+                new MessageCreateRequest("자료 올립니다", channel.getId(), author.getId()),
+                List.of(
+                        new BinaryContentCreateRequest("photo.png", "image/png", new byte[]{1, 2}),
+                        new BinaryContentCreateRequest("memo.txt", "text/plain", new byte[]{3})
+                ));
+        System.out.println("attachmentIds: " + message.getAttachmentIds());
+
+        System.out.println("[첨부] 2.id 목록으로 첨부파일 조회");
+        List<BinaryContent> files = binaryContentService.findAllByIdIn(message.getAttachmentIds());
+        System.out.println(files);
+
+        System.out.println("[첨부] 3.메시지 삭제 → 첨부파일도 삭제됐는지");
+        UUID firstFileId = message.getAttachmentIds().get(0);
+        messageService.delete(message.getId());
+        try {
+            binaryContentService.find(firstFileId);
+        } catch (NoSuchElementException e) {
+            System.out.println("삭제됨: " + e.getMessage());
+        }
+    }
+
+    private static void channelRuleTest(ChannelService channelService, UserService userService,
+                                        MessageService messageService, ReadStatusService readStatusService) {
+        System.out.println();
+        System.out.println("========== 채널 규칙 테스트 ==========");
+        User member = userService.create(
+                new UserCreateRequest("secret", "secret@example.com", "0000"), Optional.empty());
+        Channel privateChannel = channelService.createPrivate(
+                new PrivateChannelCreateRequest(List.of(member.getId())));
+
+        System.out.println("[규칙] 1.PRIVATE 채널 수정 시도");
+        try {
+            channelService.update(privateChannel.getId(), new ChannelUpdateRequest("이름", null));
+        } catch (IllegalArgumentException e) {
+            System.out.println("실패: " + e.getMessage());
+        }
+
+        System.out.println("[규칙] 2.채널 삭제 → 메시지·ReadStatus도 삭제됐는지");
+        Message message = messageService.create(
+                new MessageCreateRequest("비밀 이야기", privateChannel.getId(), member.getId()), List.of());
+        System.out.println("삭제 전 member의 ReadStatus 수: " + readStatusService.findAllByUserId(member.getId()).size());
+
+        channelService.delete(privateChannel.getId());
+
+        System.out.println("삭제 후 member의 ReadStatus 수: " + readStatusService.findAllByUserId(member.getId()).size());
+        try {
+            messageService.find(message.getId());
+        } catch (NoSuchElementException e) {
+            System.out.println("메시지 삭제됨: " + e.getMessage());
+        }
+    }
+
+    private static void readStatusTest(ReadStatusService readStatusService, UserService userService,
+                                       ChannelService channelService) {
+        System.out.println();
+        System.out.println("========== ReadStatus 테스트 ==========");
+        User reader = userService.create(
+                new UserCreateRequest("reader", "reader@example.com", "0000"), Optional.empty());
+        Channel channel = channelService.createPublic(new PublicChannelCreateRequest("독서", "책 이야기"));
+
+        System.out.println("[읽음] 1.생성");
+        ReadStatus readStatus = readStatusService.create(
+                new ReadStatusCreateRequest(reader.getId(), channel.getId(), Instant.now()));
+        System.out.println(readStatus);
+
+        System.out.println("[읽음] 2.같은 사람·같은 채널로 또 생성");
+        try {
+            readStatusService.create(new ReadStatusCreateRequest(reader.getId(), channel.getId(), Instant.now()));
+        } catch (IllegalArgumentException e) {
+            System.out.println("실패: " + e.getMessage());
+        }
+
+        System.out.println("[읽음] 3.읽은 시간 수정");
+        Instant later = Instant.now().plus(Duration.ofMinutes(1));
+        System.out.println(readStatusService.update(readStatus.getId(), new ReadStatusUpdateRequest(later)));
+    }
+
+    private static void userStatusTest(UserStatusService userStatusService, UserService userService) {
+        System.out.println();
+        System.out.println("========== UserStatus 테스트 ==========");
+        User user = userService.create(
+                new UserCreateRequest("sleepy", "sleepy@example.com", "0000"), Optional.empty());
+
+        System.out.println("[상태] 1.가입 직후 온라인?");
+        System.out.println("online = " + userService.find(user.getId()).online());
+
+        System.out.println("[상태] 2.마지막 활동을 10분 전으로 → 오프라인?");
+        userStatusService.updateByUserId(user.getId(),
+                new UserStatusUpdateRequest(Instant.now().minus(Duration.ofMinutes(10))));
+        System.out.println("online = " + userService.find(user.getId()).online());
+
+        System.out.println("[상태] 3.지금 활동 → 다시 온라인?");
+        userStatusService.updateByUserId(user.getId(), new UserStatusUpdateRequest(Instant.now()));
+        System.out.println("online = " + userService.find(user.getId()).online());
     }
 }
