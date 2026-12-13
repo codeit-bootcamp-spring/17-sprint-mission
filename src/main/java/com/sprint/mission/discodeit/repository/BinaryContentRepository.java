@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface BinaryContentRepository {
 
-    BinaryContent save(BinaryContent binaryContentId);
+    BinaryContent save(BinaryContent binaryContent);
     Optional<BinaryContent> findById(UUID binaryContentId);
     List<BinaryContent> findAll();
     boolean existsById(UUID binaryContentId);

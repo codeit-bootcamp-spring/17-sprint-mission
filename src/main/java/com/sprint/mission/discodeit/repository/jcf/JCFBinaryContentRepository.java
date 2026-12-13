@@ -1,35 +1,38 @@
 package com.sprint.mission.discodeit.repository.jcf;
 
 import com.sprint.mission.discodeit.entity.BinaryContent;
+import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class JCFBinaryContentRepository implements BinaryContentRepository {
+
+    private final Map<UUID, BinaryContent> data = new HashMap<>();
+
     @Override
-    public BinaryContent save(BinaryContent binaryContentId) {
-        return null;
+    public BinaryContent save(BinaryContent binaryContent) {
+        data.put(binaryContent.getId(), binaryContent);
+        return binaryContent;
     }
 
     @Override
     public Optional<BinaryContent> findById(UUID binaryContentId) {
-        return Optional.empty();
+        return Optional.ofNullable(data.get(binaryContentId));
     }
 
     @Override
     public List<BinaryContent> findAll() {
-        return List.of();
+        return new ArrayList<>(data.values());
     }
 
     @Override
     public boolean existsById(UUID binaryContentId) {
-        return false;
+        return data.containsKey(binaryContentId);
     }
 
     @Override
     public BinaryContent deleteById(UUID binaryContentId) {
-        return null;
+        return data.remove(binaryContentId);
     }
 }

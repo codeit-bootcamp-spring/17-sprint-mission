@@ -33,12 +33,16 @@ public class JCFReadStatusRepository implements ReadStatusRepository {
 
     @Override
     public List<ReadStatus> findAllByUserId(UUID userId) {
-        return List.of();
+        return findAll().stream()
+                .filter(readStatus -> readStatus.getUserId().equals(userId))
+                .toList();
     }
 
     @Override
     public List<ReadStatus> findAllByChannelId(UUID channelId) {
-        return List.of();
+        return findAll().stream()
+                .filter(readStatus -> readStatus.getChannelId().equals(channelId))
+                .toList();
     }
 
     @Override
@@ -48,6 +52,10 @@ public class JCFReadStatusRepository implements ReadStatusRepository {
 
     @Override
     public void deleteAllByChannelId(UUID channelId) {
+        List<ReadStatus> statuses = findAllByChannelId(channelId);
+        for (ReadStatus status : statuses){
+            deleteById(status.getId());
+        }
 
     }
 
