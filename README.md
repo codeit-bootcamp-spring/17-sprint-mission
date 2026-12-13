@@ -13,11 +13,13 @@
 - Java 21
 - Gradle (Groovy DSL)
 - IntelliJ IDEA
+- Spring Web
+- Lombok
 
 ## 실행 방법
 
 1. IntelliJ에서 프로젝트를 엽니다.
-2. `JavaApplication`의 `main` 메서드를 실행합니다.
+2. `DiscodeitApplication`의 `main` 메서드를 실행합니다.
 
 ## 패키지 구조
 
@@ -37,7 +39,7 @@ com.sprint.mission.discodeit
 
 | 구분 | JCF (메모리) | File (직렬화) |
 |---|---|---|
-| 저장 위치 | `Map`, `List` | `file-data/`의 `.ser` 파일 |
+| 저장 위치 | `Map`, `List` | `.discodeit`의 `.ser` 파일 |
 | 조회 | 메모리에서 조회 | 파일을 불러와 조회 |
 | 생성, 수정, 삭제 | 메모리에 반영 | 파일을 불러와 반영한 뒤 저장 |
 | 프로그램 종료 후 | 데이터가 사라짐 | 데이터가 남음 |
