@@ -22,7 +22,7 @@ public class UserStatus implements Serializable {
 
     // 고유 필드
     private final UUID userId;
-    private final Instant lastActiveAt;
+    private Instant lastActiveAt;
 
     public UserStatus(UUID userId, Instant lastActiveAt) {
         this.id = UUID.randomUUID();
@@ -30,6 +30,13 @@ public class UserStatus implements Serializable {
         this.updatedAt = this.createdAt;
         this.userId = userId;
         this.lastActiveAt = lastActiveAt;
+    }
+
+    public void update(Instant lastActiveAt) {
+        if (lastActiveAt != null && !lastActiveAt.equals(this.lastActiveAt)) {
+            this.lastActiveAt = lastActiveAt;
+            this.updatedAt = Instant.now();
+        }
     }
 
     public boolean isOnline() {
