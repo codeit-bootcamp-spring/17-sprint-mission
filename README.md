@@ -10,7 +10,7 @@
 
 ## 개발 환경
 
-- Java 17
+- Java 21
 - Gradle (Groovy DSL)
 - IntelliJ IDEA
 
