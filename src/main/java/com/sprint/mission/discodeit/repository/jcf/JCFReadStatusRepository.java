@@ -1,26 +1,38 @@
 package com.sprint.mission.discodeit.repository.jcf;
 
 import com.sprint.mission.discodeit.entity.ReadStatus;
+import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class JCFReadStatusRepository implements ReadStatusRepository {
 
+    private final Map<UUID, ReadStatus> data = new HashMap<>();
+
     @Override
     public ReadStatus save(ReadStatus readStatus) {
-        return null;
+        data.put(readStatus.getId(), readStatus);
+        return readStatus;
+    }
+
+    @Override
+    public boolean existsById(UUID readStatusId) {
+        return data.containsKey(readStatusId);
     }
 
     @Override
     public Optional<ReadStatus> findById(UUID readStatusId) {
-        return Optional.empty();
+        return Optional.ofNullable(data.get(readStatusId));
     }
 
     @Override
     public List<ReadStatus> findAll() {
+        return new ArrayList<>(data.values());
+    }
+
+    @Override
+    public List<ReadStatus> findAllByUserId(UUID userId) {
         return List.of();
     }
 
@@ -29,14 +41,15 @@ public class JCFReadStatusRepository implements ReadStatusRepository {
         return List.of();
     }
 
-
-    @Override
-    public boolean existsById(UUID readStatusId) {
-        return false;
-    }
-
     @Override
     public ReadStatus deleteById(UUID readStatusId) {
-        return null;
+        return data.remove(readStatusId);
     }
+
+    @Override
+    public void deleteAllByChannelId(UUID channelId) {
+
+    }
+
+
 }

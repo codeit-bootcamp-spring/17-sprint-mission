@@ -60,8 +60,9 @@ public class BasicChannelService implements ChannelService {
                 .filter(channel -> channel.getChannelType() == ChannelType.PUBLIC)
                 .toList();
         // 사용자의 ReadStatus 를 확인해 Private 채널을 가져옴
-        List<Channel> privateChannels = readStatusRepository.findAll().stream()
-                .filter(readStatus -> readStatus.getUserId().equals(userId))
+        List<ReadStatus> readStatuses = readStatusRepository.findAllByUserId(userId);
+
+        List<Channel> privateChannels = readStatuses.stream()
                 .map(readStatus -> channelRepository.findById(readStatus.getChannelId()).get())
                 .filter(channel -> channel.getChannelType() == ChannelType.PRIVATE)
                 .toList();
