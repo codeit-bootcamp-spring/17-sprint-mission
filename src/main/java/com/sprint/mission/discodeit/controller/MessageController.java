@@ -45,6 +45,12 @@ public class MessageController {
         return messageService.update(messageId, request);
     }
 
+    @RequestMapping(path = "/{messageId}", method = RequestMethod.DELETE)
+    @ResponseBody
+    public void delete(@PathVariable UUID messageId){
+        messageService.delete(messageId);
+    }
+
     private Optional<BinaryContentCreateRequest> toBinaryRequest(MultipartFile file){
             if (file.isEmpty())
                 return Optional.empty();
