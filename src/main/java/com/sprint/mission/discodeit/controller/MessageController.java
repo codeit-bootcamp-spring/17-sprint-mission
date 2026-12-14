@@ -51,6 +51,12 @@ public class MessageController {
         messageService.delete(messageId);
     }
 
+    @RequestMapping(path = "/{channelId}", method = RequestMethod.GET)
+    @ResponseBody
+    public List<MessageDto> findByChannel(@PathVariable UUID channelId){
+        return messageService.findByChannel(channelId);
+    }
+
     private Optional<BinaryContentCreateRequest> toBinaryRequest(MultipartFile file){
             if (file.isEmpty())
                 return Optional.empty();
