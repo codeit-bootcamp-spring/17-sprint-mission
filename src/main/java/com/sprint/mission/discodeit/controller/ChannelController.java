@@ -36,4 +36,12 @@ public class ChannelController {
             @RequestBody PublicChannelUpdateRequest request) {
         return channelService.update(channelId, request);
     }
+
+    @RequestMapping(path = "/{channelId}", method = RequestMethod.DELETE)
+    @ResponseBody
+    public void delete(@PathVariable UUID channelId) {
+        channelService.delete(channelId);
+    }
+
+    
 }
