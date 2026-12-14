@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
@@ -70,6 +71,7 @@ public class BasicUserService implements UserService {
         if (binaryRequest != null) {
             profileImage = new BinaryContent(
                     binaryRequest.filename(),
+                    binaryRequest.contentType(),
                     binaryRequest.bytes()
             );
 
@@ -105,7 +107,7 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public UserDto update(UUID userId, UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+    public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         User user = findUser(userId);
 
         if (!request.name().equals(user.getUserName()))
@@ -123,6 +125,7 @@ public class BasicUserService implements UserService {
 
                     BinaryContent binaryContent = new BinaryContent(
                             p.filename(),
+                            p.contentType(),
                             p.bytes()
                     );
 

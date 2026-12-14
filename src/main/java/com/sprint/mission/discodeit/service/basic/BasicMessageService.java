@@ -63,6 +63,7 @@ public class BasicMessageService implements MessageService {
         if (attachment != null) {
             BinaryContent newAttachment = new BinaryContent(
                     attachment.filename(),
+                    attachment.contentType(),
                     attachment.bytes()
             );
 

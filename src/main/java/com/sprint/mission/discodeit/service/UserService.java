@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import java.util.List;
@@ -18,7 +19,7 @@ public interface UserService {
 
     List<UserDto> findByAll();
 
-    UserDto update(UUID userId, UserCreateRequest request, Optional<BinaryContentCreateRequest> profile);
+    UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile);
 
     void delete(UUID userId);
 }
