@@ -25,19 +25,15 @@ public class UserController {
     private final UserStatusService userStatusService;
     private final AuthService authService;
 
-
-    @RequestMapping(method = RequestMethod.POST)
-    @ResponseBody
-    public UserDto create(@RequestBody UserCreateRequest request){
-        return userService.create(request);
-    }
-
     @RequestMapping(method = RequestMethod.POST)
     @ResponseBody
     public UserDto create(@RequestPart("userCreateRequest") UserCreateRequest request,
                           @RequestPart(value = "profile", required = false)MultipartFile profile){
+        Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
+                .flatMap(this::resolveProfileRequest);
 
-        return userService.create(request, profile);
+
+        return userService.create(request, profileRequest);
     }
 
     @RequestMapping(path = "/{userId}",

@@ -1,9 +1,13 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.dto.ChannelDto;
+import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 @RequestMapping("/channels")
@@ -12,5 +16,9 @@ public class ChannelController {
 
     private final ChannelService channelService;
 
-
+    @RequestMapping(path = "/public", method = RequestMethod.POST)
+    @ResponseBody
+    public ChannelDto createPublic(PublicChannelCreateRequest request){
+        return channelService.createPublic(request);
+    }
 }

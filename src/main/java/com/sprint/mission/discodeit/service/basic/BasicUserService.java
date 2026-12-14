@@ -52,13 +52,6 @@ public class BasicUserService implements UserService {
         return userRepository.findById(userId).orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다" + userId));
     }
 
-
-    @Override
-    public UserDto create(UserCreateRequest request){
-
-        return create(request, null);
-    }
-
     @Override
     public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
 
