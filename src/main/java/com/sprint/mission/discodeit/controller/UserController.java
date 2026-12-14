@@ -1,8 +1,10 @@
 package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.dto.*;
+import com.sprint.mission.discodeit.service.AuthService;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -15,16 +17,14 @@ import java.util.UUID;
 
 @Controller
 @RequestMapping("/users")
+@RequiredArgsConstructor
 public class UserController {
 
 
     private final UserService userService;
     private final UserStatusService userStatusService;
+    private final AuthService authService;
 
-    public UserController(UserService userService, UserStatusService userStatusService){
-        this.userService = userService;
-        this.userStatusService = userStatusService;
-    }
 
     @RequestMapping(method = RequestMethod.POST)
     @ResponseBody
@@ -70,7 +70,6 @@ public class UserController {
     ) {
         return userStatusService.updateByUserId(userId, request);
     }
-
 
 
     private Optional<BinaryContentCreateRequest> resolveProfileRequest(MultipartFile file){
