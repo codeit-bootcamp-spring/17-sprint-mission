@@ -36,10 +36,10 @@ public class BasicMessageService implements MessageService {
         }
         List<UUID> attachmentIds = new ArrayList<>();
         // 2. 첨부 파일들을 하나씩 BinaryContent 로 저장해 id 를 리스트에 모음
-        for (BinaryContentCreateRequest attachement : attachments){
+        for (BinaryContentCreateRequest attachment : attachments){
 
-            BinaryContent content = new BinaryContent(attachement.fileName(),
-                    attachement.contentType(), attachement.bytes());
+            BinaryContent content = new BinaryContent(attachment.fileName(),
+                    attachment.contentType(), attachment.bytes());
             attachmentIds.add(content.getId());
         }
         Message message = new Message(request.content(), request.channelId(), request.authorId(),
