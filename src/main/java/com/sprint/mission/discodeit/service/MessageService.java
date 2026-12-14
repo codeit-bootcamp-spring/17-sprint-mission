@@ -10,9 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface MessageService {
-    MessageDto create(MessageCreateRequest request);
-
-    MessageDto create(MessageCreateRequest request, BinaryContentCreateRequest attachment);
+    MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachment);
 
     MessageDto find(UUID msgId);
 

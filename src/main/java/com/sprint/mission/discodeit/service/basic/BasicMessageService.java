@@ -47,30 +47,23 @@ public class BasicMessageService implements MessageService {
                 .orElseThrow(()-> new NoSuchElementException("채널을 찾을 수 없습니다" + channelId));
     }
 
-
     @Override
-    public MessageDto create(MessageCreateRequest request) {
-        return create(request, null);
-    }
-
-    @Override
-    public MessageDto create(MessageCreateRequest request, BinaryContentCreateRequest attachment) {
+    public MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachment) {
         validateUserExists(request.userId());
         validateChannelExists(request.channelId());
 
-        List<UUID> attachments = new ArrayList<>();
 
-        if (attachment != null) {
-            BinaryContent newAttachment = new BinaryContent(
-                    attachment.filename(),
-                    attachment.contentType(),
-                    attachment.bytes()
-            );
+        List<UUID> attachments = attachment.stream()
+                .map(a -> {
+                    BinaryContent newAttachment = new BinaryContent(
+                            a.filename(),
+                            a.contentType(),
+                            a.bytes()
+                    );
+                    return binaryContentRepository.save(newAttachment).getId();
+                })
+                .toList();
 
-            binaryContentRepository.save(newAttachment);
-            attachments.add(newAttachment.getId());
-
-        }
 
         Message message = new Message(request.text(), request.userId(), request.channelId(), attachments);
         messageRepository.save(message);
