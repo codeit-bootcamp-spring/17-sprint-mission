@@ -3,19 +3,18 @@ package com.sprint.mission.discodeit.controller;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageDto;
+import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/messages")
@@ -37,6 +36,13 @@ public class MessageController {
                 .toList();
 
         return messageService.create(request, attachmentRequest);
+    }
+
+    @RequestMapping(path = "/{messageId}" , method =  RequestMethod.PUT)
+    @ResponseBody
+    public MessageDto update(@PathVariable UUID messageId,
+                             MessageUpdateRequest request){
+        return messageService.update(messageId, request);
     }
 
     private Optional<BinaryContentCreateRequest> toBinaryRequest(MultipartFile file){

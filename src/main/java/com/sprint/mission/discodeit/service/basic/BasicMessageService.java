@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageDto;
+import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
@@ -101,7 +102,7 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public MessageDto update(UUID msgId, MessageCreateRequest request) {
+    public MessageDto update(UUID msgId, MessageUpdateRequest request) {
 
         Message message = findMessage(msgId);
 
