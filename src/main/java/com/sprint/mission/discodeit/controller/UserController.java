@@ -1,10 +1,8 @@
 package com.sprint.mission.discodeit.controller;
 
-import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
-import com.sprint.mission.discodeit.dto.UserCreateRequest;
-import com.sprint.mission.discodeit.dto.UserDto;
-import com.sprint.mission.discodeit.dto.UserUpdateRequest;
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.UserService;
+import com.sprint.mission.discodeit.service.UserStatusService;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -21,9 +19,11 @@ public class UserController {
 
 
     private final UserService userService;
+    private final UserStatusService userStatusService;
 
-    public UserController(UserService userService){
+    public UserController(UserService userService, UserStatusService userStatusService){
         this.userService = userService;
+        this.userStatusService = userStatusService;
     }
 
     @RequestMapping(method = RequestMethod.POST)
@@ -48,12 +48,30 @@ public class UserController {
         return userService.update(userId, request, profileRequest);
     }
 
+    @RequestMapping(path = "/{userId}", method = RequestMethod.DELETE)
+    @ResponseBody
+    public void delete(@PathVariable UUID userId){
+
+        userService.delete(userId);
+    }
+
 
     @RequestMapping(method = RequestMethod.GET)
     @ResponseBody
     public List<UserDto> findAll(){
         return userService.findByAll();
     }
+
+    @RequestMapping(path = "/{userId}/userStatus", method = RequestMethod.PUT)
+    @ResponseBody
+    public UserStatusDto updateUserStatus(
+            @PathVariable UUID userId,
+            @RequestBody UserStatusUpdateRequest request
+    ) {
+        return userStatusService.updateByUserId(userId, request);
+    }
+
+
 
     private Optional<BinaryContentCreateRequest> resolveProfileRequest(MultipartFile file){
 
