@@ -60,29 +60,27 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public UserDto create(UserCreateRequest request, BinaryContentCreateRequest binaryRequest) {
+    public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
 
         validateName(request.name());
         validateEmail(request.email());
 
-        BinaryContent profileImage = null;
-
-
-        if (binaryRequest != null) {
-            profileImage = new BinaryContent(
-                    binaryRequest.filename(),
-                    binaryRequest.contentType(),
-                    binaryRequest.bytes()
-            );
-
-            binaryContentRepository.save(profileImage);
-        }
+      UUID profileId = profile
+              .map(p -> {
+                  BinaryContent binaryContent = new BinaryContent(
+                          p.filename(),
+                          p.contentType(),
+                          p.bytes()
+                  );
+                  return binaryContentRepository.save(binaryContent).getId();
+              })
+              .orElse(null);
 
         User user = new User(
                 request.name(),
                 request.email(),
                 request.password(),
-                profileImage != null ? profileImage.getId() : null
+                profileId
         );
 
         userRepository.save(user);

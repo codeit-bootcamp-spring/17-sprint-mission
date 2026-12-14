@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface UserService {
     UserDto create(UserCreateRequest request);
 
-    UserDto create(UserCreateRequest request, BinaryContentCreateRequest binaryRequest);
+    UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile);
 
     UserDto find(UUID userId);
 

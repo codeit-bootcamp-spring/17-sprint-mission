@@ -32,6 +32,14 @@ public class UserController {
         return userService.create(request);
     }
 
+    @RequestMapping(method = RequestMethod.POST)
+    @ResponseBody
+    public UserDto create(@RequestPart("userCreateRequest") UserCreateRequest request,
+                          @RequestPart(value = "profile", required = false)MultipartFile profile){
+
+        return userService.create(request, profile);
+    }
+
     @RequestMapping(path = "/{userId}",
             method = RequestMethod.PUT,
     consumes = MediaType.MULTIPART_FORM_DATA_VALUE
