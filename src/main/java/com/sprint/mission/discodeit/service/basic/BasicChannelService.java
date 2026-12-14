@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.ChannelDto;
+import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
@@ -99,16 +100,18 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public ChannelDto update(UUID channelId, PublicChannelCreateRequest request) {
+    public ChannelDto update(UUID channelId, PublicChannelUpdateRequest request) {
         Channel channel = findChannel(channelId);
 
         if (channel.getChannelType() == Channel.ChannelType.PRIVATE)
             throw new IllegalArgumentException("비공개 채널입니다.");
-        else {
-            channel.update(request.channelName());
 
-            channelRepository.save(channel);
-        }
+
+        channel.update(request.name());
+
+        channelRepository.save(channel);
+
+
 
 
         return toDto(channel);

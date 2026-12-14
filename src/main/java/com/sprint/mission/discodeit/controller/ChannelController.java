@@ -3,13 +3,13 @@ package com.sprint.mission.discodeit.controller;
 import com.sprint.mission.discodeit.dto.ChannelDto;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/channels")
@@ -28,5 +28,12 @@ public class ChannelController {
     @ResponseBody
     public ChannelDto createPrivate(@RequestBody PrivateChannelCreateRequest request){
         return channelService.createPrivate(request);
+    }
+
+    @RequestMapping(path = "/{channelId}", method = RequestMethod.PUT)
+    @ResponseBody
+    public ChannelDto update(@PathVariable UUID channelId,
+            @RequestBody PublicChannelUpdateRequest request) {
+        return channelService.update(channelId, request);
     }
 }
