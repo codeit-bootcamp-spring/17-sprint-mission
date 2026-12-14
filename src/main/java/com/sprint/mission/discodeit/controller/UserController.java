@@ -40,7 +40,6 @@ public class UserController {
     public ResponseEntity<UserDto> updateUser(@RequestBody UserUpdateRequest req) {
         userService.update(req,null);
         UserDto user = userService.find(req.id());
-        userStatusService.updateByUserId(req.id());
         return ResponseEntity.ok(user);
     }
 
