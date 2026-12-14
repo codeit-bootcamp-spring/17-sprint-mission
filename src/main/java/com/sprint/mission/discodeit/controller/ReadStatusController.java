@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Controller
@@ -26,5 +27,11 @@ public class ReadStatusController {
     @ResponseBody
     public ReadStatusDto update(@PathVariable UUID readId){
         return readStatusService.update(readId);
+    }
+
+    @RequestMapping(path = "/{userId}", method = RequestMethod.GET)
+    @ResponseBody
+    public List<ReadStatusDto> findAllByUserId(@PathVariable UUID userId){
+        return readStatusService.findAllByUserId(userId);
     }
 }
