@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Controller
@@ -43,5 +44,9 @@ public class ChannelController {
         channelService.delete(channelId);
     }
 
-    
+    @RequestMapping(path = "/{userId}", method = RequestMethod.GET)
+    @ResponseBody
+    public List<ChannelDto> findAllByUserId(@PathVariable UUID userId) {
+        return channelService.findAllByUserId(userId);
+    }
 }
