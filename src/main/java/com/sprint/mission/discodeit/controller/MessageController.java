@@ -27,6 +27,7 @@ public class MessageController {
     public ResponseEntity<Message> create(
             @RequestPart("messageCreateRequest")MessageCreateRequest messageCreateRequest,
             @RequestPart(value = "attachments", required = false)List<MultipartFile> attachments
+            // form-data로 보내야함
             ) {
         List<BinaryContentCreateRequest> attachmentRequest = BinaryContentRequestConverter.toRequest(attachments);
         Message createdMessage = messageService.create(messageCreateRequest, attachmentRequest);

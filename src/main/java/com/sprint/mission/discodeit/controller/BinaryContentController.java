@@ -15,7 +15,7 @@ import java.util.UUID;
 
 @Controller
 @ResponseBody
-@RequestMapping("/binaryContent")
+@RequestMapping("/api/binaryContent")
 @RequiredArgsConstructor
 public class BinaryContentController {
     private final BinaryContentService binaryContentService;

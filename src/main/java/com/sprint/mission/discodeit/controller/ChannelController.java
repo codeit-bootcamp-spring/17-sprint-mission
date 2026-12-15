@@ -41,6 +41,7 @@ public class ChannelController {
             @RequestBody PrivateChannelCreateRequest request
             ) {
         return ResponseEntity.status(HttpStatus.CREATED).body(channelService.createPrivate(request));
+        //비공개 채널은 이름을 저장하지 않음
     }
 
     @RequestMapping(path = "/update", method = RequestMethod.PUT)

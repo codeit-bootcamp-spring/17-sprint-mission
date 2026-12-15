@@ -1,0 +1,6 @@
+body { font-family: sans-serif; max-width: 480px; margin: 24px auto; }
+#user-list { list-style: none; padding: 0; }
+.user-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-bottom: 1px solid #ddd; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #ccc; }
+.name { font-weight: bold; }
+.sub { color: #777; font-size: 13px; }
