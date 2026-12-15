@@ -41,7 +41,7 @@ public class BasicUserService implements UserService {
     }
 
     private UserDto toDto(User user) {
-        boolean online = userStatusRepository.findById(user.getId())
+        boolean online = userStatusRepository.findByUserId(user.getId())
                 .map(UserStatus::isOnline)
                 .orElse(false);
         return new UserDto(user.getId(), user.getCreatedAt(), user.getUpdatedAt(),

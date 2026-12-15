@@ -1,0 +1,224 @@
+/* ---------- Tokens ---------- */
+:root {
+    --bg-rail: #1e1f22;
+    --bg-main: #313338;
+    --bg-header: #313338;
+    --bg-hover: #3b3d44;
+    --bg-avatar: #5865f2;
+
+    --text-strong: #f2f3f5;
+    --text-normal: #dbdee1;
+    --text-muted: #949ba4;
+
+    --brand: #5865f2;
+    --online: #23a55a;
+    --offline: #80848e;
+    --divider: #26272b;
+
+    --avatar-size: 56px; /* 프로필 이미지 크기 */
+
+    --font: "gg sans", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+            "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-normal);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.375;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.app {
+    display: flex;
+    height: 100%;
+}
+
+.server-rail {
+    flex: 0 0 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    background: var(--bg-rail);
+}
+
+.server-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg-main);
+    color: var(--text-normal);
+    transition: border-radius 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.server-icon:hover,
+.server-icon.active {
+    border-radius: 16px;
+    background: var(--brand);
+    color: #fff;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    background: var(--bg-header);
+    color: var(--text-muted);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.main-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.list-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 8px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #1a1b1e transparent;
+}
+
+.list-wrap::-webkit-scrollbar { width: 8px; }
+.list-wrap::-webkit-scrollbar-thumb {
+    background: #1a1b1e;
+    border-radius: 4px;
+}
+
+/* ---------- User list ---------- */
+.user-list {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background-color 0.1s;
+}
+
+.user-item:hover {
+    background: var(--bg-hover);
+}
+
+.user-avatar {
+    flex: 0 0 var(--avatar-size);
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-avatar);
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0; /* 말줄임 처리를 위해 필요 */
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-email {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Status badge ---------- */
+.status-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-badge::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-badge.online  { color: var(--online); }
+.status-badge.offline { color: var(--offline); }
+
+/* 오프라인 사용자는 이름도 살짝 흐리게 */
+.user-item:has(.status-badge.offline) .user-name {
+    color: var(--text-muted);
+}
+.user-item:has(.status-badge.offline) .user-avatar {
+    opacity: 0.6;
+}
+
+/* ---------- Empty / loading states ---------- */
+.list-loading,
+.user-list:empty::before {
+    display: block;
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* script.js가 innerHTML을 비우면 로딩 문구가 사라지고 이 문구가 보입니다 */
+.user-list:empty::before {
+    content: "표시할 사용자가 없습니다.";
+}
+
+/* ---------- Focus / motion ---------- */
+a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    .server-rail { display: none; }
+    .list-wrap { padding: 8px 4px 16px; }
+    .user-item { padding: 8px; gap: 12px; }
+    :root { --avatar-size: 48px; }
+}

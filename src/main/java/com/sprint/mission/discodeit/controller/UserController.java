@@ -39,8 +39,6 @@ public class UserController {
             method = RequestMethod.PUT,
     consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
-
-
     @ResponseBody
     public UserDto update(
             @PathVariable UUID userId,
