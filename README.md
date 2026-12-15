@@ -158,3 +158,152 @@ JCF 방식에서는 조회한 객체가 Map 안의 객체와 같아서 수정만
 - 클래스 수가 늘었다. 도메인 하나당 서비스 인터페이스, Basic 서비스, Repository 인터페이스, JCF·File Repository 구현체가 필요하다.
 - 지금처럼 규칙이 단순하고 저장 방식이 하나뿐이라면 분리의 이점이 크지 않다. 저장 방식이 여러 개이거나 규칙이 자주 바뀔수록 이점이 커진다.
 - File Repository 3개는 타입 이름만 다르고 코드가 거의 같다. 제네릭으로 공통 부분을 묶는 방법을 고려해 볼 수 있다.
+
+## 스프린트 미션 3: Spring 전환과 비즈니스 로직 고도화
+
+### 1. 객체를 만드는 방식의 변화: JavaApplication vs DiscodeitApplication
+
+```java
+// [미션 2] JavaApplication: 개발자가 직접 만들고 연결한다
+UserRepository userRepository = new FileUserRepository();
+UserService userService = new BasicUserService(userRepository);
+
+// [미션 3] DiscodeitApplication: Spring이 만들고, 꺼내 쓰기만 한다
+ConfigurableApplicationContext context = SpringApplication.run(DiscodeitApplication.class, args);
+UserService userService = context.getBean(UserService.class);
+```
+
+| 항목 | JavaApplication | DiscodeitApplication |
+| --- | --- | --- |
+| 객체를 만드는 주체 | 개발자 (`new`) | Spring (IoC Container) |
+| 의존 객체를 넣어 주는 곳 | main에서 생성자에 직접 전달 | Spring이 생성자를 보고 알맞은 Bean을 찾아 주입 |
+| 만드는 순서 | 개발자가 신경 써야 함 (Repository → Service) | Spring이 의존 관계를 보고 정함 |
+| 구현체를 바꾸는 곳 | main의 `new` 코드 | 어떤 클래스에 `@Repository`를 붙이느냐 |
+| 객체 개수 | `new` 할 때마다 새로 생김 | 기본적으로 하나 (싱글톤) |
+
+미션 2에서는 "구현체를 바꿀 때 `JavaApplication`의 3줄만 바뀐다"는 것이 장점이었다. 미션 3에서는 그 3줄마저 사라지고, **어떤 구현체를 Bean으로 등록하느냐**가 그 역할을 대신한다.
+
+### 2. Spring 핵심 개념
+
+| 개념 | 뜻 | 이 프로젝트에서 |
+| --- | --- | --- |
+| IoC (제어의 역전) | 객체를 만들고 연결하는 제어권이 개발자에서 프레임워크로 넘어가는 것 | main에서 `new`가 사라지고 `getBean`만 남음 |
+| IoC Container | Bean을 만들고 보관하고 연결하는 곳 | `SpringApplication.run`이 돌려주는 `ApplicationContext` |
+| Bean | IoC Container가 관리하는 객체 | `@Repository`를 붙인 `File*Repository`, `@Service`를 붙인 `Basic*Service` |
+| DI (의존성 주입) | 필요한 객체를 직접 만들지 않고 밖에서 받는 것 | `Basic*Service`는 생성자로 Repository 인터페이스를 받기만 하고, 실제 객체는 Spring이 넣어 줌 |
+
+**확인한 점**
+- `context.getBean(UserService.class)`를 두 번 호출해도 같은 객체가 나온다 (`first == second`가 `true`). Bean은 기본적으로 싱글톤이다.
+- 꺼낸 객체의 실제 클래스는 `BasicUserService`다. main은 `UserService` 인터페이스만 알고 있어도 된다.
+- JCF Repository에는 `@Repository`를 붙이지 않았다. 같은 인터페이스를 구현한 Bean이 2개가 되면 Spring이 어느 것을 주입할지 정하지 못해 실행이 실패한다.
+
+### 3. Lombok 적용
+
+| 대상 | 적용 | 없어진 코드 |
+| --- | --- | --- |
+| 엔티티 (User, Channel, Message 등) | `@Getter` | 필드마다 직접 쓴 getter 메서드 |
+| `Basic*Service` | `@RequiredArgsConstructor` | `final` 필드를 받는 생성자 |
+
+- `@RequiredArgsConstructor`는 `final` 필드만 받는 생성자를 만든다. 그래서 서비스에 새 Repository가 필요할 때 `private final` 필드 한 줄만 추가하면 생성자와 주입이 함께 해결된다.
+- `@Getter`를 쓰려면 필드가 `private`이어야 의미가 있다. `public` 필드는 getter 없이도 밖에서 바로 바꿀 수 있기 때문이다.
+
+### 4. 도메인 구조
+
+```
+User ──(profileId)──────────▶ BinaryContent
+ │
+ ├── UserStatus (userId)        사람당 1개: 마지막 활동 시간 → 온라인 여부
+ │
+ └── ReadStatus (userId, channelId)  사람 × 채널마다 1개: 마지막으로 읽은 시간
+                    │
+Channel ◀───────────┘
+ │
+ └── Message (channelId, authorId) ──(attachmentIds)──▶ BinaryContent (여러 개)
+```
+
+| 엔티티 | 역할 | 개수 규칙 | 수정 |
+| --- | --- | --- | --- |
+| BinaryContent | 프로필 이미지, 첨부파일 | - | 불가 (`updatedAt` 없음, 바꿀 땐 새로 저장 후 옛것 삭제) |
+| UserStatus | 마지막 활동 시간, 5분 이내면 온라인 | 사람당 1개 | `lastActiveAt` |
+| ReadStatus | 채널을 마지막으로 읽은 시간, PRIVATE 채널 참여자 판단 | 사람 + 채널 조합당 1개 | `lastReadAt` |
+
+- 엔티티는 다른 엔티티를 객체로 들지 않고 **id만** 가진다. 파일로 직렬화할 때 연관 객체까지 통째로 저장되지 않게 하기 위해서다.
+- 시간 타입은 `Long` → `Instant`로 바꿨다. 숫자보다 "시각"이라는 뜻이 드러나고, `isAfter`, `minus(Duration)`처럼 시간 계산을 바로 할 수 있다.
+
+### 5. DTO 설계 기준
+
+| 구분 | 만든 것 | 만든 이유 |
+| --- | --- | --- |
+| 생성 요청 | `UserCreateRequest`, `PublicChannelCreateRequest`, `PrivateChannelCreateRequest`, `MessageCreateRequest`, `BinaryContentCreateRequest`, `ReadStatusCreateRequest`, `UserStatusCreateRequest` | 같은 타입(`UUID`) 파라미터를 순서대로 넘기면 바꿔 넣어도 컴파일 에러가 나지 않는다. 이름으로 꺼내면 이런 실수가 없다. |
+| 수정 요청 | `UserUpdateRequest`, `ChannelUpdateRequest`, `MessageUpdateRequest`, `ReadStatusUpdateRequest`, `UserStatusUpdateRequest` | 수정할 필드가 늘어나도 메서드 시그니처를 바꾸지 않아도 된다. `new` 접두사로 "바꿀 값"임을 표시했다. |
+| 응답 | `UserDto` | 비밀번호를 빼고, 온라인 여부를 더하기 위해 |
+| 응답 | `ChannelDto` | 최근 메시지 시간과 참여자 id 목록을 더하기 위해 |
+
+- 첨부파일처럼 **선택 사항**인 값은 DTO에 넣지 않고 따로 받았다. 0~1개인 프로필은 `Optional<BinaryContentCreateRequest>`, 0개 이상인 첨부파일은 `List<BinaryContentCreateRequest>`다.
+- Message, ReadStatus, UserStatus, BinaryContent는 숨기거나 더할 정보가 없어서 엔티티를 그대로 돌려준다.
+
+### 6. 서비스별 고도화 내용
+
+| 서비스 | 메서드 | 내용 |
+| --- | --- | --- |
+| UserService | create | username·email 중복 검사, 프로필 이미지(선택) 저장, UserStatus 함께 생성 |
+| | find / findAll | `UserDto`로 반환 (비밀번호 제외, 온라인 여부 포함) |
+| | update | 바꾸려는 값이 지금 값과 다를 때만 중복 검사, 새 프로필 저장 후 옛 프로필 삭제 |
+| | delete | 프로필 이미지, UserStatus 함께 삭제 |
+| AuthService | login | username·password 확인. 둘 중 무엇이 틀렸는지 알려 주지 않도록 같은 메시지 사용 |
+| ChannelService | createPublic / createPrivate | PRIVATE는 이름·설명 없이 만들고, 참여자마다 ReadStatus 생성 |
+| | find / findAllByUserId | 최근 메시지 시간, PRIVATE 참여자 포함. 목록은 PUBLIC 전체 + 내가 참여한 PRIVATE |
+| | update | PRIVATE 채널은 수정 불가 |
+| | delete | 메시지(+첨부파일), ReadStatus 함께 삭제 |
+| MessageService | create | 첨부파일 여러 개 저장 후 id 목록을 메시지에 저장 |
+| | findAllByChannelId | 채널별 조회 (`findAll` 대체) |
+| | delete | 첨부파일 함께 삭제 |
+| ReadStatusService | create | User·Channel 존재 확인, 같은 사람 + 같은 채널 중복 금지 |
+| UserStatusService | create / updateByUserId | 사람당 1개만 생성, userId로 바로 찾아 활동 시간 갱신 |
+| BinaryContentService | findAllByIdIn | id 목록으로 한 번에 조회 (메시지의 `attachmentIds`를 그대로 넘김), update 없음 |
+
+### 7. 구현하면서 정한 규칙
+
+**검증은 저장보다 먼저**
+- 존재 확인과 중복 검사를 먼저 하고, 통과한 다음에 저장한다. 순서가 반대면 실패한 요청인데도 첨부파일이나 프로필만 저장되고 남는다.
+
+**삭제는 딸린 데이터부터, 본체는 마지막에**
+- 예: 채널 삭제 = 메시지의 첨부파일 → 메시지 → ReadStatus → 채널
+- 본체를 먼저 지우고 중간에 실패하면, 가리킬 대상이 없는 데이터만 남는다.
+
+**예외 종류**
+
+| 상황 | 예외 |
+| --- | --- |
+| 없는 id로 조회·수정·삭제 | `NoSuchElementException` |
+| 중복, PRIVATE 채널 수정처럼 허용되지 않는 요청 | `IllegalArgumentException` |
+
+**`update`와 `updateByUserId`를 둘 다 둔 이유 (UserStatus)**
+- 두 메서드는 찾는 방법만 다르고, 찾은 뒤 수정·저장은 같다.
+- 로그인이나 메시지 전송처럼 활동 시간을 갱신하는 곳은 UserStatus의 id가 아니라 **userId**만 안다. 그래서 userId로 바로 찾는 메서드가 필요하다.
+- ReadStatus에는 없다. 사람 한 명이 여러 채널의 ReadStatus를 가지므로 userId만으로 하나를 정할 수 없다.
+
+**Repository 추가 메서드의 반환 타입**
+
+| 메서드 | 반환 | 이유 |
+| --- | --- | --- |
+| `UserStatusRepository.findByUserId` | `Optional` | 사람당 1개 |
+| `ReadStatusRepository.findAllByUserId` | `List` | 사람당 여러 개 (채널 수만큼) |
+
+두 메서드 모두 `findAll().stream().filter(...)`까지 같고, 끝이 `.findFirst()`냐 `.toList()`냐만 다르다. JCF와 File 구현체에서 이 추가 메서드 코드는 완전히 같다. `findAll()`이 메모리에서 읽든 파일에서 읽든 상관없기 때문이다.
+
+### 8. 테스트하면서 확인한 점
+
+- **컴파일 성공이 동작을 보장하지 않는다.** 메시지 생성에서 첨부파일 id를 모아 놓고 `Message` 생성자에는 `List.of()`(빈 목록)를 넘긴 실수가 있었는데, 컴파일은 정상이었다. 시나리오 테스트에서 `attachmentIds`를 출력해 확인하는 단계를 넣었다.
+- **인터페이스와 구현체의 시그니처는 함께 바꿔야 한다.** 호출하는 쪽은 인터페이스를 보고 컴파일되므로, 구현체만 바꾸면 호출하는 쪽에서 에러가 난다.
+- **엔티티의 `final`은 "수정하지 않는 값"이라는 결정이다.** UserStatus의 `lastActiveAt`을 처음에 `final`로 만들었다가, 활동 시간을 갱신하는 서비스를 만들면서 `final`을 빼고 `update` 메서드를 추가했다.
+- **직렬화한 파일은 클래스 모양이 바뀌면 읽을 수 없다.** `createdAt`을 `Long`에서 `Instant`로 바꾼 뒤에는 미션 2 때 저장한 파일을 지우고 실행해야 한다.
+- **File Repository는 데이터가 남는다.** 같은 시나리오를 다시 실행하면 username 중복 검사에 걸린다. 시나리오를 처음부터 확인하려면 실행 전에 `data` 폴더를 지워야 한다.
+- 막혀야 하는 경우(PRIVATE 채널 수정, 중복 ReadStatus)는 `try-catch`로 예외 메시지가 나오는지, 삭제는 지운 뒤 다시 조회해서 예외가 나오는지 확인했다.
+
+### 9. 단점과 생각해 볼 점
+
+- **여러 저장소를 지우다 중간에 실패하면 일부만 지워진다.** 채널 삭제는 Repository 4종을 순서대로 호출한다. DB에서는 트랜잭션으로 한 번에 처리할 수 있지만, 파일 저장 방식에는 그런 장치가 없다.
+- **id가 아닌 필드로 찾을 때 전체를 읽는다.** `findByUserId`, `findAllByChannelId` 등은 모든 파일을 읽은 뒤 거른다. 데이터가 많아지면 느려진다.
+- **응답 타입이 섞여 있다.** User·Channel은 DTO, 나머지는 엔티티를 그대로 반환한다. 엔티티를 그대로 반환하면 나중에 엔티티에 숨겨야 할 필드가 생겼을 때 응답에 그대로 노출된다.
+- **서비스는 Repository만 의존하도록 했다.** 채널 삭제에서 메시지의 첨부파일까지 지우려고 `MessageService`를 부르는 대신 `MessageRepository`, `BinaryContentRepository`를 직접 사용했다. 순환 의존은 피했지만, 메시지 삭제 규칙이 `BasicMessageService`와 `BasicChannelService` 두 곳에 나뉘었다.
