@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사용자 카드 목록</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+            background: #1e1f22;
+            color: #f2f3f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        h1 { font-size: 28px; }
+        .summary { color: #b5bac1; font-size: 14px; margin-top: 4px; }
+        .summary b { color: #23a55a; }
+        .search {
+            padding: 10px 14px; width: 260px; border: none; border-radius: 8px;
+            background: #2b2d31; color: #f2f3f5; font-size: 14px; outline: none;
+        }
+        .search:focus { box-shadow: 0 0 0 2px #5865f2; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .card {
+            background: #2b2d31; border-radius: 12px; padding: 24px 16px;
+            text-align: center; transition: transform 0.15s, background 0.15s;
+        }
+        .card:hover { transform: translateY(-4px); background: #313338; }
+        .avatar-wrap { position: relative; width: 88px; height: 88px; margin: 0 auto 14px; }
+        .avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: #404249; }
+        .dot {
+            position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px;
+            border-radius: 50%; border: 4px solid #2b2d31; background: #80848e;
+        }
+        .card:hover .dot { border-color: #313338; }
+        .dot.online { background: #23a55a; }
+        .name { font-size: 17px; font-weight: 700; word-break: break-all; }
+        .email { font-size: 13px; color: #b5bac1; margin-top: 6px; word-break: break-all; }
+        .status { font-size: 12px; margin-top: 12px; color: #80848e; }
+        .status.online { color: #23a55a; }
+        .message { color: #b5bac1; text-align: center; padding: 40px 0; grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h1>사용자 카드 목록</h1>
+            <p class="summary" id="summary">불러오는 중...</p>
+        </div>
+        <input class="search" id="search" type="text" placeholder="이름 또는 이메일 검색">
+    </header>
+    <div class="grid" id="grid"></div>
+</div>
+
+<script>
+    // 제공된 user-list.html과 같은 API를 사용합니다.
+    const USERS_URL = '/api/user/findAll';
+    const BINARY_URL = '/api/binaryContent/find';
+    const DEFAULT_AVATAR = '/default-avatar.png';
+
+    let users = [];
+    const avatarCache = new Map();
+
+    // 사용자 입력값을 HTML에 넣기 전에 특수문자를 바꿔 둡니다.
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text ?? '';
+        return div.innerHTML;
+    }
+
+    async function fetchAvatar(profileId) {
+        if (!profileId) return DEFAULT_AVATAR;
+        if (avatarCache.has(profileId)) return avatarCache.get(profileId);
+        try {
+            const response = await fetch(`${BINARY_URL}?binaryContentId=${profileId}`);
+            if (!response.ok) throw new Error(`status ${response.status}`);
+            const content = await response.json();
+            const url = `data:${content.contentType};base64,${content.bytes}`;
+            avatarCache.set(profileId, url);
+            return url;
+        } catch (error) {
+            console.error('프로필 이미지를 불러오지 못했습니다:', error);
+            return DEFAULT_AVATAR;
+        }
+    }
+
+    async function render(list) {
+        const grid = document.getElementById('grid');
+        if (list.length === 0) {
+            grid.innerHTML = '<p class="message">표시할 사용자가 없습니다.</p>';
+            return;
+        }
+        // 프로필 이미지는 동시에 요청합니다.
+        const avatars = await Promise.all(list.map(user => fetchAvatar(user.profileId)));
+        grid.innerHTML = list.map((user, i) => `
+            <div class="card">
+                <div class="avatar-wrap">
+                    <img class="avatar" src="${avatars[i]}" alt="${escapeHtml(user.username)}"
+                         onerror="this.src='${DEFAULT_AVATAR}'">
+                    <span class="dot ${user.online ? 'online' : ''}"></span>
+                </div>
+                <div class="name">${escapeHtml(user.username)}</div>
+                <div class="email">${escapeHtml(user.email)}</div>
+                <div class="status ${user.online ? 'online' : ''}">${user.online ? '온라인' : '오프라인'}</div>
+            </div>
+        `).join('');
+    }
+
+    function updateSummary() {
+        const onlineCount = users.filter(user => user.online).length;
+        document.getElementById('summary').innerHTML =
+            `전체 ${users.length}명 · 온라인 <b>${onlineCount}</b>명`;
+    }
+
+    function applySearch() {
+        const keyword = document.getElementById('search').value.trim().toLowerCase();
+        const filtered = users.filter(user =>
+            (user.username ?? '').toLowerCase().includes(keyword) ||
+            (user.email ?? '').toLowerCase().includes(keyword));
+        render(filtered);
+    }
+
+    async function init() {
+        try {
+            const response = await fetch(USERS_URL);
+            if (!response.ok) throw new Error(`status ${response.status}`);
+            users = await response.json();
+            // 온라인 사용자를 먼저, 같으면 이름순으로 정렬합니다.
+            users.sort((a, b) => (b.online - a.online) || (a.username ?? '').localeCompare(b.username ?? ''));
+            updateSummary();
+            render(users);
+        } catch (error) {
+            console.error('사용자 목록을 불러오지 못했습니다:', error);
+            document.getElementById('summary').textContent = '사용자 목록을 불러오지 못했습니다.';
+        }
+    }
+
+    document.getElementById('search').addEventListener('input', applySearch);
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

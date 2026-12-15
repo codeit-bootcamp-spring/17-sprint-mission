@@ -55,12 +55,12 @@ public class BasicUserService implements UserService {
 
     @Override
     public List<UserDto> findAll() {
-        List<UserDto> result = new ArrayList<>();
-        userRepository.findAll().forEach(x -> {
-            UserStatus status = userStatusRepository.findByUserId(x.getId()).get();
-            result.add(UserDto.of(x, status));
-        });
-        return result;
+        return userRepository.findAll().stream()
+                .map(x -> {
+                    UserStatus status = userStatusRepository.findByUserId(x.getId()).orElseThrow(() -> new NoSuchElementException("유저 상태를 찾을 수 없습니다: " + x.getId()));
+                    return UserDto.of(x, status);
+                })
+                .toList();
     }
 
     @Override

@@ -8,10 +8,7 @@ import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.ReadStatus;
-import com.sprint.mission.discodeit.repository.ChannelRepository;
-import com.sprint.mission.discodeit.repository.MessageRepository;
-import com.sprint.mission.discodeit.repository.ReadStatusRepository;
-import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.*;
 import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -30,6 +27,7 @@ public class BasicChannelService implements ChannelService {
     private final ChannelRepository channelRepository;
     private final ReadStatusRepository readStatusRepository;
     private final MessageRepository messageRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
 
     @Override
@@ -102,6 +100,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public void delete(UUID id) {
+        if(!channelRepository.existsId(id)) throw new NoSuchElementException("채널을 찾을 수 없습니다: " + id);
+        messageRepository.findAllByChannelId(id).forEach(x -> x.getAttachmentIds().forEach(binaryContentRepository::deleteById));
         messageRepository.deleteByChannelId(id);
         readStatusRepository.deleteByChannelId(id);
         channelRepository.deleteById(id);
