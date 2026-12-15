@@ -1,17 +1,17 @@
 package com.sprint.mission.discodeit.controller;
 
-import com.sprint.mission.discodeit.dto.UserCreateRequest;
-import com.sprint.mission.discodeit.dto.UserDto;
-import com.sprint.mission.discodeit.dto.UserStatusUpdateRequest;
-import com.sprint.mission.discodeit.dto.UserUpdateRequest;
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,17 +28,29 @@ public class UserController {
     private final UserService userService;
     private final UserStatusService userStatusService;
 
-    @RequestMapping(path = "/api/users", method = RequestMethod.POST)
+    @RequestMapping(path = "/api/users", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseBody
-    public ResponseEntity<UserDto> createUser(@RequestBody UserCreateRequest req) {
-        UserDto user = userService.create(req, null);
+    public ResponseEntity<UserDto> createUser(
+            @RequestPart("user") UserCreateRequest req,
+            @RequestPart(value="profile", required = false) MultipartFile profile) throws IOException {
+        BinaryContentRequest profileRequest = null;
+        if(profile != null && !profile.isEmpty()){
+            profileRequest = new BinaryContentRequest(profile.getOriginalFilename(),profile.getContentType(),profile.getBytes());
+        }
+        UserDto user = userService.create(req, profileRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 
-    @RequestMapping(path = "/api/users", method = RequestMethod.PATCH)
+    @RequestMapping(path = "/api/users", method = RequestMethod.PATCH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseBody
-    public ResponseEntity<UserDto> updateUser(@RequestBody UserUpdateRequest req) {
-        userService.update(req,null);
+    public ResponseEntity<UserDto> updateUser(
+            @RequestPart("user") UserUpdateRequest req,
+            @RequestPart(value = "profile", required = false) MultipartFile profile) throws IOException {
+        BinaryContentRequest profileRequest = null;
+        if(profile != null && !profile.isEmpty()){
+            profileRequest = new BinaryContentRequest(profile.getOriginalFilename(),profile.getContentType(),profile.getBytes());
+        }
+        userService.update(req,profileRequest);
         UserDto user = userService.find(req.id());
         return ResponseEntity.ok(user);
     }
@@ -61,6 +73,13 @@ public class UserController {
     @RequestMapping(path = "/api/users", method = RequestMethod.GET)
     @ResponseBody
     public ResponseEntity<List<UserDto>> getUser() {
+        List<UserDto> users = userService.findAll();
+        return ResponseEntity.ok(users);
+    }
+
+    @RequestMapping(path = "/api/user/findAll", method = RequestMethod.GET)
+    @ResponseBody
+    public ResponseEntity<List<UserDto>> getUserMission() {
         List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
     }

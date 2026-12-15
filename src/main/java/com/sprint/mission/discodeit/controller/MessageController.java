@@ -1,15 +1,20 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.dto.BinaryContentRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,17 +27,38 @@ import java.util.UUID;
 public class MessageController {
     private final MessageService messageService;
 
-    @RequestMapping(path = "/api/messages", method = RequestMethod.POST)
+    @RequestMapping(path = "/api/messages", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseBody
-    public ResponseEntity<Message> createMessage(@RequestBody MessageCreateRequest req){
-        Message message = messageService.create(req);
+    public ResponseEntity<Message> createMessage(
+            @RequestPart("message") MessageCreateRequest req,
+            @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) throws IOException {
+        List<BinaryContentRequest> binaryContentRequests = new ArrayList<>();
+        if(attachments != null){
+            for (MultipartFile x : attachments) {
+                if (x.isEmpty()) continue;
+                binaryContentRequests.add(new BinaryContentRequest(x.getOriginalFilename(), x.getContentType(), x.getBytes()));
+            }
+        }
+
+        Message message = messageService.create(new MessageCreateRequest(req.userId(), req.channelId(), binaryContentRequests, req.text()));
         return ResponseEntity.status(HttpStatus.CREATED).body(message);
     }
 
-    @RequestMapping(path = "/api/messages", method = RequestMethod.PATCH)
+    @RequestMapping(path = "/api/messages", method = RequestMethod.PATCH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseBody
-    public ResponseEntity<Message> updateMessage(@RequestBody MessageUpdateRequest req){
-        messageService.update(req);
+    public ResponseEntity<Message> updateMessage(
+            @RequestPart("message")  MessageUpdateRequest req,
+            @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) throws IOException {
+        List<BinaryContentRequest> binaryContentRequests = null;
+        if(attachments != null){
+            binaryContentRequests = new ArrayList<>();
+            for (MultipartFile x : attachments) {
+                if (x.isEmpty()) continue;
+                binaryContentRequests.add(new BinaryContentRequest(x.getOriginalFilename(), x.getContentType(), x.getBytes()));
+            }
+        }
+
+        messageService.update(new MessageUpdateRequest(req.messageId(), req.userId(), binaryContentRequests, req.text()));
         Message message = messageService.find(req.messageId());
         return ResponseEntity.ok(message);
     }

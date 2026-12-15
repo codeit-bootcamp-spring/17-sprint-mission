@@ -29,4 +29,11 @@ public class BinaryContentController {
         List<BinaryContent> contents = binaryContentService.findAllByIdIn(ids);
         return ResponseEntity.ok(contents);
     }
+
+    @RequestMapping(path = "/api/binaryContent/find", method = RequestMethod.GET)
+    @ResponseBody
+    public ResponseEntity<BinaryContent> getBinaryContentMission(@RequestParam UUID binaryContentId){
+        BinaryContent content = binaryContentService.find(binaryContentId);
+        return ResponseEntity.ok(content);
+    }
 }
