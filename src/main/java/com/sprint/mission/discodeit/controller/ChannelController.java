@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.dto.request.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.request.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.service.ChannelService;
@@ -25,6 +26,16 @@ public class ChannelController {
     )
     public ResponseEntity<Channel> createPublic(@RequestBody PublicChannelCreateRequest request) {
         Channel createdChannel = channelService.createPublic(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
+    }
+
+    @RequestMapping(
+            value = "/createPrivate",
+            method = RequestMethod.POST,
+            consumes = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<Channel> createPrivate(@RequestBody PrivateChannelCreateRequest request) {
+        Channel createdChannel = channelService.createPrivate(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 }
