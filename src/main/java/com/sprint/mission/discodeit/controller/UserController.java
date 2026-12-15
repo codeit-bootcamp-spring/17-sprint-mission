@@ -25,7 +25,6 @@ import java.util.UUID;
 public class UserController {
     private final UserService userService;
     private final UserStatusService userStatusService;
-    private final BinaryContentRequestConverter binaryContentRequestConverter;
 
     //GET
     @RequestMapping(path = "/findAll", method = RequestMethod.GET) //컬렉션 프레임워크 사용
