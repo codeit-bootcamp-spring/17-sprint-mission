@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
@@ -40,7 +41,7 @@ public class BasicUserService implements UserService {
     }
 
     private UserDto toDto(User user) {
-        boolean online = userStatusRepository.findById(user.getId())
+        boolean online = userStatusRepository.findByUserId(user.getId())
                 .map(UserStatus::isOnline)
                 .orElse(false);
         return new UserDto(user.getId(), user.getCreatedAt(), user.getUpdatedAt(),
@@ -51,36 +52,28 @@ public class BasicUserService implements UserService {
         return userRepository.findById(userId).orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다" + userId));
     }
 
-
     @Override
-    public UserDto create(UserCreateRequest request){
-
-        return create(request, null);
-    }
-
-    @Override
-    public UserDto create(UserCreateRequest request, BinaryContentCreateRequest binaryRequest) {
+    public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
 
         validateName(request.name());
         validateEmail(request.email());
 
-        BinaryContent profileImage = null;
-
-
-        if (binaryRequest != null) {
-            profileImage = new BinaryContent(
-                    binaryRequest.filename(),
-                    binaryRequest.bytes()
-            );
-
-            binaryContentRepository.save(profileImage);
-        }
+      UUID profileId = profile
+              .map(p -> {
+                  BinaryContent binaryContent = new BinaryContent(
+                          p.filename(),
+                          p.contentType(),
+                          p.bytes()
+                  );
+                  return binaryContentRepository.save(binaryContent).getId();
+              })
+              .orElse(null);
 
         User user = new User(
                 request.name(),
                 request.email(),
                 request.password(),
-                profileImage != null ? profileImage.getId() : null
+                profileId
         );
 
         userRepository.save(user);
@@ -105,7 +98,7 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public UserDto update(UUID userId, UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+    public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         User user = findUser(userId);
 
         if (!request.name().equals(user.getUserName()))
@@ -123,6 +116,7 @@ public class BasicUserService implements UserService {
 
                     BinaryContent binaryContent = new BinaryContent(
                             p.filename(),
+                            p.contentType(),
                             p.bytes()
                     );
 

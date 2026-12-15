@@ -12,7 +12,7 @@ public interface BinaryContentService {
 
     BinaryContentDto find(UUID id);
 
-    List<BinaryContentDto> findAllByIdIn(UUID id);
+    List<BinaryContentDto> findAllByIdIn(List<UUID> ids);
 
     void delete(UUID id);
 

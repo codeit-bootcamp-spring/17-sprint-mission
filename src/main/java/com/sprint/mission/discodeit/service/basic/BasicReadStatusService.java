@@ -58,6 +58,7 @@ public class BasicReadStatusService implements ReadStatusService {
     public ReadStatusDto create(ReadStatusCreateRequest request){
         validateUserExists(request.userId());
         validateChannelExists(request.channelId());
+        validateReadStatusNotExists(request.userId(), request.channelId());
 
         ReadStatus readStatus = new ReadStatus(request.userId(), request.channelId(), Instant.now());
 
