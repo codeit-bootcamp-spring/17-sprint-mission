@@ -16,6 +16,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
@@ -67,7 +68,7 @@ public class BasicMessageService implements MessageService {
     @Override
     public Message find(UUID messageId) {
         return messageRepository.findById(messageId)
-                .orElseThrow(() ->new IllegalArgumentException(
+                .orElseThrow(() ->new NoSuchElementException(
                         "메세지를 찾을 수 없습니다. id=" + messageId
                 ));
     }
