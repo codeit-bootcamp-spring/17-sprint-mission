@@ -47,3 +47,6 @@ bin/
 ### fill 직렬화 ###
 file-data
 data/
+
+# Discodeit File Repository
+.discodeit/
