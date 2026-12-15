@@ -15,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -62,6 +63,15 @@ public class UserController {
     public ResponseEntity<Void> delete(@RequestParam("userId") UUID userId) {
         userService.delete(userId);
         return ResponseEntity.noContent().build();
+    }
+
+    @RequestMapping(
+            value = "/findAll",
+            method = RequestMethod.GET
+    )
+    public ResponseEntity<List<UserDto>> findAll() {
+        List<UserDto> users = userService.findAll();
+        return ResponseEntity.ok(users);
     }
 
     private Optional<BinaryContentCreateRequest> toBinaryContentCreateRequest(MultipartFile file) {
