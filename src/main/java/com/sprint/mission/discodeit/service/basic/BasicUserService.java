@@ -33,7 +33,7 @@ public class BasicUserService implements UserService {
 //        User user = new User(username, email, password, null);
 //        return userRepository.save(user);
 //    }
-    public User create(UserCreateRequest userCreateRequest,
+    public UserDto create(UserCreateRequest userCreateRequest,
                        Optional<BinaryContentCreateRequest> profileCreateRequest) {
         String username = userCreateRequest.username();
         String email = userCreateRequest.email();
@@ -63,7 +63,7 @@ public class BasicUserService implements UserService {
         UserStatus userStatus = new UserStatus(savedUser.getId(), Instant.now());
         userStatusRepository.save(userStatus);
 
-        return savedUser;
+        return toDto(savedUser);
     }
 
     @Override
