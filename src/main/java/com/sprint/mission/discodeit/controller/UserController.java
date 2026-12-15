@@ -32,7 +32,7 @@ public class UserController {
         List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
     }
-    // PUT /update?userID= ...
+    // PUT /update?userId= ...
     @RequestMapping(path = "/update", method = RequestMethod.PUT, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> update(
             //  주소 뒤 ?userId= 값을 UUID로 바꿔 받습니다. UUID 형태가 아니라면 400에러
