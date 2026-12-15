@@ -1,81 +1,130 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageDto;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
+import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
+@Service
+@RequiredArgsConstructor
 public class BasicMessageService implements MessageService {
     private final MessageRepository messageRepository;
-    private final UserService userService;
-    private final ChannelService channelService;
+    private final ChannelRepository channelRepository;
+    private final UserRepository userRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
-    public BasicMessageService(MessageRepository messageRepository,
-                               UserService userService, ChannelService channelService) {
-        this.messageRepository = messageRepository;
-        this.userService = userService;
-        this.channelService = channelService;
+
+    private MessageDto toDto(Message message){
+        return new MessageDto(message.getId(), message.getCreatedAt(), message.getUpdatedAt(),
+                message.getUserId(), message.getChannelId(), message.getAttachmentIds());
+    }
+
+    private Message findMessage(UUID id){
+        return messageRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다" + id));
+    }
+
+    private void validateUserExists(UUID userId){
+        userRepository.findById(userId)
+                .orElseThrow(()-> new NoSuchElementException("사용자를 찾을 수 없습니다" + userId));
+    }
+
+    private void validateChannelExists(UUID channelId){
+        channelRepository.findById(channelId)
+                .orElseThrow(()-> new NoSuchElementException("채널을 찾을 수 없습니다" + channelId));
+    }
+
+
+    @Override
+    public MessageDto create(MessageCreateRequest request) {
+        return create(request, null);
     }
 
     @Override
-    public Message create(UUID userId, UUID channelId, String text) {
-        userService.findById(userId);
-        channelService.findById(channelId);
+    public MessageDto create(MessageCreateRequest request, BinaryContentCreateRequest attachment) {
+        validateUserExists(request.userId());
+        validateChannelExists(request.channelId());
 
-        Message message = new Message(text, userId, channelId);
+        List<UUID> attachments = new ArrayList<>();
+
+        if (attachment != null) {
+            BinaryContent newAttachment = new BinaryContent(
+                    attachment.filename(),
+                    attachment.bytes()
+            );
+
+            binaryContentRepository.save(newAttachment);
+            attachments.add(newAttachment.getId());
+
+        }
+
+        Message message = new Message(request.text(), request.userId(), request.channelId(), attachments);
         messageRepository.save(message);
 
-        return message;
+        return toDto(message);
     }
 
     @Override
-    public Message findById(UUID msgId) {
+    public MessageDto find(UUID msgId) {
 
-        return messageRepository.findById(msgId)
-                .orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다" + msgId));
+        return toDto(findMessage(msgId));
 
     }
 
     @Override
-    public List<Message> findByChannel(UUID channelId) {
-        channelService.findById(channelId);
+    public List<MessageDto> findByChannel(UUID channelId) {
+        validateChannelExists(channelId);
 
         return messageRepository.findAll().stream()
                 .filter(m -> m.getChannelId().equals(channelId))
                 .sorted(Comparator.comparing(Message::getCreatedAt))
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public List<Message> findByUser(UUID userId) {
-        userService.findById(userId);
+    public List<MessageDto> findByUser(UUID userId) {
+        validateUserExists(userId);
 
         return messageRepository.findAll().stream()
                 .filter(m -> m.getUserId().equals(userId))
                 .sorted(Comparator.comparing(Message::getCreatedAt))
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public Message update(UUID msgId, String text) {
-        Message message = findById(msgId);
-        message.update(text);
+    public MessageDto update(UUID msgId, MessageCreateRequest request) {
+
+        Message message = findMessage(msgId);
+
+        message.update(request.text());
 
         messageRepository.save(message);
 
-        return message;
+        return toDto(message);
     }
 
     @Override
     public void delete(UUID msgId) {
-        findById(msgId);
+        Message message = findMessage(msgId);
+
+        for (UUID attachmentId : message.getAttachmentIds()) {
+            binaryContentRepository.delete(attachmentId);
+        }
 
         messageRepository.delete(msgId);
     }
