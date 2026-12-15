@@ -55,8 +55,14 @@ public class UserController {
         return ResponseEntity.ok(updatedUser);
     }
 
-
-
+    @RequestMapping(
+            value = "/delete",
+            method = RequestMethod.DELETE
+    )
+    public ResponseEntity<Void> delete(@RequestParam("userId") UUID userId) {
+        userService.delete(userId);
+        return ResponseEntity.noContent().build();
+    }
 
     private Optional<BinaryContentCreateRequest> toBinaryContentCreateRequest(MultipartFile file) {
         if (file == null || file.isEmpty()) {
