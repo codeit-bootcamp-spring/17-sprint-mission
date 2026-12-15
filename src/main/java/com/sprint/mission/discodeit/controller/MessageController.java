@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.dto.BinaryContentRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageDto;
 import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.MessageService;
@@ -29,7 +30,7 @@ public class MessageController {
 
     @RequestMapping(path = "/api/messages", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseBody
-    public ResponseEntity<Message> createMessage(
+    public ResponseEntity<MessageDto> createMessage(
             @RequestPart("message") MessageCreateRequest req,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) throws IOException {
         List<BinaryContentRequest> binaryContentRequests = new ArrayList<>();
@@ -40,13 +41,13 @@ public class MessageController {
             }
         }
 
-        Message message = messageService.create(new MessageCreateRequest(req.userId(), req.channelId(), binaryContentRequests, req.text()));
+        MessageDto message = messageService.create(new MessageCreateRequest(req.userId(), req.channelId(), binaryContentRequests, req.text()));
         return ResponseEntity.status(HttpStatus.CREATED).body(message);
     }
 
     @RequestMapping(path = "/api/messages", method = RequestMethod.PATCH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseBody
-    public ResponseEntity<Message> updateMessage(
+    public ResponseEntity<MessageDto> updateMessage(
             @RequestPart("message")  MessageUpdateRequest req,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) throws IOException {
         List<BinaryContentRequest> binaryContentRequests = null;
@@ -59,7 +60,7 @@ public class MessageController {
         }
 
         messageService.update(new MessageUpdateRequest(req.messageId(), req.userId(), binaryContentRequests, req.text()));
-        Message message = messageService.find(req.messageId());
+        MessageDto message = messageService.find(req.messageId());
         return ResponseEntity.ok(message);
     }
 
@@ -73,8 +74,8 @@ public class MessageController {
 
     @RequestMapping(path = "/api/messages", method = RequestMethod.GET)
     @ResponseBody
-    public ResponseEntity<List<Message>> getMessageList(@RequestParam UUID channelId){
-        List<Message> list = messageService.findAllByChannelId(channelId);
+    public ResponseEntity<List<MessageDto>> getMessageList(@RequestParam UUID channelId){
+        List<MessageDto> list = messageService.findAllByChannelId(channelId);
 
         return ResponseEntity.ok(list);
     }
