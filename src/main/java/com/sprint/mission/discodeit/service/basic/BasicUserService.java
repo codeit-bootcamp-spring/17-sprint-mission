@@ -32,8 +32,8 @@ public class BasicUserService implements UserService {
     public UserDto create(UserCreateRequest request,
                           Optional<BinaryContentCreateRequest> profile) {
         // 저장 전 이름과 이메일 중복 확인
-        if (userRepository.existsByUserName(request.userName())){
-            throw new IllegalArgumentException("이미 있는 username입니다: " + request.userName());
+        if (userRepository.existsByUserName(request.username())){
+            throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
         }
         if (userRepository.existsByUserName(request.email())){
             throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
@@ -45,7 +45,7 @@ public class BasicUserService implements UserService {
             profileId = binaryContentRepository.save(
                     new BinaryContent(p.fileName(), p.contentType(), p.bytes())).getId();
         }
-        User user = userRepository.save(new User(request.userName(), request.email(),
+        User user = userRepository.save(new User(request.username(), request.email(),
                 request.password(), profileId));
         userStatusRepository.save(new UserStatus(user.getId(), Instant.now()));
         return toDto(user);
