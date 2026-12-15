@@ -17,7 +17,7 @@ public class BasicAuthService implements AuthService {
     public final UserRepository userRepository;
 
     @Override
-    public Optional<User> login(LoginRequest request) {
+    public User login(LoginRequest request) {
 
         Optional<User> user = userRepository.findByUserName(request.username());
         if (user.isEmpty()){
@@ -25,7 +25,7 @@ public class BasicAuthService implements AuthService {
         }
         // 비밀번호가 일치한다면 사용자 정보 반환
         if (user.get().getPassword().equals(request.password())){
-            return user;
+            return user.get();
         }
         else{
             throw new NoSuchElementException("비밀번호가 일치하지 않습니다.");
