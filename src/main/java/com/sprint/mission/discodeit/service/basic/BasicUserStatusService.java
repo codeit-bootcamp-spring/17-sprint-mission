@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.UserStatusCreateRequest;
 
 import com.sprint.mission.discodeit.dto.UserStatusUpdateRequest;
+import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
@@ -19,8 +20,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class BasicUserStatusService implements UserStatusService {
 
-    UserStatusRepository userStatusRepository;
-    UserRepository userRepository;
+    private final UserStatusRepository userStatusRepository;
+    private final UserRepository userRepository;
 
     @Override
     public UserStatus create(UserStatusCreateRequest request) {
@@ -49,26 +50,26 @@ public class BasicUserStatusService implements UserStatusService {
     }
 
     @Override
-    public void update(UUID id, UserStatusUpdateRequest request) {
+    public UserStatus update(UUID id, UserStatusUpdateRequest request) {
 
         UserStatus status = find(id);
-        status.update(request.lastActiveAt());
-        userStatusRepository.save(status);
+        status.update(request.newLastActiveAt());
+        return userStatusRepository.save(status);
     }
 
     @Override
-    public void updateByUserId(UUID userId) {
+    public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request) {
 
         // 1. 유저 조회
-        userRepository.findById(userId)
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
         // 2. 유저의 UserState 조회
         UserStatus status = findAll().stream()
                 .filter(stat -> stat.getUserId().equals(userId))
                 .findFirst()
                 .orElseThrow(() -> new NoSuchElementException("사용자 상태가 없습니다. UserId=" + userId));
-        // 3. 접속 시간을 현재로 업데이트
-        update(status.getId(), new UserStatusUpdateRequest(Instant.now()));
+        // 3. 접속 시간을 업데이트
+        return update(status.getId(), request);
     }
 
     @Override

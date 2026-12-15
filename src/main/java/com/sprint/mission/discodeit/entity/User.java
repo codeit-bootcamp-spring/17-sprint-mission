@@ -17,23 +17,23 @@ public class User implements Serializable {
     private Instant updatedAt;
 
     // User 만의 필드
-    private String userName;
+    private String username;
     private String email;
     private String password;
 
     private UUID profileId;
 
-    public User(String userName, String email, String password, UUID profileId){
+    public User(String username, String email, String password, UUID profileId){
         id = UUID.randomUUID();
         createdAt = Instant.now();
-        this.userName = userName;
+        this.username = username;
         this.email = email;
         this.password = password;
         this.profileId = profileId;
     }
 
-    public void update(String userName, String email, String password, UUID profileId){
-        this.userName = userName;
+    public void update(String username, String email, String password, UUID profileId){
+        this.username = username;
         this.email = email;
         this.password = password;
         this.profileId = profileId;
@@ -44,7 +44,7 @@ public class User implements Serializable {
     public String toString() {
         return "User{" +
                 "id=" + id +
-                ", userName='" + userName +
+                ", username='" + username +
                 "', email='" + email +
                 "'}";
     }

@@ -1,24 +1,22 @@
 package com.sprint.mission.discodeit.controller;
 
-import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
-import com.sprint.mission.discodeit.dto.UserCreateRequest;
-import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
 import lombok.RequiredArgsConstructor;
+import org.osgi.annotation.bundle.Requirement;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Controller
 @ResponseBody
@@ -46,5 +44,33 @@ public class UserController {
         List<UserDto> users = userService.findAll();
 
         return ResponseEntity.ok(users);
+    }
+
+    @RequestMapping(path="/update", method=RequestMethod.PUT,
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<UserDto> update(
+            @RequestParam("userId") UUID userId,
+            @RequestPart("userUpdateRequest")UserUpdateRequest userUpdateRequest,
+            @RequestPart(value="profile", required = false) MultipartFile profile
+            ){
+            Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
+            UserDto updatedUser = userService.update(userId, userUpdateRequest, profileRequest);
+
+            return ResponseEntity.ok(updatedUser);
+    }
+
+    @RequestMapping(path="/delete", method=RequestMethod.DELETE)
+    public ResponseEntity<Void> delete(@RequestParam("userId") UUID userId){
+        userService.delete(userId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @RequestMapping(path="/updateUserStatusByUserId", method = RequestMethod.PUT)
+    public ResponseEntity<UserStatus> updateUserStatusByUserId(
+            @RequestParam("userId") UUID userId,
+            @RequestBody UserStatusUpdateRequest request
+    ){
+        UserStatus updatedUserStatus = userStatusService.updateByUserId(userId, request);
+        return ResponseEntity.ok(updatedUserStatus);
     }
 }

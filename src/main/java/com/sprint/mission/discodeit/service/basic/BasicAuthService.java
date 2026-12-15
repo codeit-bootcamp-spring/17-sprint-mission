@@ -17,9 +17,9 @@ public class BasicAuthService implements AuthService {
     @Override
     public Optional<User> login(LoginRequest request) {
 
-        Optional<User> user = userRepository.findByUserName(request.userName());
+        Optional<User> user = userRepository.findByUserName(request.username());
         if (user.isEmpty()){
-            throw new NoSuchElementException("사용자를 찾을 수 없습니다. userName=" + request.userName());
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다. userName=" + request.username());
         }
         // 비밀번호가 일치한다면 사용자 정보 반환
         if (user.get().getPassword().equals(request.password())){
