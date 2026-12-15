@@ -32,12 +32,12 @@ public class BasicUserService implements UserService {
 
     private void validateName(String name){
         if (userRepository.existsByName(name))
-            throw new RuntimeException("이미 존재하는 아이디 입니다: " + name);
+            throw new IllegalArgumentException("이미 존재하는 아이디 입니다: " + name);
     }
 
     private void validateEmail(String email){
         if (userRepository.existsByEmail(email))
-            throw new RuntimeException("이미 존재하는 이메일 입니다: " + email);
+            throw new IllegalArgumentException("이미 존재하는 이메일 입니다: " + email);
     }
 
     private UserDto toDto(User user) {
