@@ -17,7 +17,7 @@ public interface UserService {
 
     List<UserDto> findAll();
 
-    User update(UUID userId,
+    UserDto update(UUID userId,
                 UserUpdateRequest userUpdateRequest,
                 Optional<BinaryContentCreateRequest> profileCreateRequest);
 

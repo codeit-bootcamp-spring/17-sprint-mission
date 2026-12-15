@@ -81,7 +81,7 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public User update(UUID userId, UserUpdateRequest userUpdateRequest,
+    public UserDto update(UUID userId, UserUpdateRequest userUpdateRequest,
                        Optional<BinaryContentCreateRequest> profileCreateRequest) {
         // 수정할 User 꺼내기
         User user = userRepository.findById(userId)
@@ -118,7 +118,7 @@ public class BasicUserService implements UserService {
         if (newProfileId != null && oldProfiled != null) {
             binaryContentRepository.deleteById(oldProfiled);
         }
-        return savedUser;
+        return toDto(savedUser);
     }
 
     @Override
