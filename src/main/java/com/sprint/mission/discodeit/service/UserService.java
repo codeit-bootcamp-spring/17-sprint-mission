@@ -1,16 +1,21 @@
 package com.sprint.mission.discodeit.service;
 
+import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.UserCreateRequest;
+import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserUpdateRequest;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 
 public interface UserService {
-    User create(String username, String email, String password); //생성
-    User find(UUID userId);
-    List<User> findAll();
-    User update (UUID userId, String username, String email, String password);
-    //여기서 userId 는 수정 할수 없고 유저를 찾기위한 대상 이다 바뀌지 않는다.
+    UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile);
+    UserDto find(UUID userId);
+    List<UserDto> findAll();
+    UserDto update (UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile);
     void delete(UUID userId);
 }

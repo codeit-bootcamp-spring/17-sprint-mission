@@ -1,58 +1,66 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.MessageService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
-
+@Service
+@RequiredArgsConstructor
 public class BasicMessageService implements MessageService {
     private final MessageRepository messageRepository;
-    private final UserRepository userRepository;
     private final ChannelRepository channelRepository;
-
-    public BasicMessageService(MessageRepository messageRepository,
-                               UserRepository userRepository,
-                               ChannelRepository channelRepository) {
-        this.messageRepository = messageRepository;
-        this.userRepository = userRepository;
-        this.channelRepository = channelRepository;
-    }
+    private final UserRepository userRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public Message create(String content, UUID channelId, UUID authorId) {
-        if(!channelRepository.existsById(channelId)) {
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id= " +channelId);
+    public Message create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments) {
+        // 채널과 작성자 존재 확인
+        if (!channelRepository.existsById(request.channelId())) {
+            throw new NoSuchElementException("채널을 찾을 수 없습니다. id= " + request.channelId());
         }
-        if(!userRepository.existsById(authorId)) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id= " +authorId);
+        if (!userRepository.existsById(request.authorId())) {
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다. id= " + request.authorId());
         }
-        Message message = new Message(content, channelId, authorId);
+        // 첨부 파일마다 BinaryContent로 저장해 id 리스트에 모으고, 목록으로 Message 만들어 저장.
+        List<UUID> attachmentIds = attachments.stream()
+                .map(a -> binaryContentRepository
+                        .save(new BinaryContent(a.fileName(), a.contentType(), a.bytes()))
+                        .getId())
+                .toList();
+        return messageRepository.save(new Message(request.content(),
+                request.channelId(), request.authorId(), attachmentIds));
+    }
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return messageRepository.findAllByChannelId(channelId);
+    }
+    @Override
+    public Message update(UUID messageId, MessageUpdateRequest request) {
+        Message message = findMessage(messageId);
+        message.update(request.newContent());
         return messageRepository.save(message);
     }
     @Override
-    public Message find(UUID id){ //여기서 id 는 메시지 자체 id 를 말함.
-        return messageRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("메시지를 찾을 수 없습니다. id= " + id));
+    public void delete(UUID messageId) {
+        Message message = findMessage(messageId);
+        message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
+        messageRepository.deleteById(messageId);
     }
-    @Override
-    public List<Message> findAll() {
-        return messageRepository.findAll();
-    }
-    @Override
-    public Message update(UUID id, String content) {
-        Message message =find(id);
-        message.update(content);
-        return messageRepository.save(message);
-    }
-    @Override
-    public void delete(UUID id) {
-        if (!messageRepository.existsById(id)) {
-            throw new IllegalArgumentException("메시지를 찾을 수 없습니다. id= " + id);
+
+    private Message findMessage(UUID messageId) {
+        return messageRepository.findById(messageId)
+                .orElseThrow(() -> new NoSuchElementException("메시지를 찾을수 없습니다. id= " + messageId));
         }
-        messageRepository.deleteById(id);
-    }
 }

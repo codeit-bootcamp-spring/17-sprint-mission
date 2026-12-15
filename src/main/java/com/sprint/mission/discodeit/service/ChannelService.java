@@ -1,5 +1,9 @@
 package com.sprint.mission.discodeit.service;
 
+import com.sprint.mission.discodeit.dto.ChannelDto;
+import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 
 import java.util.List;
@@ -7,10 +11,10 @@ import java.util.UUID;
 
 
 public interface ChannelService {
-    Channel create(String type, String name, String description); //생성
-    Channel find(UUID id);
-    List<Channel> findAll();
-    Channel update (UUID id, String type, String name, String description);
-    //여기서 id 는 채널 고유의 id 이고 수정이 목적이 아니라 어떤 채널을 찾기 위한 대상
-    void delete(UUID id);
+    ChannelDto createPublic(PublicChannelCreateRequest request);
+    ChannelDto createPrivate(PrivateChannelCreateRequest request);
+    ChannelDto find(UUID channelId);
+    List<ChannelDto> findAllByUserId(UUID userId);
+    ChannelDto update(UUID channelId, PublicChannelUpdateRequest request);
+    void delete(UUID channelId);
 }
