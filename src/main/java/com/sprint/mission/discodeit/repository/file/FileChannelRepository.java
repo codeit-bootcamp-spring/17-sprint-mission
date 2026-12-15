@@ -3,13 +3,16 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.service.util.IOUtils;
+import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Repository
 public class FileChannelRepository implements ChannelRepository {
     private final Path directory;
 
@@ -30,8 +33,8 @@ public class FileChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public Channel findById(UUID id) {
-        return IOUtils.loadOne(IOUtils.getFilePath(directory,id),Channel.class);
+    public Optional<Channel> findById(UUID id) {
+        return Optional.ofNullable(IOUtils.loadOne(IOUtils.getFilePath(directory,id),Channel.class));
     }
 
     @Override
@@ -44,5 +47,10 @@ public class FileChannelRepository implements ChannelRepository {
     @Override
     public void deleteById(UUID id) {
         IOUtils.delete(IOUtils.getFilePath(directory,id));
+    }
+
+    @Override
+    public boolean existsId(UUID id) {
+        return findAll().stream().anyMatch(x -> x.getId().equals(id));
     }
 }

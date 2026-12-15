@@ -1,52 +1,123 @@
 package com.sprint.mission.discodeit.service.basic;
 
-import com.sprint.mission.ChannelType;
+import com.sprint.mission.discodeit.dto.ChannelDto;
+import com.sprint.mission.discodeit.dto.ChannelUpdateRequest;
+import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
+import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
+import com.sprint.mission.discodeit.repository.MessageRepository;
+import com.sprint.mission.discodeit.repository.ReadStatusRepository;
+import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
+import java.util.stream.Stream;
 
+@RequiredArgsConstructor
+@Service
 public class BasicChannelService implements ChannelService {
 
-    private final ChannelRepository repo;
+    private final ChannelRepository channelRepository;
+    private final ReadStatusRepository readStatusRepository;
+    private final MessageRepository messageRepository;
 
-    public BasicChannelService(ChannelRepository repo) {
-        this.repo = repo;
+
+    @Override
+    public ChannelDto createPublic(PublicChannelCreateRequest req) {
+        //서버의 모든 유저가 참여자
+        Channel channel = channelRepository.save(new Channel(ChannelType.PUBLIC, req.name(), req.description()));
+        return toDto(channel);
     }
 
     @Override
-    public Channel create(ChannelType type, String name, String description) {
-        return repo.save(new Channel(type, name, description));
-    }
-
-    @Override
-    public Channel read(UUID id) {
-        return repo.findById(id);
-    }
-
-    @Override
-    public List<Channel> readAll() {
-        return repo.findAll();
-    }
-
-    @Override
-    public void update(UUID id, String text) {
-        Channel channel = repo.findById(id);
-        if(channel != null){
-            channel.updateName(text);
-            repo.save(channel);
+    public ChannelDto createPrivate(PrivateChannelCreateRequest req) {
+        //참여자만 참가할 수 있음.
+        Channel channel = channelRepository.save(new Channel(ChannelType.PRIVATE, null, null));
+        for (UUID userId : req.userList()) {
+            readStatusRepository.save(new ReadStatus(userId, channel.getId(), channel.getCreatedAt()));
         }
+        return toDto(channel);
+    }
+
+    @Override
+    public ChannelDto find(UUID id) {
+        Channel channel =  channelRepository.findById(id).orElseThrow(() -> new NoSuchElementException("채널을 찾을 수 없습니다: " + id));
+        return toDto(channel);
+    }
+
+    @Override
+    public List<ChannelDto> findAll() {
+        //모든채널조회
+        return channelRepository.findAll().stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<ChannelDto> findAllPublic() {
+        //public만 조회
+        return channelRepository.findAll().stream()
+                .filter(x -> x.getType() == ChannelType.PUBLIC)
+                .map(this::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<ChannelDto> findAllByUserId(UUID userId) {
+        //해당 유저가 볼 수 있는 채널만 조회
+        return Stream.concat(
+                findAllPublic().stream(),
+                        readStatusRepository.findAllByUserId(userId).stream()
+                                .map(ReadStatus::getChannelId)
+                                .map(x -> channelRepository.findById(x).get())
+                                .filter(x -> x.getType()==ChannelType.PRIVATE)
+                                .map(this::toDto))
+                                .toList();
+    }
+
+    @Override
+    public void update(ChannelUpdateRequest req) {
+        Channel channel = channelRepository.findById(req.channelId()).orElseThrow(() -> new NoSuchElementException("채널을 찾을 수 없습니다: " + req.channelId()));
+        if(channel.getType() == ChannelType.PRIVATE){
+            throw new IllegalStateException("Private 채널은 수정이 불가능합니다.");
+        }
+        if(req.name() != null && !req.name().isBlank() && !req.name().equals(channel.getName())){
+            channel.updateName(req.name());
+        }
+        if(req.description() != null && !req.description().isBlank() && !req.description().equals(channel.getDescription())){
+            channel.updateDescription(req.description());
+        }
+        channelRepository.save(channel);
     }
 
     @Override
     public void delete(UUID id) {
-        repo.deleteById(id);
+        messageRepository.deleteByChannelId(id);
+        readStatusRepository.deleteByChannelId(id);
+        channelRepository.deleteById(id);
     }
 
-    @Override
-    public List<Channel> findByText(String text) {
-        return repo.findByName(text);
+    private ChannelDto toDto(Channel channel){
+        Instant lastMessageAt = messageRepository.findAllByChannelId(channel.getId()).stream()
+                .map(Message::getCreatedAt)
+                .max(Comparator.naturalOrder())
+                .orElse(null);
+        List<UUID> userList = null;
+        if(channel.getType() == ChannelType.PRIVATE){
+            userList = readStatusRepository.findAllByChannelId(channel.getId()).stream()
+                    .map(ReadStatus::getUserId)
+                    .toList();
+        }
+        return ChannelDto.of(channel, lastMessageAt, userList);
     }
 }

@@ -1,69 +1,100 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.dto.BinaryContentRequest;
+import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
+import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
-import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
-import com.sprint.mission.discodeit.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
+@RequiredArgsConstructor
+@Service
 public class BasicMessageService implements MessageService {
-    private final MessageRepository repo;
-    private final UserService userService;
-    private final ChannelService channelService;
-
-    public BasicMessageService(MessageRepository repo, UserService userService, ChannelService channelService) {
-        this.repo = repo;
-        this.userService = userService;
-        this.channelService = channelService;
-    }
+    private final MessageRepository messageRepository;
+    private final UserRepository userRepository;
+    private final ChannelRepository channelRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
     private void validateId(UUID userId, UUID channelId){
-        if (userService.read(userId) == null) {
-            throw new IllegalArgumentException("존재하지 않는 사용자입니다.");
+        if (userRepository.findById(userId).isEmpty()) {
+            throw new IllegalArgumentException("존재하지 않는 사용자입니다." + userId);
         }
 
-        if (channelService.read(channelId) == null) {
-            throw new IllegalArgumentException("존재하지 않는 채널입니다.");
+        if (channelRepository.findById(channelId).isEmpty()) {
+            throw new IllegalArgumentException("존재하지 않는 채널입니다." + channelId);
         }
     }
 
-    @Override
-    public Message create(UUID userId, UUID channelId, String text) {
-        validateId(userId, channelId);
-        Message message = new Message(userId,channelId,text);
-        return repo.save(message);
+    private List<UUID> resolveBinaryContentsRequest(List<BinaryContentRequest> req){
+        List<UUID> result = new ArrayList<>();
+        if(req == null || req.isEmpty()) return result;
+
+        req.forEach(x -> result.add(
+                binaryContentRepository.save(new BinaryContent(x.fileName(), x.contentType(), x.bytes())).getId()));
+
+        return result;
     }
 
     @Override
-    public Message read(UUID id) {
-        return repo.findById(id);
+    public Message create(MessageCreateRequest req) {
+        validateId(req.userId(), req.channelId());
+        List<UUID> attachmentIds = resolveBinaryContentsRequest(req.attachments());
+
+        Message message = new Message(req.userId(), req.channelId(), attachmentIds, req.text());
+        return messageRepository.save(message);
     }
 
     @Override
-    public List<Message> readAll() {
-        return repo.findAll();
+    public Message find(UUID id) {
+        return messageRepository.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다." + id));
     }
 
     @Override
-    public void update(UUID id, String text) {
-        Message message = repo.findById(id);
-        if(message != null){
-            message.updateText(text);
-            repo.save(message);
+    public List<Message> findAll() {
+        return messageRepository.findAll();
+    }
+
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return messageRepository.findAllByChannelId(channelId);
+    }
+
+    @Override
+    public void update(MessageUpdateRequest req) {
+        Message message = find(req.messageId());
+        if(!message.getAuthorId().equals(req.userId())) throw new IllegalStateException("작성자만 수정할 수 있습니다.");
+
+        if(req.text() != null && !req.text().isBlank() && !req.text().equals(message.getText())){
+            message.updateText(req.text());
         }
+        if(req.attachments() != null){
+            message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
+            message.updateContents(resolveBinaryContentsRequest(req.attachments()));
+        }
+        messageRepository.save(message);
     }
 
     @Override
     public void delete(UUID id) {
-        repo.deleteById(id);
+        Message message = messageRepository.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + id));
+        message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
+
+        messageRepository.deleteById(id);
     }
 
     @Override
     public List<Message> findByText(String text) {
-        return repo.findByText(text);
+        return messageRepository.findByText(text);
     }
 }

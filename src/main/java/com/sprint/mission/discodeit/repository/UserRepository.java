@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.repository;
 import com.sprint.mission.discodeit.entity.User;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface UserRepository {
@@ -10,9 +11,13 @@ public interface UserRepository {
 
     List<User> findAll();
 
-    User findById(UUID id);
+    Optional<User> findById(UUID id);
 
-    List<User> findByName(String name);
+    Optional<User> findByName(String name);
 
     void deleteById(UUID id);
+
+    boolean existsId(UUID id);
+    boolean existsName(String name);
+    boolean existsEmail(String email);
 }

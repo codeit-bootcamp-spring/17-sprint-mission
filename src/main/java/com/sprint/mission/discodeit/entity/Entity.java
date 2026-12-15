@@ -1,33 +1,20 @@
 package com.sprint.mission.discodeit.entity;
 
-import java.io.Serializable;
-import java.util.UUID;
+import lombok.Getter;
 
-public abstract class Entity implements Serializable {
+import java.time.Instant;
+
+@Getter
+public abstract class Entity extends BaseEntity {
     private static final long serialVersionUID = 1L;
+    private Instant updatedAt;
 
-    private final UUID id;
-    public UUID getId(){
-        return id;
-    }
-
-    private final Long createdAt;
-    public Long getCreatedAt(){
-        return createdAt;
-    }
-
-    private Long updatedAt;
-    public Long getUpdatedAt(){
-        return updatedAt;
-    }
     public void updateTimestamp(){
-        updatedAt = System.currentTimeMillis();
+        updatedAt = Instant.now();
     }
 
     public Entity(){
-        this.id = UUID.randomUUID();
-        this.createdAt = System.currentTimeMillis();
-        this.updatedAt = createdAt;
+        this.updatedAt = getCreatedAt();
     }
 
 }
