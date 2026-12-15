@@ -44,9 +44,9 @@ public class BasicBinaryContentService implements BinaryContentService {
     }
 
     @Override
-    public List<BinaryContentDto> findAllByIdIn(UUID id){
+    public List<BinaryContentDto> findAllByIdIn(List<UUID> ids){
         return binaryContentRepository.findAll().stream()
-                .filter(b -> b.getUserId().equals(id))
+                .filter(b -> ids.contains(b.getId()))
                 .map(this::toDto)
                 .toList();
     }

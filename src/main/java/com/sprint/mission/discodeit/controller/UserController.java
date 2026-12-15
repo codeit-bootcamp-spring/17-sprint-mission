@@ -23,7 +23,6 @@ public class UserController {
 
     private final UserService userService;
     private final UserStatusService userStatusService;
-    private final AuthService authService;
 
     @RequestMapping(method = RequestMethod.POST)
     @ResponseBody
