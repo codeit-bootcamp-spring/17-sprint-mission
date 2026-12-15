@@ -1,14 +1,20 @@
 package com.sprint.mission.discodeit.repository.jcf;
 
+import com.sprint.mission.discodeit.dto.ChannelDto;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.MessageRepository;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
 import java.util.*;
 
+@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "jcf", matchIfMissing = true)
+@Repository
 public class JCFMessageRepository implements MessageRepository {
 
-    public final Map<UUID, Message> data = new HashMap<>();
+    private final Map<UUID, Message> data = new HashMap<>();
 
     @Override
     public Message save(Message message) {
@@ -35,5 +41,20 @@ public class JCFMessageRepository implements MessageRepository {
     @Override
     public Message deleteById(UUID messageId) {
         return data.remove(messageId);
+    }
+
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(message -> message.getChannelId().equals(channelId))
+                .toList();
+    }
+
+    @Override
+    public void deleteAllByChannelId(UUID channelId) {
+        List<Message> messages = findAllByChannelId(channelId);
+        for (Message message : messages){
+            deleteById(message.getId());
+        }
     }
 }

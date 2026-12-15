@@ -1,63 +1,40 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serializable;
+import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
+@Getter
 public class Message implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     // 도메인 공통 필드
-    final UUID id;
-    final Long createdAt;
-    Long updatedAt;
+    private final UUID id;
+    private final Instant createdAt;
+    private Instant updatedAt;
 
     // Message 만의 필드
-    String content;
-    UUID channelId;
-    final UUID authorId;
+    private String content;
+    private UUID channelId;
+    private UUID authorId;
 
-    public Message(String content, UUID channelId, UUID userId){
+    private final List<UUID> attachmentIds;
+
+    public Message(String content, UUID channelId, UUID authorId, List<UUID> attachmentIds){
         id = UUID.randomUUID();
-        createdAt = System.currentTimeMillis();
+        createdAt = Instant.now();
         this.content = content;
         this.channelId = channelId;
-        authorId = userId;
+        this.authorId = authorId;
+        this.attachmentIds = attachmentIds;
     }
 
-    public UUID getId() {
-        return id;
-    }
-
-    public Long getCreatedAt() {
-        return createdAt;
-    }
-
-    public Long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public UUID getChannelId() {
-        return channelId;
-    }
-
-    public UUID getAuthorId() {
-        return authorId;
-    }
-
-    public void setContent(String content) {
+    public void update(String content){
         this.content = content;
-    }
-
-    public void setChannelId(UUID channelId) {
-        this.channelId = channelId;
-    }
-
-    public void update(String content, UUID channelId){
-        this.content = content;
-        this.channelId = channelId;
-        updatedAt = System.currentTimeMillis();
+        updatedAt = Instant.now();
     }
 
     @Override

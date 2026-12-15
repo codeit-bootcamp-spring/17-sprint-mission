@@ -1,0 +1,75 @@
+package com.sprint.mission.discodeit.service.basic;
+
+import com.sprint.mission.discodeit.dto.UserStatusCreateRequest;
+
+import com.sprint.mission.discodeit.dto.UserStatusUpdateRequest;
+import com.sprint.mission.discodeit.entity.UserStatus;
+import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.repository.UserStatusRepository;
+import com.sprint.mission.discodeit.service.UserStatusService;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.UUID;
+
+public class BasicUserStatusService implements UserStatusService {
+
+    UserStatusRepository userStatusRepository;
+    UserRepository userRepository;
+
+    @Override
+    public UserStatus create(UserStatusCreateRequest request) {
+        userRepository.findById(request.userId())
+                .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + request.userId()));
+
+        findAll().stream()
+                .filter(status -> status.getUserId().equals(request.userId()))
+                .findFirst()
+                .ifPresent(status -> {throw new IllegalArgumentException("사용자 상태가 이미 존재합니다.");});
+
+        UserStatus userStatus = new UserStatus(request.userId(), request.lastActiveAt());
+        userStatusRepository.save(userStatus);
+        return userStatus;
+    }
+
+    @Override
+    public UserStatus find(UUID id) {
+        return userStatusRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("사용자 상태가 없습니다. id=" + id));
+    }
+
+    @Override
+    public List<UserStatus> findAll() {
+        return userStatusRepository.findAll();
+    }
+
+    @Override
+    public void update(UUID id, UserStatusUpdateRequest request) {
+
+        UserStatus status = find(id);
+        status.update(request.lastActiveAt());
+        userStatusRepository.save(status);
+    }
+
+    @Override
+    public void updateByUserId(UUID userId) {
+
+        // 1. 유저 조회
+        userRepository.findById(userId)
+                .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
+        // 2. 유저의 UserState 조회
+        UserStatus status = findAll().stream()
+                .filter(stat -> stat.getUserId().equals(userId))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("사용자 상태가 없습니다. UserId=" + userId));
+        // 3. 접속 시간을 현재로 업데이트
+        update(status.getId(), new UserStatusUpdateRequest(Instant.now()));
+    }
+
+    @Override
+    public void delete(UUID id) {
+        find(id);
+        userStatusRepository.deleteById(id);
+    }
+}
