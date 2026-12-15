@@ -1,6 +1,5 @@
 package com.sprint.mission.discodeit.controller;
 
-import ch.qos.logback.core.joran.spi.HttpUtil;
 import com.sprint.mission.discodeit.dto.ChannelDto;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;

@@ -21,7 +21,7 @@ public class Message implements Serializable {
     private UUID channelId;
     private UUID authorId;
 
-    private final List<UUID> attachmentIds;
+    private List<UUID> attachmentIds;
 
     public Message(String content, UUID channelId, UUID authorId, List<UUID> attachmentIds){
         id = UUID.randomUUID();
@@ -32,8 +32,9 @@ public class Message implements Serializable {
         this.attachmentIds = attachmentIds;
     }
 
-    public void update(String content){
+    public void update(String content, List<UUID> attachmentIds){
         this.content = content;
+        this.attachmentIds = attachmentIds;
         updatedAt = Instant.now();
     }
 

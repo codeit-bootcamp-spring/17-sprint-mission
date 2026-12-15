@@ -63,10 +63,34 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public MessageDto update(UUID messageId, MessageUpdateRequest request) {
+    public MessageDto update(UUID messageId, MessageUpdateRequest request,
+                             List<BinaryContentCreateRequest> attachments) {
         Message message = findMessage(messageId);
 
-        message.update(request.content());
+        List<UUID> attachmentIds = message.getAttachmentIds();
+
+        // 1. 바꾸려는 첨부 파일이 존재한다면
+        if (!attachments.isEmpty()){
+
+            List<UUID> newAttachmentIds = new ArrayList<>();
+
+            for (BinaryContentCreateRequest attachment : attachments){
+
+                // 첨부 파일을 BinaryContent 로 변환한 후 저장
+                BinaryContent content = new BinaryContent(attachment.fileName(), attachment.contentType(),
+                        attachment.bytes());
+
+                binaryContentRepository.save(content);
+                newAttachmentIds.add(content.getId());
+            }
+            // 새 첨부 파일이 저장되었다면 이전 첨부 파일 삭제
+            for (UUID originAttachmentId : attachmentIds){
+                binaryContentRepository.deleteById(originAttachmentId);
+            }
+            attachmentIds = newAttachmentIds;
+        }
+
+        message.update(request.content(), attachmentIds);
         messageRepository.save(message);
 
         return toDto(message);

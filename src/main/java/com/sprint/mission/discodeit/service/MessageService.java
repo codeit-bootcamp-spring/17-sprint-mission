@@ -8,13 +8,14 @@ import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.entity.Message;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface MessageService {
     MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments);
     MessageDto find(UUID messageId);
     List<MessageDto> findAllByChannelId(UUID channelId);
-    MessageDto update(UUID messageId, MessageUpdateRequest request);
+    MessageDto update(UUID messageId, MessageUpdateRequest request, List<BinaryContentCreateRequest> attachments);
     void delete(UUID messageId);
     Message findMessage(UUID messageId);
 }
