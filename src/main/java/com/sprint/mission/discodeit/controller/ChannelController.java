@@ -51,4 +51,13 @@ public class ChannelController {
         Channel updatedChannel = channelService.update(channelId, request);
         return ResponseEntity.ok(updatedChannel);
     }
+
+    @RequestMapping(
+            value = "/delete",
+            method = RequestMethod.DELETE
+    )
+    public ResponseEntity<Void> delete(@RequestParam("channelId") UUID channelId) {
+        channelService.delete(channelId);
+        return ResponseEntity.noContent().build();
+    }
 }
