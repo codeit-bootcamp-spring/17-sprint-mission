@@ -53,7 +53,7 @@ public class DiscodeitApplication {
 		System.out.println("\n채널 조회:");
 		channelService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.name(), x.id())));
 		System.out.println("\n메세지 조회:");
-		messageService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.getText(), x.getId())));
+		messageService.findAll().forEach(x -> System.out.println(String.format("%s(%s)", x.text(), x.text())));
 
 
 		System.out.println("\n1명 조회:");
