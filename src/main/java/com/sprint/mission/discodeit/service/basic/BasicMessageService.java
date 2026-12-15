@@ -40,6 +40,8 @@ public class BasicMessageService implements MessageService {
 
             BinaryContent content = new BinaryContent(attachment.fileName(),
                     attachment.contentType(), attachment.bytes());
+            binaryContentRepository.save(content);
+
             attachmentIds.add(content.getId());
         }
         Message message = new Message(request.content(), request.channelId(), request.authorId(),

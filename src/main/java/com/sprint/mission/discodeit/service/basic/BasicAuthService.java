@@ -4,15 +4,17 @@ import com.sprint.mission.discodeit.dto.LoginRequest;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.AuthService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class BasicAuthService implements AuthService {
 
-    UserRepository userRepository;
+    public final UserRepository userRepository;
 
     @Override
     public Optional<User> login(LoginRequest request) {

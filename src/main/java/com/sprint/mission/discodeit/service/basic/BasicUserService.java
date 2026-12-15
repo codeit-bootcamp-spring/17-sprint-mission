@@ -35,7 +35,7 @@ public class BasicUserService implements UserService {
         if (userRepository.existsByUserName(request.username())){
             throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
         }
-        if (userRepository.existsByUserName(request.email())){
+        if (userRepository.existsByEmail(request.email())){
             throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
         }
         // 프로필 이미지가 있다면 BinaryContent 로 저장 후 id 를 받음
@@ -81,7 +81,7 @@ public class BasicUserService implements UserService {
             throw new IllegalArgumentException("이미 있는 email입니다: " + request.newEmail());
         }
 
-        UUID profileId = null;
+        UUID profileId = user.getProfileId();
 
         if (profile.isPresent()){
             BinaryContentCreateRequest p = profile.get();
@@ -89,7 +89,9 @@ public class BasicUserService implements UserService {
                     new BinaryContent(p.fileName(), p.contentType(), p.bytes())).getId();
 
             // 새 프로필이 저장되었다면 이전 프로필 삭제
-            binaryContentRepository.deleteById(user.getProfileId());
+            if (user.getProfileId() != null){
+                binaryContentRepository.deleteById(user.getProfileId());
+            }
         }
         user.update(request.newUsername(), request.newEmail(), request.newPassword(), profileId);
 
