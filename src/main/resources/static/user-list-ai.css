@@ -1,6 +1,48 @@
-body { font-family: sans-serif; max-width: 480px; margin: 24px auto; }
-#user-list { list-style: none; padding: 0; }
-.user-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-bottom: 1px solid #ddd; }
-.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #ccc; }
-.name { font-weight: bold; }
-.sub { color: #777; font-size: 13px; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  background: #313338;
+  color: #dbdee1;
+}
+.app { display: flex; height: 100vh; }
+
+/* 가운데 채팅 영역 */
+.chat-area { flex: 1; display: flex; flex-direction: column; }
+.channel-header {
+  height: 48px; padding: 0 16px; display: flex; align-items: center;
+  font-weight: bold; color: #f2f3f5; border-bottom: 1px solid #1f2023;
+}
+.placeholder { padding: 16px; color: #949ba4; }
+
+/* 오른쪽 사용자 목록 */
+.member-panel { width: 240px; background: #2b2d31; padding: 16px 8px; overflow-y: auto; }
+.group-title {
+  margin: 16px 8px 4px; font-size: 12px; font-weight: bold;
+  text-transform: uppercase; color: #949ba4;
+}
+.member-list { list-style: none; margin: 0; padding: 0; }
+.member {
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 8px; border-radius: 4px; cursor: pointer;
+}
+.member:hover { background: #35373c; }
+.member.offline { opacity: 0.4; }
+
+/* 프로필 사진 + 오른쪽 아래 상태 점 */
+.avatar-wrap { position: relative; width: 32px; height: 32px; flex-shrink: 0; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #5865f2; }
+.status-dot {
+  position: absolute; right: -2px; bottom: -2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 3px solid #2b2d31; background: #80848e;
+}
+.member.online .status-dot { background: #23a55a; }
+
+.info { min-width: 0; }
+.name { color: #f2f3f5; font-size: 15px; font-weight: 500; }
+.sub {
+  color: #949ba4; font-size: 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#message { color: #f23f43; margin: 0 8px; font-size: 13px; }
