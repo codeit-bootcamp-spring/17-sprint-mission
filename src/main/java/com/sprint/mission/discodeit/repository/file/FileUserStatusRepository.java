@@ -7,40 +7,17 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
 @Repository
 @ConditionalOnProperty(name= "discodeit.repository.type",
         havingValue = "file")
-public class FileUserStatusRepository implements UserStatusRepository {
-    private final Path filePath;
+public class FileUserStatusRepository
+        extends AbstractFileRepository<UserStatus> implements UserStatusRepository {
 
     public FileUserStatusRepository(@Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory) {
-        this.filePath = Path.of(fileDirectory, "user-status.ser");
-    }
-    @SuppressWarnings("unchecked")
-    private Map<UUID, UserStatus> load() {
-        if (!Files.exists(filePath)) {
-            return new HashMap<>();
-        }
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
-            return (Map<UUID, UserStatus>) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException("파일을 읽지 못했습니다. : " + filePath, e);
-        }
-    }
-
-    private void write(Map<UUID, UserStatus> data) {
-        try {
-            Files.createDirectories(filePath.getParent());
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
-                out.writeObject(data);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다. : " + filePath, e);
-        }
+        super(Path.of(fileDirectory, "user-status.ser"));
     }
 
     @Override
