@@ -2,10 +2,14 @@ package com.sprint.mission.discodeit.repository.jcf;
 
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
+@ConditionalOnProperty(prefix = "discodeit.repository", name = "type", havingValue = "jcf", matchIfMissing = true)
 public class JCFUserRepository implements UserRepository {
     private final Map<UUID, User> data = new HashMap<>();
     private static JCFUserRepository instance;
@@ -19,31 +23,22 @@ public class JCFUserRepository implements UserRepository {
 
     @Override
     public User save(User entity) {
+        Objects.requireNonNull(entity, "User는 null일 수 없음.");
+
         data.put(entity.getId(), entity);
         return entity;
     }
 
     @Override
     public User findById(UUID id) {
-        try {
-            return getCheckedData(id);
-        } catch (NullPointerException e) {
-            return null;
-        }
+        return data.get(id);
     }
 
     @Override
     public List<User> findAllById(List<UUID> ids) {
         return ids.stream()
-                .map(i -> {
-                    try {
-                        return getCheckedData(i);
-                    } catch (NullPointerException e) {
-                        return null;
-                    }
-                })
+                .map(data::get)
                 .filter(Objects::nonNull)
-                .distinct()
                 .collect(Collectors.toList());
     }
 
@@ -53,16 +48,22 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public void delete(UUID id) {
-        getCheckedData(id);
-        data.remove(id);
+    public boolean delete(UUID id) {
+        return data.remove(id) != null;
     }
 
-    private User getCheckedData(UUID id) {
-        try {
-            return data.get(id);
-        } catch (NullPointerException e) {
-            throw new NullPointerException("유효하지 않은 id");
-        }
+    @Override
+    public Optional<User> findByUsername(String userName) {
+        return findAll().stream().filter(user -> user.getName().equals(userName)).findFirst();
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream().anyMatch(user -> user.getName().equals(username));
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return findAll().stream().anyMatch(user -> user.getEmail().equals(email));
     }
 }

@@ -2,10 +2,14 @@ package com.sprint.mission.discodeit.repository.jcf;
 
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.MessageRepository;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
+@ConditionalOnProperty(prefix = "discodeit.repository", name = "type", havingValue = "jcf", matchIfMissing = true)
 public class JCFMessageRepository implements MessageRepository {
     private final Map<UUID, Message> data = new HashMap<>();
     private static JCFMessageRepository instance;
@@ -19,31 +23,22 @@ public class JCFMessageRepository implements MessageRepository {
 
     @Override
     public Message save(Message entity) {
+        Objects.requireNonNull(entity, "Message는 null일 수 없음.");
+
         data.put(entity.getId(), entity);
         return entity;
     }
 
     @Override
     public Message findById(UUID id) {
-        try {
-            return getCheckedData(id);
-        } catch (NullPointerException e) {
-            return null;
-        }
+        return data.get(id);
     }
 
     @Override
     public List<Message> findAllById(List<UUID> ids) {
         return ids.stream()
-                .map(i -> {
-                    try {
-                        return getCheckedData(i);
-                    } catch (NullPointerException e) {
-                        return null;
-                    }
-                })
+                .map(data::get)
                 .filter(Objects::nonNull)
-                .distinct()
                 .collect(Collectors.toList());
     }
 
@@ -53,16 +48,14 @@ public class JCFMessageRepository implements MessageRepository {
     }
 
     @Override
-    public void delete(UUID id) {
-        getCheckedData(id);
-        data.remove(id);
+    public boolean delete(UUID id) {
+        return data.remove(id) != null;
     }
 
-    private Message getCheckedData(UUID id) {
-        try {
-            return data.get(id);
-        } catch (NullPointerException e) {
-            throw new NullPointerException("유효하지 않은 id");
-        }
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(message -> channelId.equals(message.getChannelId()))
+                .toList();
     }
 }

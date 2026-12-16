@@ -6,9 +6,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ChannelRepository {
-    static final String DIRECTORY_NAME = "channels";
-    static final String PRE_FIX = "channel_";
-    static final String POST_FIX = ".ser";
 
     Channel save(Channel entity);
 
@@ -18,5 +15,5 @@ public interface ChannelRepository {
 
     List<Channel> findAll();
 
-    void delete(UUID id);
+    boolean delete(UUID id);
 }

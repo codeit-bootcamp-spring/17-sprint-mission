@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.config;
+package com.sprint.mission.discodeit.utils;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class SerializedFileStore {
-    public static final Path DATA_HOME = Path.of(System.getProperty("user.dir"), "data");
+//    public static final Path DATA_HOME = Path.of(System.getProperty("user.dir"), "data");
 
     private SerializedFileStore() {
     }
@@ -57,9 +57,9 @@ public final class SerializedFileStore {
         }
     }
 
-    public static void deleteFile(Path path) {
+    public static boolean deleteFile(Path path) {
         try {
-            Files.delete(path);
+            return Files.deleteIfExists(path);
         } catch (IOException e) {
             throw new RuntimeException("파일 삭제 실패: " + path, e);
         }

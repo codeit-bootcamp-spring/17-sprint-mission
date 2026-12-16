@@ -1,70 +1,51 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
+@Getter
 public class Channel implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
     
     /// 도메인 공통 필드
-    private final UUID id = UUID.randomUUID();
-    private final Long createdAt = System.currentTimeMillis();
-    private Long updatedAt;
+    private final UUID id;
+    private final Instant createdAt;
+    private Instant updatedAt;
 
-    /// 채널 이름
+    private ChannelType type;
     private String name;
+    private String description;
 
-    /// 채널이 속한 서버 Id
-    private UUID serverId;
-
-    public Channel(String name, UUID serverId) {
-        update(name, serverId);
-    }
-
-    /// / Setter
-
-    public Channel update(String name, UUID serverId) {
+    public Channel(ChannelType type, String name, String description, Instant createdAt) {
+        this.id = UUID.randomUUID();
+        this.type = type;
         this.name = name;
-        this.serverId = serverId;
+        this.description = description;
+        this.createdAt = createdAt;
+        this.updatedAt = this.createdAt;
+    }
 
-        this.updatedAt = System.currentTimeMillis();
+    public Channel update(ChannelType type, String name, String serverId, Instant updatedAt) {
+        this.type = type;
+        this.name = name;
+        this.description = serverId;
+        this.updatedAt = updatedAt;
         return this;
-    }
-
-    /// / Getter
-
-    public UUID getId() {
-        return id;
-    }
-
-    public Long getCreatedAt() {
-        return createdAt;
-    }
-
-    public Long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public UUID getServerId() {
-        return serverId;
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName()).append('{')
-                .append(name)
-                .append('(').append(id).append(')').append(',')
-                .append(" createdAt=").append(createdAt).append(',')
-                .append(" updatedAt=").append(updatedAt).append(',')
-                .append(" serverId=").append(serverId).append(')')
-                .append("}");
-        return sb.toString();
+        return getClass().getSimpleName() + '{' +
+                name +
+                '(' + id + ')' + ',' +
+                " createdAt=" + createdAt + ',' +
+                " updatedAt=" + updatedAt + ',' +
+                " description=" + description + ')' +
+                "}";
     }
 }
