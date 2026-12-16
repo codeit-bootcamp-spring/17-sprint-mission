@@ -1,65 +1,46 @@
 package com.sprint.mission.discodeit.entity;
 
-import java.util.UUID;
+import lombok.Getter;
+
 import java.io.Serializable;
+import java.time.Instant;
+import java.util.UUID;
 
-public class Channel implements Serializable  {
+@Getter
+public class Channel implements Serializable {
     private static final long serialVersionUID = 1L;
-    private final UUID id;
-    private final Long createdAt = System.currentTimeMillis();
-    private Long updatedAt;
-
-
-    private String channelName;
-    private String description;
+    private UUID id;
+    private Instant createdAt;
+    private Instant updatedAt;
+    //
     private ChannelType type;
-    public Channel(ChannelType type, String channelName, String description){
+    private String name;
+    private String description;
+
+    public Channel(ChannelType type, String name, String description) {
         this.id = UUID.randomUUID();
-        this.channelName = channelName;
-        this.description = description;
-        this.updatedAt = System.currentTimeMillis();
-        this.type =type;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public Long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public String getChannelName() {
-        return channelName;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public Long getCreatedAt() {
-        return createdAt;
-    }
-
-    public ChannelType getType() {
-        return type;
-    }
-
-    public void update(ChannelType type,String channelName, String description){
+        this.createdAt = Instant.now();
+        //
         this.type = type;
-        this.channelName = channelName;
+        this.name = name;
         this.description = description;
-        this.updatedAt = System.currentTimeMillis();
-    }
-    @Override
-    public String toString() {
-        return "Channel{id=" + id + ", Channelname='" + channelName + "', Description='" + description + "'}";
     }
 
 
+
+    public void update(String newName, String newDescription) {
+        boolean anyValueUpdated = false;
+        if (newName != null && !newName.equals(this.name)) {
+            this.name = newName;
+            anyValueUpdated = true;
+        }
+        if (newDescription != null && !newDescription.equals(this.description)) {
+            this.description = newDescription;
+            anyValueUpdated = true;
+        }
+
+        if (anyValueUpdated) {
+            this.updatedAt = Instant.now();
+        }
+    }
 }
-
-
-
-
-

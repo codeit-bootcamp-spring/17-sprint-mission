@@ -2,64 +2,115 @@ package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.UserRepository;
-
-import java.util.*;
-
-
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.Map;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
-
+@Repository
 public class FileUserRepository implements UserRepository {
-    private final Path filePath = Path.of("file-data", "users.ser");
-    @SuppressWarnings("unchecked")
-    private Map<UUID, User> load(){
-        if(!Files.exists(filePath)){ //파일이 없으면 빈 맵 생성
-            return new HashMap<>();
-        }
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))){
-            return(Map<UUID, User>) in.readObject(); // 파일에서 바이트로 읽어오고 객체로 변환 Map<UUID, User>) 형태인걸 알려주기 위해 작성
-        } catch (IOException | ClassNotFoundException e){ // 못읽어오거나 변환할때 클래스를 못찾는다면 에러
-            throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e); //에러문구 출력, 에러저장
-        }
-    }
-    private void write(Map<UUID,User>data){
-        try {
-            Files.createDirectories(filePath.getParent());   // file-data 폴더가 없으면 만듭니다.
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
-                out.writeObject(data); //객체를 바이트로 변환하고 실제 파일에 기록
+    private final Path DIRECTORY;
+    private final String EXTENSION = ".ser";
+
+    public FileUserRepository() {
+        this.DIRECTORY = Paths.get(System.getProperty("user.dir"), "file-data-map", User.class.getSimpleName());
+        if (Files.notExists(DIRECTORY)) {
+            try {
+                Files.createDirectories(DIRECTORY);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-        } catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다: " + filePath, e);
         }
     }
-    @Override public User save(User user){
-        Map<UUID,User> data = load();
-        data.put(user.getId(),user);
-        write(data);
+
+    private Path resolvePath(UUID id) {
+        return DIRECTORY.resolve(id + EXTENSION);
+    }
+
+    @Override
+    public User save(User user) {
+        Path path = resolvePath(user.getId());
+        try (
+                FileOutputStream fos = new FileOutputStream(path.toFile());
+                ObjectOutputStream oos = new ObjectOutputStream(fos)
+        ) {
+            oos.writeObject(user);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         return user;
     }
-    @Override public Optional<User> findById(UUID id){
-        Map<UUID,User> data = load();
-        User user = data.get(id);
-        return Optional.ofNullable(user);
-    }
-    @Override public List<User> findAll(){
-        return new ArrayList<>(load().values());
-    }
-    @Override public boolean existsById(UUID id){
-        return load().containsKey(id);
-    }
-    @Override public void deleteById(UUID id){
-        Map<UUID,User> data = load();
-        data.remove(id);
-        write(data);
+
+    @Override
+    public Optional<User> findById(UUID id) {
+        User userNullable = null;
+        Path path = resolvePath(id);
+        if (Files.exists(path)) {
+            try (
+                    FileInputStream fis = new FileInputStream(path.toFile());
+                    ObjectInputStream ois = new ObjectInputStream(fis)
+            ) {
+                userNullable = (User) ois.readObject();
+            } catch (IOException | ClassNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return Optional.ofNullable(userNullable);
     }
 
+    @Override
+    public List<User> findAll() {
+        try {
+            return Files.list(DIRECTORY)
+                    .filter(path -> path.toString().endsWith(EXTENSION))
+                    .map(path -> {
+                        try (
+                                FileInputStream fis = new FileInputStream(path.toFile());
+                                ObjectInputStream ois = new ObjectInputStream(fis)
+                        ) {
+                            return (User) ois.readObject();
+                        } catch (IOException | ClassNotFoundException e) {
+                            throw new RuntimeException(e);
+                        }
+                    })
+                    .toList();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
+    @Override
+    public boolean existsById(UUID id) {
+        Path path = resolvePath(id);
+        return Files.exists(path);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        Path path = resolvePath(id);
+        try {
+            Files.delete(path);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream().anyMatch((User user) -> user.getUsername().equals(username));
+    }
+    @Override
+    public Optional<User> findByUsername(String username){
+        return findAll().stream().filter((User user) -> user.getUsername().equals(username)).findFirst();
+    }
+    @Override
+    public boolean existsByEmail(String email){
+        return findAll().stream().anyMatch((User user) -> user.getEmail().equals(email));
+    }
 
 }

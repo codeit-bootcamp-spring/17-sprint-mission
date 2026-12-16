@@ -1,57 +1,71 @@
 package com.sprint.mission.discodeit.service.basic;
 
+import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
+import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
-import com.sprint.mission.discodeit.repository.file.FileChannelRepository;
-import com.sprint.mission.discodeit.repository.file.FileMessageRepository;
-import com.sprint.mission.discodeit.repository.file.FileUserRepository;
 import com.sprint.mission.discodeit.service.MessageService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
+@RequiredArgsConstructor
+@Service
 public class BasicMessageService implements MessageService {
     private final MessageRepository messageRepository;
-    private final UserRepository userRepository ;
-    private final ChannelRepository channelRepository ;
-
-
-    public BasicMessageService(MessageRepository messageRepository,UserRepository userRepository, ChannelRepository channelRepository) {
-        this.messageRepository = messageRepository;
-        this. userRepository = userRepository;
-        this.channelRepository = channelRepository;
-    }
+    private final ChannelRepository channelRepository;
+    private final UserRepository userRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public Message create(UUID channelId,UUID authorId,String content) {
-        Message message = new Message(channelId,authorId,content);
-        return messageRepository.save(message);
+    public Message create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments) {
+        if (!channelRepository.existsById(request.channelId())) {
+            throw new NoSuchElementException("Channel not found with id " + request.channelId());
+        }
+        if (!userRepository.existsById(request.authorId())) {
+            throw new NoSuchElementException("Author not found with id " + request.authorId());
+        }
+        List<UUID> attachmentIds = new ArrayList<>();
+
+            for (BinaryContentCreateRequest att : attachments) {
+                attachmentIds.add(binaryContentRepository.save(new BinaryContent(att.fileName(), att.contentType(), att.bytes())).getId());
+
+            }
+        return messageRepository.save(new Message(request.content(), request.channelId(), request.authorId(), attachmentIds));
+
+
     }
 
     @Override
     public Message find(UUID messageId) {
         return messageRepository.findById(messageId)
-                .orElseThrow(() -> new IllegalArgumentException("메세지를 찾을 수 없습니다. id=" + messageId));
+                .orElseThrow(() -> new NoSuchElementException("Message with id " + messageId + " not found"));
     }
 
     @Override
-    public List<Message> findAll() {
-        return messageRepository.findAll();
+    public List<Message> findAllByChannelId(UUID channelId) {
+      return messageRepository.findAllByChannelId(channelId);
+
     }
 
     @Override
-    public Message update(UUID MessageId,String content) {
-        Message message = find(MessageId);
-        message.update(content);
-        return messageRepository.save(message);   // 파일 저장소라면 이 줄이 있어야 파일에 반영됩니다.
+    public Message update(UUID messageId,MessageUpdateRequest request) {
+        Message message = find(messageId);
+        message.update(request.newContent());
+        return messageRepository.save(message);
     }
 
     @Override
     public void delete(UUID messageId) {
-        if (!messageRepository.existsById(messageId)) {
-            throw new IllegalArgumentException("메세지를 찾을 수 없습니다. id=" + messageId);
+        Message message = find(messageId);
+        for(UUID att : message.getAttachmentIds()) {
+            binaryContentRepository.deleteById(att);
         }
         messageRepository.deleteById(messageId);
     }
