@@ -18,7 +18,7 @@ import java.util.UUID;
 @ResponseBody
 @RequestMapping("/api/binaryContent")
 @RequiredArgsConstructor
-public class git {
+public class BinaryContentController {
 
     private final BinaryContentService binaryContentService;
 
