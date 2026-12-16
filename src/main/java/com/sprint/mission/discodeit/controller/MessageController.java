@@ -47,4 +47,15 @@ public class MessageController {
         Message updatedMessage = messageService.update(messageId, request);
         return ResponseEntity.ok(updatedMessage);
     }
+
+    @RequestMapping(
+            value = "/delete",
+            method = RequestMethod.DELETE
+    )
+    public ResponseEntity<Void> delete(
+            @RequestParam("messageId") UUID messageId
+    ) {
+        messageService.delete(messageId);
+        return ResponseEntity.noContent().build();
+    }
 }
