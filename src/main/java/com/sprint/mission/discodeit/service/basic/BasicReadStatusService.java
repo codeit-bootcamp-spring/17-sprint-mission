@@ -19,9 +19,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class BasicReadStatusService implements ReadStatusService {
 
-    ReadStatusRepository readStatusRepository;
-    UserRepository userRepository;
-    ChannelRepository channelRepository;
+    private final ReadStatusRepository readStatusRepository;
+    private final UserRepository userRepository;
+    private final ChannelRepository channelRepository;
 
     @Override
     public ReadStatus create(ReadStatusCreateRequest request) {
@@ -36,7 +36,7 @@ public class BasicReadStatusService implements ReadStatusService {
                 .filter(status -> status.getChannelId().equals(request.channelId()))
                 .findFirst()
                 .ifPresent(status -> {throw new IllegalArgumentException("읽음 상태가 이미 존재합니다.");});
-        ReadStatus readStatus = new ReadStatus(request.authorId(), request.channelId(), Instant.now());
+        ReadStatus readStatus = new ReadStatus(request.authorId(), request.channelId(), request.lastReadAt());
 
         return readStatusRepository.save(readStatus);
     }
@@ -55,10 +55,11 @@ public class BasicReadStatusService implements ReadStatusService {
     }
 
     @Override
-    public void update(UUID id, ReadStatusUpdateRequest request) {
+    public ReadStatus update(UUID id, ReadStatusUpdateRequest request) {
         ReadStatus status = find(id);
         status.update(request.lastReadAt());
         readStatusRepository.save(status);
+        return status;
     }
 
     @Override

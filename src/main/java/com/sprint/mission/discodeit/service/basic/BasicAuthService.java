@@ -14,7 +14,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class BasicAuthService implements AuthService {
 
-    public final UserRepository userRepository;
+    private final UserRepository userRepository;
 
     @Override
     public User login(LoginRequest request) {

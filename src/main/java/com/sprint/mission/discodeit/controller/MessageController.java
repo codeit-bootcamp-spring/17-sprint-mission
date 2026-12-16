@@ -4,9 +4,6 @@ import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageDto;
 import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
-import com.sprint.mission.discodeit.entity.BinaryContent;
-import com.sprint.mission.discodeit.entity.Message;
-import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -50,7 +47,7 @@ public class MessageController {
     public ResponseEntity<MessageDto> update(@RequestParam("messageId") UUID messageId,
                                              @RequestPart("request") MessageUpdateRequest request,
                                              @RequestPart(value="attachments", required = false) List<MultipartFile> attachments){
-
+        // 첨부 파일 수정
         List<BinaryContentCreateRequest> attachmentRequests =
                 BinaryContentRequestConverter.toRequests(attachments);
         MessageDto updatedMessage = messageService.update(messageId, request, attachmentRequests);
