@@ -65,8 +65,6 @@ public class BasicChannelService implements ChannelService {
             throw new IllegalArgumentException("비공개 채널은 수정할 수 없습니다. id= " + channelId);
         }
         channel.update(request.newName(), request.newDescription());
-        // 여기서 도메인(entity) Channel.java update 파라미터를 바꾸면 나중에 채널타입을 수정못하는거 아닌가요??
-        // 일단 바꾸고 넘어갈게요!
         return toDto(channelRepository.save(channel));
     }
     @Override

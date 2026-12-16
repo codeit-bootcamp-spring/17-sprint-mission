@@ -35,9 +35,15 @@ public class User implements Serializable{
 
     // update 메서드 정의
     public void update(String username, String email, String password, UUID profileId) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
+        if(username != null) {
+            this.username = username;
+        }
+        if(email != null) {
+            this.email = email;
+        }
+        if(password != null) {
+            this.password = password;
+        }
         this.updatedAt = Instant.now();
         this.profileId = profileId;
     }

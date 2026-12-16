@@ -15,10 +15,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+
 @Service
 @RequiredArgsConstructor
 public class BasicUserService implements UserService {
@@ -62,12 +60,12 @@ public class BasicUserService implements UserService {
             UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         User user = findUser(userId); // 1.사용자를 먼저 찾는다
         //중복 확인
-        if (!request.newUsername().equals(user.getUsername()) &&
+        if (!Objects.equals(request.newUsername(), user.getUsername()) &&
                 userRepository.existsByUsername(request.newUsername())) {
             throw new IllegalArgumentException("이미 사용중인 username 입니다: " + request.newUsername());
         }
 
-        if (!request.newEmail().equals(user.getEmail()) &&
+        if (!Objects.equals(request.newEmail(), user.getEmail()) && // 같지 않다면
                 userRepository.existsByEmail(request.newEmail())) {
             throw new IllegalArgumentException("이미 사용중인 email 입니다: " + request.newEmail());
         }
@@ -105,7 +103,7 @@ public class BasicUserService implements UserService {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id= " + userId));
     }
-    // User를 응답 DTO로 바꿉니다. find findAll이 같이 써서 결과가 어긋나지 않습니다.
+    // User 를 UserDto 로
     private UserDto toDto(User user) {
         boolean online = userStatusRepository.findByUserId(user.getId())
                 .map(UserStatus::isOnline)

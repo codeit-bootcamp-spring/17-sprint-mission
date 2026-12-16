@@ -1,47 +1,22 @@
 package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.Message;
-import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 @Repository
 @ConditionalOnProperty(name= "discodeit.repository.type",
         havingValue = "file")
-public class FileMessageRepository implements MessageRepository {
-    private final Path filePath;
+public class FileMessageRepository
+        extends AbstractFileRepository<Message> implements MessageRepository {
 
     public FileMessageRepository(@Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory) {
-        this.filePath = Path.of(fileDirectory, "message.ser");
-    }
-    @SuppressWarnings("unchecked")
-    private Map<UUID, Message> load() {
-        if (!Files.exists(filePath)) {
-            return new HashMap<>();
-        }
-        try (
-                ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
-            return (Map<UUID, Message>) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException("파일을 읽지 못했습니다. : " + filePath, e);
-        }
-    }
-
-    private void write(Map<UUID, Message> data) {
-        try {
-            Files.createDirectories(filePath.getParent());
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath.toFile()))) {
-                out.writeObject(data);
-            }
-        }catch (IOException e) {
-            throw new RuntimeException("파일에 쓰지 못했습니다. : " + filePath, e);
-        }
+        super(Path.of(fileDirectory, "message.ser"));
     }
 
     @Override
