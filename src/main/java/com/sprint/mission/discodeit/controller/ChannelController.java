@@ -22,7 +22,7 @@ public class ChannelController {
 
     private final ChannelService channelService;
 
-    @RequestMapping (path="/create/public", method = RequestMethod.POST)
+    @RequestMapping (path="/createPublic", method = RequestMethod.POST)
     public ResponseEntity<ChannelDto> createPublic(
             @RequestBody PublicChannelCreateRequest request){
 
@@ -30,7 +30,7 @@ public class ChannelController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
-    @RequestMapping (path="/create/private", method = RequestMethod.POST)
+    @RequestMapping (path="/createPrivate", method = RequestMethod.POST)
     public ResponseEntity<ChannelDto> createPrivate(
             @RequestBody PrivateChannelCreateRequest request){
 
@@ -38,13 +38,13 @@ public class ChannelController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
-    @RequestMapping(path="/findAllByUserId", method=RequestMethod.GET)
+    @RequestMapping(path="/findAll", method=RequestMethod.GET)
     public ResponseEntity<List<ChannelDto>> findAllByUserId(@RequestParam UUID userId){
         List<ChannelDto>  channels = channelService.findAllByUserId(userId);
         return ResponseEntity.ok(channels);
     }
 
-    @RequestMapping(path="/update/public", method = RequestMethod.PUT)
+    @RequestMapping(path="/update", method = RequestMethod.PUT)
     public ResponseEntity<ChannelDto> updatePublic(
             @RequestParam UUID channelId, @RequestBody PublicChannelUpdateRequest request
             ){
