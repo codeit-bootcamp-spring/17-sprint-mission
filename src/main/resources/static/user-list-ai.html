@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사용자 목록 (AI)</title>
+  <link rel="stylesheet" href="/user-list-ai.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>사용자 목록</h1>
+      <span id="user-count" class="count-badge">0명</span>
+    </header>
+
+    <section id="user-list" class="user-list" aria-live="polite">
+      <p class="loading-text">사용자 정보를 불러오는 중입니다...</p>
+    </section>
+  </main>
+
+  <script src="/user-list-ai.js"></script>
+</body>
+</html>
