@@ -7,6 +7,7 @@ build/
 
 ### File ###
 file-data/
+file-data-map/
 
 ### IntelliJ IDEA ###
 .idea
