@@ -39,6 +39,12 @@ public class MessageController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
     }
 
+    @RequestMapping(path="/findAllByChannelId", method = RequestMethod.GET)
+    public ResponseEntity<List<MessageDto>> findAllByChannelId(@RequestParam("channelId") UUID channelId){
+        List<MessageDto> messages = messageService.findAllByChannelId(channelId);
+        return ResponseEntity.ok(messages);
+    }
+
     @RequestMapping(path="/update", method = RequestMethod.PUT,
     consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<MessageDto> update(@RequestParam("messageId") UUID messageId,
@@ -49,6 +55,12 @@ public class MessageController {
                 BinaryContentRequestConverter.toRequests(attachments);
         MessageDto updatedMessage = messageService.update(messageId, request, attachmentRequests);
         return ResponseEntity.ok(updatedMessage);
+    }
+
+    @RequestMapping(path="/delete", method = RequestMethod.DELETE)
+    public ResponseEntity<Void> delete(@RequestParam("messageId") UUID messageId){
+        messageService.delete(messageId);
+        return ResponseEntity.noContent().build();
     }
 
 
