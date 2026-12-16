@@ -10,6 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -39,5 +40,17 @@ public class ReadStatusController {
             ) {
         ReadStatus updateReadStatus = readStatusService.update(readStatusId, request);
         return ResponseEntity.ok(updateReadStatus);
+    }
+
+    @RequestMapping(
+
+            value = "/findAllByUserId",
+            method = RequestMethod.GET
+    )
+    public ResponseEntity<List<ReadStatus>> findAllByUserId(
+            @RequestParam("userId") UUID userId
+    ) {
+        List<ReadStatus> readStatuses = readStatusService.findAllByUserId(userId);
+        return ResponseEntity.ok(readStatuses);
     }
 }
