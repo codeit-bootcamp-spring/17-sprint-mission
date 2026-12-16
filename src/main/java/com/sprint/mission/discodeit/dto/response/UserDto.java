@@ -13,7 +13,7 @@ public record UserDto(
         String username,
         String email,
         UUID profileId,
-        boolean online
+        Boolean online
 ) {
     public static UserDto from(User user, boolean online) {
         return new UserDto(

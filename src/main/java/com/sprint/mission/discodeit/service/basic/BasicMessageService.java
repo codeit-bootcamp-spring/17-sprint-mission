@@ -13,10 +13,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -63,7 +60,9 @@ public class BasicMessageService implements MessageService {
         if (!channelRepository.existsById(channelId)) {
             throw new NoSuchElementException("Channel을 찾을 수 없습니다. id=" + channelId);
         }
-        return messageRepository.findAllByChannelId(channelId);
+        return messageRepository.findAllByChannelId(channelId).stream()
+                .sorted(Comparator.comparing(Message::getCreatedAt))
+                .toList();
     }
 
     @Override
