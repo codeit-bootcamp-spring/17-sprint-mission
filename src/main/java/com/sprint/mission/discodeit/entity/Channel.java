@@ -1,54 +1,44 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
+@Getter
 public class Channel implements Serializable {
     private static final long serialVersionUID = 1L;
-    private final UUID id;
-    private final Long createdAt;
-    private Long updatedAt;
-    private final ChannelType type;
-    private String channelname;
+    private UUID id;
+    private Instant createdAt;
+    private Instant updatedAt;
+    //
+    private ChannelType type;
+    private String name;
     private String description;
 
-    public Channel(ChannelType type, String channelname, String description) {
+    public Channel(ChannelType type, String name, String description) {
         this.id = UUID.randomUUID();
-        this.createdAt = System.currentTimeMillis();
+        this.createdAt = Instant.now();
+        //
         this.type = type;
-        this.channelname = channelname;
+        this.name = name;
         this.description = description;
     }
 
-    public UUID getId() {
-        return id;
-    }
+    public void update(String newName, String newDescription) {
+        boolean anyValueUpdated = false;
+        if (newName != null && !newName.equals(this.name)) {
+            this.name = newName;
+            anyValueUpdated = true;
+        }
+        if (newDescription != null && !newDescription.equals(this.description)) {
+            this.description = newDescription;
+            anyValueUpdated = true;
+        }
 
-    public Long getCreatedAt() {
-        return createdAt;
-    }
-
-    public Long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public ChannelType getType() {
-        return type;
-    }
-
-    public String getChannelname() {
-        return channelname;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-    public void update(String channelname, String description){
-        this.channelname = channelname;
-        this.description = description;
-    }
-    @Override
-    public  String toString() {
-        return "Chanel{name='" + channelname + "'type='" + type + "'dsecription='" + description + "'}";
+        if (anyValueUpdated) {
+            this.updatedAt = Instant.now();
+        }
     }
 }
