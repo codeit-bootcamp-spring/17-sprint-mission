@@ -58,4 +58,13 @@ public class MessageController {
         messageService.delete(messageId);
         return ResponseEntity.noContent().build();
     }
+
+    @RequestMapping(
+            value = "/findAllByChannelId",
+            method = RequestMethod.GET
+    )
+    public ResponseEntity<List<Message>> findAllByChannelId(@RequestParam("channelId") UUID channelId) {
+        List<Message> messages = messageService.findAllByChannelId(channelId);
+        return ResponseEntity.ok(messages);
+    }
 }
