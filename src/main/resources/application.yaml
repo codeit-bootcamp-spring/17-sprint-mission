@@ -10,3 +10,8 @@ discodeit:
   repository:
     type: file # jcf | file
     file-directory: .discodeit
+
+# 스프린트 미션 5에서 원인을 찾을 때 다시 넣기
+#logging:
+#  level:
+#    org.springframework.web: DEBUG

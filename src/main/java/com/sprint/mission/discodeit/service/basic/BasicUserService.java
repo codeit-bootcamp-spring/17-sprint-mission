@@ -93,7 +93,7 @@ public class BasicUserService implements UserService {
                 binaryContentRepository.deleteById(user.getProfileId());
             }
         }
-        user.update(request.newUsername(), request.newEmail(), request.newPassword(), profileId);
+        user.update(request.newUsername(), request.newEmail(), profileId);
 
         Optional<UserStatus> userStatus = userStatusRepository.findByUserId(userId);
         if(userStatus.isPresent()){

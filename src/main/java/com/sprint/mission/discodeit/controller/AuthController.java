@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.dto.LoginRequest;
+import com.sprint.mission.discodeit.dto.UserDto;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -20,8 +21,10 @@ public class AuthController {
     private final AuthService authService;
 
     @RequestMapping(path="/login", method = RequestMethod.POST)
-    public ResponseEntity<User> login(@RequestBody LoginRequest request){
-        User user = authService.login(request);
+    public ResponseEntity<UserDto> login(@RequestBody LoginRequest request){
+        UserDto user = authService.login(request);
         return ResponseEntity.ok(user);
     }
+
+
 }
