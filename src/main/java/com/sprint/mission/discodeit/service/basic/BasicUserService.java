@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
@@ -60,15 +61,15 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public UserDto update(UUID id, UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+    public UserDto update(UUID id, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         User entity = userRepository.findById(id);
         if (entity == null)
             throw new NoSuchElementException("유효하지 않은 id");
 
-        if (!entity.getName().equals(request.username()) && userRepository.existsByUsername(request.username()))
-            throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
-        if (!entity.getEmail().equals(request.email()) && userRepository.existsByEmail(request.email()))
-            throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
+        if (!entity.getName().equals(request.newUsername()) && userRepository.existsByUsername(request.newUsername()))
+            throw new IllegalArgumentException("이미 있는 username입니다: " + request.newUsername());
+        if (!entity.getEmail().equals(request.newEmail()) && userRepository.existsByEmail(request.newEmail()))
+            throw new IllegalArgumentException("이미 있는 email입니다: " + request.newEmail());
 
         UUID oldProfileId = entity.getProfileId();
         UUID newProfileId = oldProfileId;
@@ -77,7 +78,7 @@ public class BasicUserService implements UserService {
             newProfileId = binaryContentRepository.save(new BinaryContent(profileRequest.fileName(), profileRequest.contentType(), profileRequest.bytes(), Instant.now())).getId();
         }
 
-        User savedUser = userRepository.save(entity.update(request.username(), request.email(), request.password(), newProfileId, Instant.now()));
+        User savedUser = userRepository.save(entity.update(request.newUsername(), request.newEmail(), request.newPassword(), newProfileId, Instant.now()));
 
         if(profile.isPresent() && oldProfileId != null) {
             binaryContentRepository.deleteById(oldProfileId);

@@ -1,4 +1,8 @@
 package com.sprint.mission.discodeit.dto;
 
-public record MessageUpdateRequest(String content) {
+import jakarta.validation.constraints.NotBlank;
+
+public record MessageUpdateRequest(
+        @NotBlank String newContent
+) {
 }

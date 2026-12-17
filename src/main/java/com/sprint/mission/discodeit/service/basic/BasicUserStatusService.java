@@ -53,7 +53,7 @@ public class BasicUserStatusService implements UserStatusService {
     @Override
     public UserStatus update(UUID id, UserStatusUpdateRequest request) {
         UserStatus entity = find(id);
-        entity.update(request.lastActiveAt());
+        entity.update(request.newLastActiveAt());
         return userStatusRepository.save(entity);
     }
 
@@ -62,7 +62,7 @@ public class BasicUserStatusService implements UserStatusService {
         UserStatus entity = userStatusRepository.findByUserId(userId)
                 .orElseThrow(() -> new NoSuchElementException("유효하지 않은 userId"));
 
-        entity.update(request.lastActiveAt());
+        entity.update(request.newLastActiveAt());
         return userStatusRepository.save(entity);
     }
 

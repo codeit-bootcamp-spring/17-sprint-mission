@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discodeit · 채팅</title>
+  <link rel="stylesheet" href="chat/css/common.css"><link rel="stylesheet" href="chat/css/auth.css"><link rel="stylesheet" href="chat/css/chat.css">
+  <script src="chat/js/main.js" type="module"></script>
+</head>
+<body>
+  <section id="welcome">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="auth">
+      <div class="brand"></div>
+      <h1>다시 만나서 반가워요!</h1>
+      <form id="account"></form>
+      <p id="switch"></p>
+    </div>
+  </section>
+  <main hidden>
+    <div id="shade"></div>
+    <nav>
+      <header class="brand"></header>
+      <div id="channels"></div>
+      <footer>
+        <button id="self" title="내 정보 수정"></button>
+        <button data-icon="settings" title="내 정보 수정" id="settings"></button>
+        <button data-icon="exit" title="로그아웃" id="logout"></button>
+      </footer>
+    </nav>
+    <section id="chat">
+      <header>
+        <button class="mobile" data-icon="menu" title="채널 목록" id="menu"></button>
+        <div id="heading"></div>
+        <button data-icon="users" title="멤버 목록" id="people"></button>
+      </header>
+      <div id="history" tabindex="0" aria-label="대화 내용"></div>
+      <form id="composer" hidden>
+        <div id="pending"></div>
+        <div class="row">
+          <input type="file" multiple hidden id="files">
+          <button type="button" id="attach" data-icon="clip" title="파일 첨부"></button>
+          <textarea rows="1" aria-label="메시지" placeholder="메시지 보내기"></textarea>
+          <button class="primary" data-icon="send" title="전송"></button>
+        </div>
+      </form>
+    </section>
+    <aside>
+      <header>전체 멤버 <span id="count"></span></header>
+      <div id="members"></div>
+    </aside>
+  </main>
+  <dialog></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

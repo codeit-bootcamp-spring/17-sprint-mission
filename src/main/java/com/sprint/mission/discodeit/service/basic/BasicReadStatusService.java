@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
+import com.sprint.mission.discodeit.dto.ReadStatusDto;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
@@ -23,7 +24,7 @@ public class BasicReadStatusService implements ReadStatusService {
     private final ChannelRepository channelRepository;
 
     @Override
-    public ReadStatus create(ReadStatusCreateRequest request) {
+    public ReadStatusDto create(ReadStatusCreateRequest request) {
         UUID userId = request.userId();
         UUID channelId = request.channelId();
 
@@ -40,32 +41,46 @@ public class BasicReadStatusService implements ReadStatusService {
         if (alreadyExists) {
             throw new IllegalArgumentException("이 사용자의 ReadStatus가 이미 있습니다.");
         }
-
-        return readStatusRepository.save(
-                new ReadStatus(userId, channelId, request.lastReadAt(), Instant.now())
-        );
+        ReadStatus readStatus = readStatusRepository
+                .save(new ReadStatus(userId, channelId, request.lastReadAt(), Instant.now()));
+        return toDto(readStatus);
     }
 
     @Override
-    public ReadStatus find(UUID id) {
-        return readStatusRepository.findById(id)
+    public ReadStatusDto find(UUID id) {
+        ReadStatus readStatus = readStatusRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("유효하지 않은 id"));
+        return toDto(readStatus);
     }
 
     @Override
-    public List<ReadStatus> findAllByUserId(UUID userId) {
-        return readStatusRepository.findAllByUserId(userId);
+    public List<ReadStatusDto> findAllByUserId(UUID userId) {
+        List<ReadStatus> readStatuses = readStatusRepository.findAllByUserId(userId);
+        return readStatuses.stream().map(this::toDto).toList();
     }
 
     @Override
-    public ReadStatus update(UUID id, ReadStatusUpdateRequest request) {
-        ReadStatus status = find(id);
-        status.update(request.lastReadAt());
-        return readStatusRepository.save(status);
+    public ReadStatusDto update(UUID id, ReadStatusUpdateRequest request) {
+        ReadStatus readStatus = readStatusRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("유효하지 않은 id"));
+        readStatus.update(request.newLastReadAt());
+        return toDto(readStatusRepository.save(readStatus));
     }
 
     @Override
     public void delete(UUID id) {
         readStatusRepository.deleteById(id);
+    }
+
+    private ReadStatusDto toDto(ReadStatus readStatus) {
+
+        return new ReadStatusDto(
+                readStatus.getId(),
+                readStatus.getCreatedAt(),
+                readStatus.getUpdatedAt(),
+                readStatus.getUserId(),
+                readStatus.getChannelId(),
+                readStatus.getLastReadAt()
+        );
     }
 }

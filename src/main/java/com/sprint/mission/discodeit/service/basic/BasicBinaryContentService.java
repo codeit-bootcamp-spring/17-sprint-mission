@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.BinaryContentDto;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.service.BinaryContentService;
@@ -18,26 +19,39 @@ public class BasicBinaryContentService implements BinaryContentService {
     private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public BinaryContent create(BinaryContentCreateRequest request) {
+    public BinaryContentDto create(BinaryContentCreateRequest request) {
         BinaryContent entity = new BinaryContent(
                 request.fileName(), request.contentType(), request.bytes(), Instant.now()
         );
-        return binaryContentRepository.save(entity);
+
+        return toDto(binaryContentRepository.save(entity));
     }
 
     @Override
-    public BinaryContent find(UUID id) {
-        return binaryContentRepository.findById(id)
+    public BinaryContentDto find(UUID id) {
+        BinaryContent binaryContent = binaryContentRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("유효하지 않은 id"));
+        return toDto(binaryContent);
     }
 
     @Override
-    public List<BinaryContent> findAllByIdIn(List<UUID> ids) {
-        return binaryContentRepository.findAllByIdIn(ids);
+    public List<BinaryContentDto> findAllByIdIn(List<UUID> ids) {
+        List<BinaryContent> binaryContents = binaryContentRepository.findAllByIdIn(ids);
+        return binaryContents.stream().map(this::toDto).toList();
     }
 
     @Override
     public void delete(UUID id) {
         binaryContentRepository.deleteById(id);
+    }
+
+    private BinaryContentDto toDto(BinaryContent binaryContent) {
+        return new BinaryContentDto(
+                binaryContent.getId(),
+                binaryContent.getCreatedAt(),
+                binaryContent.getFileName(),
+                binaryContent.getContentType(),
+                binaryContent.getBytes()
+        );
     }
 }

@@ -1,8 +1,6 @@
 package com.sprint.mission.discodeit.service.basic;
 
-import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
-import com.sprint.mission.discodeit.dto.MessageCreateRequest;
-import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
+import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
@@ -27,8 +25,8 @@ public class BasicMessageService implements MessageService {
     private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public Message create(MessageCreateRequest request,
-                          List<BinaryContentCreateRequest> attachments) {
+    public MessageDto create(MessageCreateRequest request,
+                             List<BinaryContentCreateRequest> attachments) {
         UUID authorId = request.authorId();
         UUID channelId = request.channelId();
 
@@ -47,34 +45,34 @@ public class BasicMessageService implements MessageService {
                 .map(BinaryContent::getId)
                 .toList();
 
-        return messageRepository.save(new Message(
-                request.content(), authorId, channelId, attachmentIds, now
-        ));
+        Message message = new Message(request.content(), authorId, channelId, attachmentIds, now);
+        return toDto(messageRepository.save(message));
     }
 
     @Override
-    public Message find(UUID id) {
+    public MessageDto find(UUID id) {
         Message entity = messageRepository.findById(id);
-        if(entity == null)
+        if (entity == null)
             throw new NoSuchElementException("유효하지 않은 id");
 
-        return entity;
+        return toDto(entity);
     }
 
     @Override
-    public List<Message> findAllByChannelId(UUID channelId) {
-        return messageRepository.findAllByChannelId(channelId);
+    public List<MessageDto> findAllByChannelId(UUID channelId) {
+        List<Message> messages = messageRepository.findAllByChannelId(channelId);
+        return messages.stream().map(this::toDto).toList();
     }
 
     @Override
-    public Message update(UUID id, MessageUpdateRequest request) {
+    public MessageDto update(UUID id, MessageUpdateRequest request) {
         Message message = messageRepository.findById(id);
         if (message == null) {
             throw new NoSuchElementException("유효하지 않은 id");
         }
 
-        message.update(request.content(), Instant.now());
-        return messageRepository.save(message);
+        message.update(request.newContent(), Instant.now());
+        return toDto(messageRepository.save(message));
     }
 
     @Override
@@ -90,5 +88,17 @@ public class BasicMessageService implements MessageService {
         }
 
         messageRepository.delete(id);
+    }
+
+    private MessageDto toDto(Message message) {
+        return new MessageDto(
+                message.getId(),
+                message.getCreatedAt(),
+                message.getUpdatedAt(),
+                message.getContent(),
+                message.getAuthorId(),
+                message.getChannelId(),
+                message.getAttachmentIds()
+        );
     }
 }

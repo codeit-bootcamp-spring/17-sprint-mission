@@ -86,7 +86,7 @@ public class BasicChannelService implements ChannelService {
         }
 
         Channel updated = channel.update(
-                channel.getType(), request.name(), request.description(), Instant.now()
+                channel.getType(), request.newName(), request.newDescription(), Instant.now()
         );
         return toDto(channelRepository.save(updated));
     }
