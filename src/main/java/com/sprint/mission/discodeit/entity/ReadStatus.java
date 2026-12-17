@@ -9,7 +9,6 @@ import java.util.UUID;
 @Getter
 public class ReadStatus implements Serializable {
     private static final long serialVersionUID = 1L;
-
     private UUID id;
     private Instant createdAt;
     private Instant updatedAt;
@@ -28,8 +27,13 @@ public class ReadStatus implements Serializable {
     }
 
     public void update(Instant newLastReadAt) {
+        boolean anyValueUpdated = false;
         if (newLastReadAt != null && !newLastReadAt.equals(this.lastReadAt)) {
             this.lastReadAt = newLastReadAt;
+            anyValueUpdated = true;
+        }
+
+        if (anyValueUpdated) {
             this.updatedAt = Instant.now();
         }
     }
