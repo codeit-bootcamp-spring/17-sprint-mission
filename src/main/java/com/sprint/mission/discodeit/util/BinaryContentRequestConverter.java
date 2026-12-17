@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.controller;
+package com.sprint.mission.discodeit.util;
 
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import org.springframework.web.multipart.MultipartFile;
@@ -34,7 +34,7 @@ public final class BinaryContentRequestConverter {
             return requests;
         }
         for (MultipartFile file : files){
-            toRequest(file).ifPresent(content -> requests.add(content));
+            toRequest(file).ifPresent(requests::add);
         }
         return requests;
     }
