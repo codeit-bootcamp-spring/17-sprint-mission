@@ -38,5 +38,4 @@ public class DiscodeitApplication {
 		Channel channel = setupChannel(channelService);
 		messageCreateTest(messageService, channel, user);
 	}
-
 }
