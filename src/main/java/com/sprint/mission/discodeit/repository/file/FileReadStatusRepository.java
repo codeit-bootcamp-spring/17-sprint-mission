@@ -24,7 +24,7 @@ public class FileReadStatusRepository implements ReadStatusRepository {
 
     public FileReadStatusRepository(@Value("${discodeit.repository.file-directory:file-data}") String fileDirectory){
         this.DIRECTORY = Paths.get(System.getProperty("user.dir"),
-                fileDirectory, FileReader.class.getSimpleName());
+                fileDirectory, ReadStatus.class.getSimpleName());
     }
 
     @SuppressWarnings("unchecked")
