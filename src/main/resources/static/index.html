@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사용자 목록 | Discodeit</title>
+  <link rel="stylesheet" href="./styles-ai.css">
+  <script src="./script-ai.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Discodeit 홈">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        Discodeit
+      </a>
+      <a class="original-link" href="./user-list.html">기본 화면 보기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-heading">
+      <div>
+        <h1>사용자 목록</h1>
+      </div>
+      <button id="refresh" type="button" class="refresh-button">↻ <span>새로고침</span></button>
+    </div>
+
+    <section class="summary" aria-label="사용자 현황">
+      <div class="summary-card">
+        <span class="summary-label">전체 사용자</span>
+        <strong id="total-count">—</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label"><span class="dot online"></span> 온라인</span>
+        <strong id="online-count">—</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label"><span class="dot offline"></span> 오프라인</span>
+        <strong id="offline-count">—</strong>
+      </div>
+    </section>
+
+    <section class="directory" aria-label="사용자 목록">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="온라인 상태 필터">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="filter" type="button" data-filter="online" aria-pressed="false">온라인</button>
+          <button class="filter" type="button" data-filter="offline" aria-pressed="false">오프라인</button>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="이름 또는 이메일 검색" aria-label="이름 또는 이메일 검색">
+        </label>
+      </div>
+      <div class="list-heading" aria-hidden="true"><span>사용자</span><span>접속 상태</span></div>
+      <div id="feedback" class="feedback" role="status">사용자 정보를 불러오는 중입니다.</div>
+      <ul id="user-list" class="user-list" aria-label="사용자" hidden></ul>
+      <footer class="list-footer"><span id="result-count" aria-live="polite"></span><span id="last-refresh"></span></footer>
+    </section>
+  </main>
+</body>
+</html>
