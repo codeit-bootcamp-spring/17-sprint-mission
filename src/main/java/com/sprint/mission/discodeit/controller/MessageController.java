@@ -4,6 +4,7 @@ import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,7 @@ public class MessageController {
 
 
     @RequestMapping(method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
     @ResponseBody
     public MessageDto create(
             @RequestPart("messageCreateRequest")MessageCreateRequest request,
@@ -45,6 +47,7 @@ public class MessageController {
     }
 
     @RequestMapping(path = "/{messageId}", method = RequestMethod.DELETE)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @ResponseBody
     public void delete(@PathVariable UUID messageId){
         messageService.delete(messageId);

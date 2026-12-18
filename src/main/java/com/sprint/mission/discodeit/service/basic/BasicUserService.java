@@ -54,9 +54,20 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+        String name = request.name();
+        String email = request.email();
+
+        if (name == null || name.isBlank()
+                || email == null || email.isBlank()
+                || request.password() == null || request.password().isBlank()) {
+            throw new IllegalArgumentException("username, email, password는 비워 둘 수 없습니다.");
+        }
+
 
         validateName(request.name());
         validateEmail(request.email());
+
+
 
       UUID profileId = profile
               .map(p -> {

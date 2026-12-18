@@ -60,9 +60,15 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto createPrivate(PrivateChannelCreateRequest request) {
+
+        if (request.participantIds() == null || request.participantIds().isEmpty()){
+            throw new IllegalArgumentException("participantIds는 비워둘 수 없습니다.");
+        }
+
+
         for (UUID userId : request.participantIds()) {
             if (userRepository.findById(userId).isEmpty()) {
-                throw new NoSuchElementException("User with id " + userId + " not found");
+                throw new IllegalArgumentException("User with id " + userId + " not found");
             }
         }
 
