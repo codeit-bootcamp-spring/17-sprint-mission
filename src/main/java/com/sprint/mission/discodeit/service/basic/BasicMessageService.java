@@ -37,11 +37,11 @@ public class BasicMessageService implements MessageService {
     ) {
         //1.채널 존재 확인
         if (!channelRepository.existsById(request.channelId())) {
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + request.channelId());
+            throw new NoSuchElementException("채널을 찾을 수 없습니다. id=" + request.channelId());
         }
         //2.작성자 존재 확인
         if(!userRepository.existsById(request.authorId())) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + request.authorId());
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + request.authorId());
         }
         //3,첨부 파일 저장 후 ID 수집
         List<UUID> attachmentIds = new ArrayList<>();

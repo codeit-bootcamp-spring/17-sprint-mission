@@ -13,6 +13,7 @@ import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 
 import com.sprint.mission.discodeit.service.ChannelService;
 
@@ -31,6 +32,7 @@ public class BasicChannelService implements ChannelService {
     private final ChannelRepository channelRepository;
     private final ReadStatusRepository readStatusRepository;
     private final MessageRepository messageRepository;
+    private final BinaryContentRepository binaryContentRepository;
     //생성
     @Override
     public ChannelDto createPublic(PublicChannelCreateRequest request) {
@@ -90,11 +92,17 @@ public class BasicChannelService implements ChannelService {
     public void delete(UUID channelId) {
         //1.채널 조회
         Channel channel = findChannel(channelId);
-        //2.해당 채널의 메세지 전체 삭제
+        //2.해당 채널의 메시지에 연결된 첨부파일 삭제
+        for (Message message : messageRepository.findAllByChannelId(channel.getId())) {
+            for (UUID attachmentId : message.getAttachmentIds()) {
+                binaryContentRepository.deleteById(attachmentId);
+            }
+        }
+        //3.해당 채널의 메세지 전체 삭제
         messageRepository.deleteAllByChannelId(channel.getId());
-        //3. 해당 채널의 ReadStatus 전체 삭제
+        //4. 해당 채널의 ReadStatus 전체 삭제
         readStatusRepository.deleteAllByChannelId(channel.getId());
-        //4. 채널 삭제
+        //5. 채널 삭제
         channelRepository.deleteById(channel.getId());
     }
 
