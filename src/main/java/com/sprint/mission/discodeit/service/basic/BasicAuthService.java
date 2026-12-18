@@ -23,7 +23,7 @@ public class BasicAuthService implements AuthService {
         //1. 사용자 조회
         User user = userRepository.findByUsername(request.username())
                 .orElseThrow(()-> new IllegalArgumentException(
-                        "아이디 또는 비밀번호가 일치하지 않았습니다."
+                        "아이디 또는 비밀번호가 일치하지 않습니다."
                         ));
         //2.비밀번호 검증
         if (!user.getPassword().equals(request.password())) {

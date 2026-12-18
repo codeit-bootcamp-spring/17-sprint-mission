@@ -42,8 +42,16 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto createPrivate(PrivateChannelCreateRequest request) {
-        //이름과 설명 없이 저장하고, 참여자마다 ReadStats를 만듬
+        //1. 참여자 목록 검증
+        if(request == null || request.participantIds() == null) {
+            throw new IllegalArgumentException("참여자 목록은 필수입니다.");
+        }
+        if(request.participantIds().contains(null)) {
+            throw new IllegalArgumentException("참여자 목록에 Null을 포함할 수 없습니다.");
+        }
+        //2. 비공개 채널 생성
         Channel channel = channelRepository.save(new Channel(ChannelType.PRIVATE, null, null));
+        //3. 참여자별 읽음 상태 생성
         for (UUID userId : request.participantIds()) {
             readStatusRepository.save(new ReadStatus(userId, channel.getId(), channel.getCreatedAt()));
         }

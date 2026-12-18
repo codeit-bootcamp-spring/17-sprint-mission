@@ -34,6 +34,13 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+        //필수 입력값 검증
+        validateUserFields(
+                request.username(),
+                request.email(),
+                request.password()
+        );
+
         //1. 중복 확인을 저장보다 먼저
         if (userRepository.existsByUsername(request.username())) {
             throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
@@ -70,8 +77,13 @@ public class BasicUserService implements UserService {
     public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         //1. 사용자 조회
         User user = findUser(userId);
-
-        //2. username, email 중복 확인
+        //2. 필수 입력값 검증
+        validateUserFields(
+                request.username(),
+                request.email(),
+                request.password()
+        );
+        //3. username, email 중복 확인
         if (!user.getUsername().equals(request.username())
                 && userRepository.existsByUsername(request.username())) {
             throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
@@ -80,7 +92,7 @@ public class BasicUserService implements UserService {
                 && userRepository.existsByEmail(request.email())) {
             throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
         }
-        //3. 새 프로필 이미지 저장 및 기존 프로필 삭제
+        //4. 새 프로필 이미지 저장 및 기존 프로필 삭제
         UUID profileId = user.getProfileId();
 
         if (profile.isPresent()) {
@@ -95,7 +107,7 @@ public class BasicUserService implements UserService {
             }
             profileId = newProfileId;
         }
-        //4. User 수정 후 다시 저장
+        //5. User 수정 후 다시 저장
         user.update(request.username(), request.email(), request.password(), profileId);
         userRepository.save(user);
 
@@ -130,6 +142,21 @@ public class BasicUserService implements UserService {
                 .orElse(false);
         return new UserDto(user.getId(), user.getCreatedAt(), user.getUpdatedAt(),
                 user.getUsername(), user.getEmail(), user.getProfileId(), online);
+    }
+    private void validateUserFields(
+            String username,
+            String email,
+            String password
+    ) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("사용자 이름은 필수입니다.");
+        }
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("이메일은 필수입니다.");
+        }
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("비밀번호는 필수입니다.");
+        }
     }
 }
 
