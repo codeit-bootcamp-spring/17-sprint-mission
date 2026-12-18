@@ -100,4 +100,20 @@ public class FileUserRepository implements UserRepository {
             throw new RuntimeException(e);
         }
     }
+    @Override
+    public Optional<User> findByUsername(String username) {
+        return findAll().stream()
+                .filter(user -> user.getUsername().equals(username))
+                .findFirst();
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return findAll().stream().anyMatch(user -> user.getUsername().equals(username));
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return findAll().stream().anyMatch(user -> user.getEmail().equals(email));
+    }
 }
