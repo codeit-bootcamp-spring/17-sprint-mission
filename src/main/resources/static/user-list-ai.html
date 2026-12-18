@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>사용자 목록 | Discodeit</title>
+    <link rel="stylesheet" href="/user-list-ai.css">
+    <script src="/user-list-ai.js" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div class="eyebrow"><span class="brand-mark" aria-hidden="true">D</span> DISCODEIT · SPRINT 4</div>
+            <h1>사용자 목록</h1>
+            <p class="page-description">등록된 사용자와 현재 접속 상태를 확인할 수 있어.</p>
+        </header>
+
+        <section class="users-panel" aria-labelledby="panel-title">
+            <div class="panel-toolbar">
+                <div class="panel-heading">
+                    <h2 id="panel-title">전체 사용자</h2>
+                    <span class="count" id="userCount">—</span>
+                </div>
+                <button class="refresh-button" id="refreshButton" type="button" aria-label="사용자 목록 새로고침">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.7 9A7 7 0 0 1 18 6l2 1M4 17l2 1a7 7 0 0 0 12.3-3"/></svg>
+                    새로고침
+                </button>
+            </div>
+            <p class="helper-text" id="lastUpdated" aria-live="polite">사용자 정보를 불러오는 중...</p>
+            <div class="user-list" id="userList" aria-live="polite">
+                <div class="state-message"><span class="loading-spinner" aria-hidden="true"></span>사용자 목록을 불러오고 있어...</div>
+            </div>
+        </section>
+
+        <footer class="page-footer">Discodeit · Spring Boot 정적 리소스 예제</footer>
+    </main>
+</body>
+</html>

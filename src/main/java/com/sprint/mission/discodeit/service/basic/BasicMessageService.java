@@ -16,6 +16,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
@@ -36,11 +37,11 @@ public class BasicMessageService implements MessageService {
     ) {
         //1.채널 존재 확인
         if (!channelRepository.existsById(request.channelId())) {
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다. id=" + request.channelId());
+            throw new NoSuchElementException("채널을 찾을 수 없습니다. id=" + request.channelId());
         }
         //2.작성자 존재 확인
         if(!userRepository.existsById(request.authorId())) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다. id=" + request.authorId());
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + request.authorId());
         }
         //3,첨부 파일 저장 후 ID 수집
         List<UUID> attachmentIds = new ArrayList<>();
@@ -67,7 +68,7 @@ public class BasicMessageService implements MessageService {
     @Override
     public Message find(UUID messageId) {
         return messageRepository.findById(messageId)
-                .orElseThrow(() ->new IllegalArgumentException(
+                .orElseThrow(() ->new NoSuchElementException(
                         "메세지를 찾을 수 없습니다. id=" + messageId
                 ));
     }
