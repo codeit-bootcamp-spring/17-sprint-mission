@@ -27,14 +27,15 @@ public class BasicAuthService implements AuthService {
 
         Optional<User> user = userRepository.findByUserName(request.username());
         if (user.isEmpty()){
-            throw new NoSuchElementException("사용자를 찾을 수 없습니다. userName=" + request.username());
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다.");
         }
         // 비밀번호가 일치한다면 사용자 정보 반환
         if (user.get().getPassword().equals(request.password())){
             return toDto(user.get());
         }
         else{
-            throw new NoSuchElementException("비밀번호가 일치하지 않습니다.");
+            // 보안을 위해 비밀번호 불일치를 알리지 않음
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다.");
         }
     }
 

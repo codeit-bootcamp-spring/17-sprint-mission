@@ -31,6 +31,16 @@ public class BasicUserService implements UserService {
     @Override
     public UserDto create(UserCreateRequest request,
                           Optional<BinaryContentCreateRequest> profile) {
+
+        String username = request.username();
+        String email = request.email();
+
+        if (username == null || username.isBlank() || email == null || email.isBlank()
+        || request.password() == null || request.password().isBlank()){
+            throw new IllegalArgumentException("username, email, password는 비워 둘 수 없습니다.");
+
+        }
+
         // 저장 전 이름과 이메일 중복 확인
         if (userRepository.existsByUserName(request.username())){
             throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
@@ -46,7 +56,7 @@ public class BasicUserService implements UserService {
                     new BinaryContent(p.fileName(), p.contentType(), p.bytes())).getId();
         }
         User user = userRepository.save(new User(request.username(), request.email(),
-                request.password(), profileId));
+                request.password(), profileId)); // 첫 생성이므로 프로필 없을 수 있음
         userStatusRepository.save(new UserStatus(user.getId(), Instant.now()));
         return toDto(user);
     }

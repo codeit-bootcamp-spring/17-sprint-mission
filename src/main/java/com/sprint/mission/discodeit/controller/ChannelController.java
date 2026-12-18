@@ -26,7 +26,7 @@ public class ChannelController {
     public ResponseEntity<ChannelDto> createPublic(
             @RequestBody PublicChannelCreateRequest request){
 
-        ChannelDto createdChannel = channelService.createPublic(request);
+        ChannelDto createdChannel = channelService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
@@ -34,7 +34,7 @@ public class ChannelController {
     public ResponseEntity<ChannelDto> createPrivate(
             @RequestBody PrivateChannelCreateRequest request){
 
-        ChannelDto createdChannel = channelService.createPrivate(request);
+        ChannelDto createdChannel = channelService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 

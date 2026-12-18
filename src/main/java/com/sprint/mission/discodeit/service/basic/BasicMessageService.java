@@ -29,10 +29,10 @@ public class BasicMessageService implements MessageService {
     public MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments) {
         // 1. 채널과 작성자 존재 여부 확인
         if (!channelRepository.existsById(request.channelId())){
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다: id=" + request.channelId());
+            throw new NoSuchElementException("채널을 찾을 수 없습니다: id=" + request.channelId());
         }
-        if (!userRepository.existsById(request.authorId())){
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다: id=" + request.authorId());
+        if (!userRepository.existsById(request.userId())){
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다: id=" + request.userId());
         }
         List<UUID> attachmentIds = new ArrayList<>();
         // 2. 첨부 파일들을 하나씩 BinaryContent 로 저장해 id 를 리스트에 모음
@@ -44,7 +44,7 @@ public class BasicMessageService implements MessageService {
 
             attachmentIds.add(content.getId());
         }
-        Message message = new Message(request.content(), request.channelId(), request.authorId(),
+        Message message = new Message(request.content(), request.channelId(), request.userId(),
                 attachmentIds);
         messageRepository.save(message);
         return toDto(message);
@@ -119,6 +119,6 @@ public class BasicMessageService implements MessageService {
 
         return new MessageDto(message.getId(), message.getCreatedAt(),
                 message.getUpdatedAt(), message.getContent(), message.getChannelId(),
-                message.getAuthorId(), message.getAttachmentIds());
+                message.getUserId(), message.getAttachmentIds());
     }
 }

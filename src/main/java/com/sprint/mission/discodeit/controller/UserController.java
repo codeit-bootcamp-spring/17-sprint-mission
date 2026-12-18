@@ -28,13 +28,13 @@ public class UserController {
     @RequestMapping(path="/create", method = RequestMethod.POST,
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> create(
-            @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
+            @RequestPart("request") UserCreateRequest request,
             @RequestPart(value="profile", required = false) MultipartFile profile
     ){
         // 파일이 있으면 Service가 받는 DTO로 바꿈
         Optional<BinaryContentCreateRequest> profileRequest =
                 BinaryContentRequestConverter.toRequest(profile);
-        UserDto createdUser = userService.create(userCreateRequest, profileRequest);
+        UserDto createdUser = userService.create(request, profileRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
