@@ -40,16 +40,16 @@ public class JCFUserRepository implements UserRepository {
     }
 
     @Override
-    public Optional<User> findByUserName(String userName) {
+    public Optional<User> findByUserName(String username) {
         return findAll().stream()
-                .filter(user -> user.getUserName().equals(userName))
+                .filter(user -> user.getUsername().equals(username))
                 .findFirst();
     }
 
     @Override
-    public boolean existsByUserName(String userName) {
+    public boolean existsByUserName(String username) {
         return findAll().stream().anyMatch(
-                user -> user.getUserName().equals(userName)
+                user -> user.getUsername().equals(username)
         );
     }
 

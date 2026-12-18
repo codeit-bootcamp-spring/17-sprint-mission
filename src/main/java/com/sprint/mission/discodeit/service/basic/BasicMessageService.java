@@ -29,20 +29,22 @@ public class BasicMessageService implements MessageService {
     public MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments) {
         // 1. 채널과 작성자 존재 여부 확인
         if (!channelRepository.existsById(request.channelId())){
-            throw new IllegalArgumentException("채널을 찾을 수 없습니다: id=" + request.channelId());
+            throw new NoSuchElementException("채널을 찾을 수 없습니다: id=" + request.channelId());
         }
-        if (!userRepository.existsById(request.authorId())){
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다: id=" + request.authorId());
+        if (!userRepository.existsById(request.userId())){
+            throw new NoSuchElementException("사용자를 찾을 수 없습니다: id=" + request.userId());
         }
         List<UUID> attachmentIds = new ArrayList<>();
         // 2. 첨부 파일들을 하나씩 BinaryContent 로 저장해 id 를 리스트에 모음
-        for (BinaryContentCreateRequest attachement : attachments){
+        for (BinaryContentCreateRequest attachment : attachments){
 
-            BinaryContent content = new BinaryContent(attachement.fileName(),
-                    attachement.contentType(), attachement.bytes());
+            BinaryContent content = new BinaryContent(attachment.fileName(),
+                    attachment.contentType(), attachment.bytes());
+            binaryContentRepository.save(content);
+
             attachmentIds.add(content.getId());
         }
-        Message message = new Message(request.content(), request.channelId(), request.authorId(),
+        Message message = new Message(request.content(), request.channelId(), request.userId(),
                 attachmentIds);
         messageRepository.save(message);
         return toDto(message);
@@ -61,10 +63,34 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public MessageDto update(UUID messageId, MessageUpdateRequest request) {
+    public MessageDto update(UUID messageId, MessageUpdateRequest request,
+                             List<BinaryContentCreateRequest> attachments) {
         Message message = findMessage(messageId);
 
-        message.update(request.content());
+        List<UUID> attachmentIds = message.getAttachmentIds();
+
+        // 1. 바꾸려는 첨부 파일이 존재한다면
+        if (!attachments.isEmpty()){
+
+            List<UUID> newAttachmentIds = new ArrayList<>();
+
+            for (BinaryContentCreateRequest attachment : attachments){
+
+                // 첨부 파일을 BinaryContent 로 변환한 후 저장
+                BinaryContent content = new BinaryContent(attachment.fileName(), attachment.contentType(),
+                        attachment.bytes());
+
+                binaryContentRepository.save(content);
+                newAttachmentIds.add(content.getId());
+            }
+            // 새 첨부 파일이 저장되었다면 이전 첨부 파일 삭제
+            for (UUID originAttachmentId : attachmentIds){
+                binaryContentRepository.deleteById(originAttachmentId);
+            }
+            attachmentIds = newAttachmentIds;
+        }
+
+        message.update(request.content(), attachmentIds);
         messageRepository.save(message);
 
         return toDto(message);
@@ -93,6 +119,6 @@ public class BasicMessageService implements MessageService {
 
         return new MessageDto(message.getId(), message.getCreatedAt(),
                 message.getUpdatedAt(), message.getContent(), message.getChannelId(),
-                message.getAuthorId(), message.getAttachmentIds());
+                message.getUserId(), message.getAttachmentIds());
     }
 }

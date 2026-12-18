@@ -13,6 +13,6 @@ public interface ReadStatusService {
     public ReadStatus create(ReadStatusCreateRequest request);
     public ReadStatus find(UUID id);
     public List<ReadStatus> findAllByUserId(UUID userId);
-    public void update(UUID id, ReadStatusUpdateRequest request);
+    public ReadStatus update(UUID id, ReadStatusUpdateRequest request);
     public void delete(UUID id);
 }
