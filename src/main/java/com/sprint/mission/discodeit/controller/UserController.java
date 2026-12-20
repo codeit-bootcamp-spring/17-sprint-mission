@@ -13,21 +13,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
+@RestController
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
 public class UserController {
@@ -35,7 +28,7 @@ public class UserController {
     private final UserStatusService userStatusService;
 
     // POST /api/user/create
-    @RequestMapping(path = "/create", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/create", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<User> create(
             @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
             @RequestPart(value = "profile", required = false) MultipartFile profile
@@ -46,16 +39,15 @@ public class UserController {
     }
 
     // GET /api/user/findAll
-    @RequestMapping(path = "/findAll", method = RequestMethod.GET)
+    @GetMapping
     public ResponseEntity<List<UserDto>> findAll() {
-        List<UserDto> users = userService.findAll();
-        return ResponseEntity.ok(users);
+        return ResponseEntity.ok(userService.findAll());
     }
 
-    // PUT /api/user/update?userId=...
-    @RequestMapping(path = "/update", method = RequestMethod.PUT, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // Patch /api/user/update?userId=...
+    @PatchMapping(value = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<User> update(
-            @RequestParam("userId") UUID userId,
+            @PathVariable("userId") UUID userId,
             @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
             @RequestPart(value = "profile", required = false) MultipartFile profile
     ) {
@@ -65,16 +57,16 @@ public class UserController {
     }
 
     // DELETE /api/user/delete?userId=...
-    @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
-    public ResponseEntity<Void> delete(@RequestParam("userId") UUID userId) {
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
         userService.delete(userId);
         return ResponseEntity.noContent().build();
     }
 
-    // PUT /api/user/updateUserStatusByUserId?userId=...
-    @RequestMapping(path = "/updateUserStatusByUserId", method = RequestMethod.PUT)
+    // Patch /api/user/updateUserStatusByUserId?userId=...
+    @PatchMapping("/{userId}/userStatus")
     public ResponseEntity<UserStatus> updateUserStatusByUserId(
-            @RequestParam("userId") UUID userId,
+            @PathVariable("userId") UUID userId,
             @RequestBody UserStatusUpdateRequest request
     ) {
         UserStatus updatedUserStatus = userStatusService.updateByUserId(userId, request);
