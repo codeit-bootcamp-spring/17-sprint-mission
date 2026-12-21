@@ -11,13 +11,13 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserService {
-    User create(UserCreateRequest userCreateRequest, Optional<BinaryContentCreateRequest> profileCreateRequest);
+    UserDto create(UserCreateRequest userCreateRequest, Optional<BinaryContentCreateRequest> profileCreateRequest);
 
     UserDto find(UUID userId);
 
     List<UserDto> findAll();
 
-    User update(UUID userId,
+    UserDto update(UUID userId,
                 UserUpdateRequest userUpdateRequest,
                 Optional<BinaryContentCreateRequest> profileCreateRequest);
 
