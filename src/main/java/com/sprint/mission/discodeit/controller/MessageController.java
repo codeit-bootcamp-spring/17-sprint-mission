@@ -51,7 +51,7 @@ public class MessageController {
         return ResponseEntity.noContent().build(); //돌려줄 내용이 없으므로 본문없이 204 no Content로 응답
     }
 
-    // GET /api/messages
+    // GET /api/messages?channelId=~~
     @GetMapping
     public ResponseEntity<List<Message>> findAllByChannelId(
             @RequestParam("channelId") UUID channelId
