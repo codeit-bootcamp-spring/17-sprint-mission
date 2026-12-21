@@ -18,4 +18,6 @@ public interface ChannelRepository {
     void deleteById(UUID id);
 
     boolean existsId(UUID id);
+
+    void deleteAll();
 }

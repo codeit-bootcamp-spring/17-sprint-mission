@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 public class IOUtils {
 
@@ -75,6 +76,17 @@ public class IOUtils {
         try{
             Files.deleteIfExists(filePath);
         } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void deleteAll(Path directory){
+        if(!Files.exists(directory)){
+            return;
+        }
+        try(Stream<Path> paths = Files.list(directory)){
+            paths.forEach(IOUtils::delete);
+        }catch (IOException e){
             throw new RuntimeException(e);
         }
     }

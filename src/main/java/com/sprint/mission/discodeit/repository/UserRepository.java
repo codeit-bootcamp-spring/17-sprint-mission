@@ -20,4 +20,6 @@ public interface UserRepository {
     boolean existsId(UUID id);
     boolean existsName(String name);
     boolean existsEmail(String email);
+
+    void deleteAll();
 }

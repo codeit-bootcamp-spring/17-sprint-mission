@@ -17,4 +17,6 @@ public interface UserStatusRepository {
     Optional<UserStatus> findByUserId(UUID userId);
 
     void deleteById(UUID id);
+
+    void deleteAll();
 }

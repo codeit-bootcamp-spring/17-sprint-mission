@@ -52,4 +52,9 @@ public class JCFMessageRepository implements MessageRepository {
     public void deleteByChannelId(UUID channelId) {
         findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
     }
+
+    @Override
+    public void deleteAll(){
+        data.clear();
+    }
 }

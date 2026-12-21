@@ -53,4 +53,9 @@ public class FileChannelRepository implements ChannelRepository {
     public boolean existsId(UUID id) {
         return findAll().stream().anyMatch(x -> x.getId().equals(id));
     }
+
+    @Override
+    public void deleteAll(){
+        IOUtils.deleteAll(directory);
+    }
 }

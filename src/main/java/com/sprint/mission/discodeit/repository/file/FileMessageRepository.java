@@ -60,4 +60,9 @@ public class FileMessageRepository implements MessageRepository {
     public void deleteByChannelId(UUID channelId) {
         findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
     }
+
+    @Override
+    public void deleteAll(){
+        IOUtils.deleteAll(directory);
+    }
 }
