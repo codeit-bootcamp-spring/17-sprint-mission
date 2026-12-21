@@ -18,11 +18,11 @@ public interface UserRepository {
 
   User deleteById(UUID userId);
 
-  Optional<User> findByUserName(String username);
+  Optional<User> findByUsername(String username);
 
-  boolean existsByUserName(String username);
+  boolean existsByUsername(String username);
 
-  Optional<User> findByUserEmail(String email);
+  Optional<User> findByEmail(String email);
 
   boolean existsByEmail(String email);
 }

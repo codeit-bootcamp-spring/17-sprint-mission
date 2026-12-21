@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -29,12 +30,10 @@ public class BasicUserStatusService implements UserStatusService {
         .findById(request.userId())
         .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + request.userId()));
 
-    findAll().stream()
-        .filter(status -> status.getUserId().equals(request.userId()))
-        .findFirst()
-        .ifPresent(status -> {
-          throw new IllegalArgumentException("사용자 상태가 이미 존재합니다.");
-        });
+    // 요청으로 들어온 userId 를 리파지토리에서 검색하고, 존재한다면 예외 발생
+    if (userStatusRepository.findByUserId(request.userId()).isPresent()) {
+      throw new IllegalArgumentException("사용자 상태가 이미 존재합니다.");
+    }
 
     UserStatus userStatus = new UserStatus(request.userId(), request.lastActiveAt());
     userStatusRepository.save(userStatus);
@@ -63,18 +62,17 @@ public class BasicUserStatusService implements UserStatusService {
 
   @Override
   public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request) {
-
     // 1. 유저 조회
-    User user =
-        userRepository
-            .findById(userId)
-            .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
+    if (!userRepository.existsById(userId)) {
+      throw new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId);
+    }
+
     // 2. 유저의 UserState 조회
     UserStatus status =
-        findAll().stream()
-            .filter(stat -> stat.getUserId().equals(userId))
-            .findFirst()
-            .orElseThrow(() -> new NoSuchElementException("사용자 상태가 없습니다. UserId=" + userId));
+        userStatusRepository
+            .findById(userId)
+            .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
+
     // 3. 접속 시간을 업데이트
     return update(status.getId(), request);
   }

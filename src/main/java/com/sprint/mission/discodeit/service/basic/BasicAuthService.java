@@ -20,12 +20,11 @@ public class BasicAuthService implements AuthService {
 
   private final UserRepository userRepository;
   private final UserStatusRepository userStatusRepository;
-  private final UserService userService;
 
   @Override
   public UserDto login(LoginRequest request) {
 
-    Optional<User> user = userRepository.findByUserName(request.username());
+    Optional<User> user = userRepository.findByUsername(request.username());
     if (user.isEmpty()) {
       throw new IllegalArgumentException("사용자를 찾을 수 없습니다.");
     }

@@ -44,7 +44,7 @@ public class BasicUserService implements UserService {
     }
 
     // 저장 전 이름과 이메일 중복 확인
-    if (userRepository.existsByUserName(request.username())) {
+    if (userRepository.existsByUsername(request.username())) {
       throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
     }
     if (userRepository.existsByEmail(request.email())) {
@@ -86,8 +86,8 @@ public class BasicUserService implements UserService {
 
     User user = findUser(userId);
 
-    Optional<User> sameNameUser = userRepository.findByUserName(request.newUsername());
-    Optional<User> sameEmailUser = userRepository.findByUserEmail(request.newEmail());
+    Optional<User> sameNameUser = userRepository.findByUsername(request.newUsername());
+    Optional<User> sameEmailUser = userRepository.findByEmail(request.newEmail());
 
     // 같은 이름이 존재하고 && 타인이라면 -> 변경자의 이름과 변경하려는 이름이 다르다면
     if (sameNameUser.isPresent() && !user.getUsername().equals(request.newUsername())) {
