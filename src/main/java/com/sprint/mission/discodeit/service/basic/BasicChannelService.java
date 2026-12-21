@@ -37,6 +37,11 @@ public class BasicChannelService implements ChannelService {
     public Channel createPrivate(PrivateChannelCreateRequest request) {
         List<UUID> participantIds = request.participantIds();
 
+        // 추가: 참여자 목록이 없으면 채널을 만들기 전에 막는다.
+        if (participantIds == null || participantIds.isEmpty()) {
+            throw new IllegalArgumentException("participantIds는 비워 둘 수 없습니다.");
+        }
+
         // 참여자가 모두 실제로 있는 User인지 확인 (저장보다 먼저)
         for (UUID userId : participantIds) {
             if (!userRepository.existsById(userId)) {
