@@ -31,11 +31,21 @@ public class BasicUserService implements UserService {
     @Override
     public UserDto create(UserCreateRequest request,
                           Optional<BinaryContentCreateRequest> profile) {
-        // 저장 전 이름과 이메일 중복 확인
-        if (userRepository.existsByUserName(request.userName())){
-            throw new IllegalArgumentException("이미 있는 username입니다: " + request.userName());
+
+        String username = request.username();
+        String email = request.email();
+
+        if (username == null || username.isBlank() || email == null || email.isBlank()
+        || request.password() == null || request.password().isBlank()){
+            throw new IllegalArgumentException("username, email, password는 비워 둘 수 없습니다.");
+
         }
-        if (userRepository.existsByUserName(request.email())){
+
+        // 저장 전 이름과 이메일 중복 확인
+        if (userRepository.existsByUserName(request.username())){
+            throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
+        }
+        if (userRepository.existsByEmail(request.email())){
             throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
         }
         // 프로필 이미지가 있다면 BinaryContent 로 저장 후 id 를 받음
@@ -45,8 +55,8 @@ public class BasicUserService implements UserService {
             profileId = binaryContentRepository.save(
                     new BinaryContent(p.fileName(), p.contentType(), p.bytes())).getId();
         }
-        User user = userRepository.save(new User(request.userName(), request.email(),
-                request.password(), profileId));
+        User user = userRepository.save(new User(request.username(), request.email(),
+                request.password(), profileId)); // 첫 생성이므로 프로필 없을 수 있음
         userStatusRepository.save(new UserStatus(user.getId(), Instant.now()));
         return toDto(user);
     }
@@ -69,19 +79,19 @@ public class BasicUserService implements UserService {
 
         User user = findUser(userId);
 
-        Optional<User> sameNameUser = userRepository.findByUserName(request.userName());
-        Optional<User> sameEmailUser = userRepository.findByUserEmail(request.email());
+        Optional<User> sameNameUser = userRepository.findByUserName(request.newUsername());
+        Optional<User> sameEmailUser = userRepository.findByUserEmail(request.newEmail());
 
         // 같은 이름이 존재하고 && 타인이라면 -> 변경자의 이름과 변경하려는 이름이 다르다면
-        if (sameNameUser.isPresent() && !user.getUserName().equals(request.userName())){
-            throw new IllegalArgumentException("이미 있는 username입니다: " + request.userName());
+        if (sameNameUser.isPresent() && !user.getUsername().equals(request.newUsername())){
+            throw new IllegalArgumentException("이미 있는 username입니다: " + request.newUsername());
         }
         // 같은 이메일이 존재하고 && 타인이라면 -> 변경자의 이메일과 변경하려는 이메일이 다르다면
-        if (sameEmailUser.isPresent() && !user.getEmail().equals(request.email())){
-            throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
+        if (sameEmailUser.isPresent() && !user.getEmail().equals(request.newEmail())){
+            throw new IllegalArgumentException("이미 있는 email입니다: " + request.newEmail());
         }
 
-        UUID profileId = null;
+        UUID profileId = user.getProfileId();
 
         if (profile.isPresent()){
             BinaryContentCreateRequest p = profile.get();
@@ -89,9 +99,11 @@ public class BasicUserService implements UserService {
                     new BinaryContent(p.fileName(), p.contentType(), p.bytes())).getId();
 
             // 새 프로필이 저장되었다면 이전 프로필 삭제
-            binaryContentRepository.deleteById(user.getProfileId());
+            if (user.getProfileId() != null){
+                binaryContentRepository.deleteById(user.getProfileId());
+            }
         }
-        user.update(request.userName(), request.email(), request.password(), profileId);
+        user.update(request.newUsername(), request.newEmail(), profileId);
 
         Optional<UserStatus> userStatus = userStatusRepository.findByUserId(userId);
         if(userStatus.isPresent()){
@@ -128,6 +140,6 @@ public class BasicUserService implements UserService {
                 .map(UserStatus::isOnline)
                 .orElse(false);
         return new UserDto(user.getId(), user.getCreatedAt(), user.getUpdatedAt(),
-                user.getUserName(), user.getEmail(), user.getProfileId(), isOnline);
+                user.getUsername(), user.getEmail(), user.getProfileId(), isOnline);
     }
 }

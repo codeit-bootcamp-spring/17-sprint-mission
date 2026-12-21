@@ -14,8 +14,8 @@ public interface UserRepository {
     boolean existsById(UUID userId);
     User deleteById(UUID userId);
 
-    Optional<User> findByUserName(String userName);
-    boolean existsByUserName(String userName);
+    Optional<User> findByUserName(String username);
+    boolean existsByUserName(String username);
     Optional<User> findByUserEmail(String email);
     boolean existsByEmail(String email);
 }

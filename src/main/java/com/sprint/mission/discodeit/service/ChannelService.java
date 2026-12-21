@@ -14,8 +14,8 @@ import java.util.UUID;
 
 public interface ChannelService {
 
-    ChannelDto createPublic(PublicChannelCreateRequest request);
-    ChannelDto createPrivate(PrivateChannelCreateRequest request);
+    ChannelDto create(PublicChannelCreateRequest request);
+    ChannelDto create(PrivateChannelCreateRequest request);
     ChannelDto find(UUID channelId);
     List<ChannelDto> findAllByUserId(UUID userId);
     ChannelDto update(UUID channelId, PublicChannelUpdateRequest request);

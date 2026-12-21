@@ -12,7 +12,7 @@ public interface UserStatusService {
     public UserStatus create(UserStatusCreateRequest request);
     public UserStatus find(UUID id);
     public List<UserStatus> findAll();
-    public void update(UUID id, UserStatusUpdateRequest request);
-    public void updateByUserId(UUID userId);
+    public UserStatus update(UUID id, UserStatusUpdateRequest request);
+    public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request);
     public void delete(UUID id);
 }

@@ -27,14 +27,18 @@ public class BasicChannelService implements ChannelService {
     private final MessageRepository messageRepository;
 
     @Override
-    public ChannelDto createPublic(PublicChannelCreateRequest request) {
+    public ChannelDto create(PublicChannelCreateRequest request) {
 
         Channel channel = channelRepository.save(new Channel(ChannelType.PUBLIC,
                 request.channelName(), request.desc()));
         return toDto(channel);
     }
     @Override
-    public ChannelDto createPrivate(PrivateChannelCreateRequest request) {
+    public ChannelDto create(PrivateChannelCreateRequest request) {
+
+        if (request.participantIds() == null || request.participantIds().isEmpty()){
+            throw new IllegalArgumentException("participantIds는 비워 둘 수 없습니다.");
+        }
 
         // 비공개 채널이라 이름, 설명 없음
         Channel channel = channelRepository.save(new Channel(ChannelType.PRIVATE,
