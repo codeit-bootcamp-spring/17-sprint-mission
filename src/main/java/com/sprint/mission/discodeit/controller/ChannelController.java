@@ -1,6 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
-import com.sprint.mission.discodeit.dto.request.ChannelUpdateRequest;
+import com.sprint.mission.discodeit.dto.request.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.dto.request.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.request.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.response.ChannelDto;
@@ -48,7 +48,7 @@ public class ChannelController {
     )
     public ResponseEntity<Channel> update(
             @RequestParam("channelId") UUID channelId,
-            @RequestBody ChannelUpdateRequest request
+            @RequestBody PublicChannelUpdateRequest request
     ) {
         Channel updatedChannel = channelService.update(channelId, request);
         return ResponseEntity.ok(updatedChannel);
