@@ -48,9 +48,9 @@ public class BasicReadStatusService implements ReadStatusService {
     }
 
     @Override
-    public void update(ReadStatusUpdateRequest req) {
-        ReadStatus status = findByUserIdAndChannelId(req.userId(), req.channelId());
-        status.updateLastReadAt(Instant.now());
+    public void update(ReadStatusUpdateRequest req, UUID readStatusId) {
+        ReadStatus status = find(readStatusId);
+        status.updateLastReadAt(req.newLastReadAt());
         readStatusRepository.save(status);
     }
 

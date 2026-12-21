@@ -7,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,16 +21,16 @@ import java.util.UUID;
 /// 조회 GET
 /// 온라인 상태 업데이트 PATCH
 
-@Controller
+@RestController
 @RequiredArgsConstructor
+@RequestMapping(path = "/api/users")
 public class UserController {
     private final UserService userService;
     private final UserStatusService userStatusService;
 
-    @RequestMapping(path = "/api/users", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @ResponseBody
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> createUser(
-            @RequestPart("user") UserCreateRequest req,
+            @RequestPart("userCreateRequest") UserCreateRequest req,
             @RequestPart(value="profile", required = false) MultipartFile profile) throws IOException {
         BinaryContentRequest profileRequest = null;
         if(profile != null && !profile.isEmpty()){
@@ -41,45 +40,35 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 
-    @RequestMapping(path = "/api/users", method = RequestMethod.PATCH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @ResponseBody
+    @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> updateUser(
-            @RequestPart("user") UserUpdateRequest req,
+            @PathVariable("userId") UUID userId,
+            @RequestPart("userUpdateRequest") UserUpdateRequest req,
             @RequestPart(value = "profile", required = false) MultipartFile profile) throws IOException {
         BinaryContentRequest profileRequest = null;
         if(profile != null && !profile.isEmpty()){
             profileRequest = new BinaryContentRequest(profile.getOriginalFilename(),profile.getContentType(),profile.getBytes());
         }
-        userService.update(req,profileRequest);
-        UserDto user = userService.find(req.id());
+        userService.update(userId, req,profileRequest);
+        UserDto user = userService.find(userId);
         return ResponseEntity.ok(user);
     }
 
-    @RequestMapping(path = "/api/users/status", method = RequestMethod.PATCH)
-    @ResponseBody
-    public ResponseEntity<UserDto> updateUser(@RequestBody UserStatusUpdateRequest req) {
-        userStatusService.updateByUserId(req.id());
-        UserDto user = userService.find(req.id());
+    @PatchMapping(path = "/{userId}/userStatus")
+    public ResponseEntity<UserDto> updateUser(@RequestBody UserStatusUpdateRequest req, @PathVariable("userId") UUID userId) {
+        userStatusService.updateByUserId(req, userId);
+        UserDto user = userService.find(userId);
         return ResponseEntity.ok(user);
     }
 
-    @RequestMapping(path = "/api/users/{userId}", method = RequestMethod.DELETE)
-    @ResponseBody
-    public ResponseEntity<Void> deleteUser(@PathVariable UUID userId) {
+    @DeleteMapping(path = "/{userId}")
+    public ResponseEntity<Void> deleteUser(@PathVariable("userId") UUID userId) {
         userService.delete(userId);
         return ResponseEntity.noContent().build();
     }
 
-    @RequestMapping(path = "/api/users", method = RequestMethod.GET)
-    @ResponseBody
+    @GetMapping
     public ResponseEntity<List<UserDto>> getUser() {
-        List<UserDto> users = userService.findAll();
-        return ResponseEntity.ok(users);
-    }
-
-    @RequestMapping(path = "/api/user/findAll", method = RequestMethod.GET)
-    @ResponseBody
-    public ResponseEntity<List<UserDto>> getUserMission() {
         List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
     }

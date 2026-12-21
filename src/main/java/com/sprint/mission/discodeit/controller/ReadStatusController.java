@@ -7,35 +7,33 @@ import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
+@RestController
 @RequiredArgsConstructor
+@RequestMapping(path = "/api/readStatuses")
 public class ReadStatusController {
     private final ReadStatusService readStatusService;
 
-    @RequestMapping(path = "/api/readStatuses", method = RequestMethod.POST)
-    @ResponseBody
+    @PostMapping
     public ResponseEntity<ReadStatus> createReadStatus(@RequestBody ReadStatusCreateRequest req){
         ReadStatus readStatus = readStatusService.create(req);
         return ResponseEntity.status(HttpStatus.CREATED).body(readStatus);
     }
 
-    @RequestMapping(path = "/api/readStatuses", method = RequestMethod.PATCH)
-    @ResponseBody
-    public ResponseEntity<ReadStatus> updateReadStatus(@RequestBody ReadStatusUpdateRequest req){
-        readStatusService.update(req);
-        ReadStatus readStatus = readStatusService.findByUserIdAndChannelId(req.userId(),req.channelId());
+
+    @PatchMapping(path = "/{readStatusId}")
+    public ResponseEntity<ReadStatus> updateReadStatus(@RequestBody ReadStatusUpdateRequest req, @PathVariable("readStatusId") UUID readStatusId){
+        readStatusService.update(req, readStatusId);
+        ReadStatus readStatus = readStatusService.find(readStatusId);
         return ResponseEntity.ok(readStatus);
     }
 
-    @RequestMapping(path = "/api/readStatuses", method = RequestMethod.GET)
-    @ResponseBody
-    public ResponseEntity<List<ReadStatus>> getReadStatus(@RequestParam UUID userId){
+    @GetMapping
+    public ResponseEntity<List<ReadStatus>> getReadStatus(@RequestParam("userId") UUID userId){
         List<ReadStatus> list = readStatusService.findAllByUserId(userId);
         return ResponseEntity.ok(list);
     }

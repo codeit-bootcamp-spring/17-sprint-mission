@@ -39,7 +39,7 @@ public class JCFMessageRepository implements MessageRepository {
     @Override
     public List<Message> findByText(String text) {
         return data.values().stream()
-                .filter(x -> x.getText().equals(text))
+                .filter(x -> x.getContent().equals(text))
                 .collect(Collectors.toList());
     }
 

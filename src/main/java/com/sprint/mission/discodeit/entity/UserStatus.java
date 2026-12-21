@@ -17,8 +17,8 @@ public class UserStatus extends Entity{
         this.lastUpdateAt = Instant.now();
     }
 
-    public void updateLastUpdateAt(){
-        this.lastUpdateAt = Instant.now();
+    public void updateLastUpdateAt(Instant newLastActiveAt){
+        this.lastUpdateAt = newLastActiveAt;
         updateTimestamp();
     }
 

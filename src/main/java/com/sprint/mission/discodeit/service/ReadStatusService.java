@@ -12,6 +12,6 @@ public interface ReadStatusService {
     ReadStatus find(UUID id);
     ReadStatus findByUserIdAndChannelId(UUID userId, UUID channelId);
     List<ReadStatus> findAllByUserId(UUID userId);
-    void update(ReadStatusUpdateRequest req);
+    void update(ReadStatusUpdateRequest req, UUID readStatusId);
     void delete(UUID id);
 }

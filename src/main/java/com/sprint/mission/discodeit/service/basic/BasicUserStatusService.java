@@ -39,17 +39,17 @@ public class BasicUserStatusService implements UserStatusService {
     }
 
     @Override
-    public void update(UserStatusUpdateRequest req) {
-        UserStatus status = userStatusRepository.findById(req.id()).orElseThrow(() -> new NoSuchElementException("Status를 찾을 수 없습니다: " + req.id()));
-        status.updateLastUpdateAt();
+    public void update(UserStatusUpdateRequest req, UUID statusId) {
+        UserStatus status = userStatusRepository.findById(statusId).orElseThrow(() -> new NoSuchElementException("Status를 찾을 수 없습니다: " + statusId));
+        status.updateLastUpdateAt(req.newLastActiveAt());
         userStatusRepository.save(status);
     }
 
     @Override
-    public void updateByUserId(UUID userId) {
+    public void updateByUserId(UserStatusUpdateRequest req, UUID userId) {
         UserStatus status =
                 userStatusRepository.findByUserId(userId).orElseThrow(() -> new NoSuchElementException("Status를 찾을 수 없습니다: " + userId));
-        status.updateLastUpdateAt();
+        status.updateLastUpdateAt(req.newLastActiveAt());
         userStatusRepository.save(status);
     }
 

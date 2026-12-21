@@ -12,17 +12,17 @@ public class Message extends Entity{
     private final UUID authorId;
     private final UUID channelId;
     private List<UUID> attachmentIds;
-    private String text;
+    private String content;
 
-    public Message(UUID authorId, UUID channelId, List<UUID> attachmentIds, String text){
+    public Message(UUID authorId, UUID channelId, List<UUID> attachmentIds, String content){
         this.authorId = authorId;
         this.channelId = channelId;
         this.attachmentIds = attachmentIds;
-        this.text = text;
+        this.content = content;
     }
 
     public void updateText(String text){
-        this.text = text;
+        this.content = text;
         updateTimestamp();
     }
 
