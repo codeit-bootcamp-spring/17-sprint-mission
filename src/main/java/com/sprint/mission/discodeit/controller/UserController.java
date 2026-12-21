@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.UserApi;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
@@ -18,12 +19,13 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApi {
     private final UserService userService;
     private final UserStatusService userStatusService;
 
     // POST /api/users
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<UserDto> create(
             @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
             @RequestPart(value = "profile", required = false) MultipartFile profile
@@ -37,12 +39,14 @@ public class UserController {
 
     //GET /api/users
     @GetMapping
+    @Override
     public ResponseEntity<List<UserDto>> findAll() {
         List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
     }
     // PATCH api/users/{userId}
     @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<UserDto> update(
             //  경로의 userId= 값을 UUID로 바꿔 받습니다. UUID 형태가 아니라면 400에러
             @PathVariable("userId") UUID userId,
@@ -55,6 +59,7 @@ public class UserController {
     }
     // DELETE /api/users/{userId}
     @DeleteMapping(path = "/{userId}")
+    @Override
     public ResponseEntity<Void> delete(
             @PathVariable("userId") UUID userId) {
         userService.delete(userId);
@@ -63,6 +68,7 @@ public class UserController {
     }
     // PATCH /api/users/{userId}/userStatus
     @PatchMapping(path = "/{userId}/userStatus")
+    @Override
     public ResponseEntity<UserStatus> updateUserStatusByUserId(
             @PathVariable("userId") UUID userId,
             @RequestBody UserStatusUpdateRequest request
