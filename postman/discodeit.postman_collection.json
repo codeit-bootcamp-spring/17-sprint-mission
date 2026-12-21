@@ -59,14 +59,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -122,14 +121,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -157,14 +155,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/user/findAll",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "findAll"
+                "users"
               ]
             }
           },
@@ -187,7 +184,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "formdata",
@@ -208,20 +205,14 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/update?userId={{userId}}",
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "{{userId}}"
-                }
+                "users",
+                "{{userId}}"
               ]
             }
           },
@@ -242,7 +233,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
@@ -254,20 +245,15 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/updateUserStatusByUserId?userId={{userId}}",
+              "raw": "{{baseUrl}}/api/users/{{userId}}/userStatus",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "updateUserStatusByUserId"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "{{userId}}"
-                }
+                "users",
+                "{{userId}}",
+                "userStatus"
               ]
             }
           },
@@ -331,14 +317,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -365,20 +350,14 @@
               "formdata": []
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/delete?userId={{deleteUserId}}",
+              "raw": "{{baseUrl}}/api/users/{{deleteUserId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "{{deleteUserId}}"
-                }
+                "users",
+                "{{deleteUserId}}"
               ]
             }
           },
@@ -465,14 +444,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPublic",
+              "raw": "{{baseUrl}}/api/channels/public",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPublic"
+                "channels",
+                "public"
               ]
             }
           },
@@ -507,14 +486,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPrivate",
+              "raw": "{{baseUrl}}/api/channels/private",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPrivate"
+                "channels",
+                "private"
               ]
             }
           },
@@ -536,7 +515,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
@@ -548,20 +527,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/update?channelId={{publicChannelId}}",
+              "raw": "{{baseUrl}}/api/channels/{{publicChannelId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "channelId",
-                  "value": "{{publicChannelId}}"
-                }
+                "channels",
+                "{{publicChannelId}}"
               ]
             }
           },
@@ -589,14 +562,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/channel/findAll?userId={{userId}}",
+              "raw": "{{baseUrl}}/api/channels?userId={{userId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "findAll"
+                "channels"
               ],
               "query": [
                 {
@@ -636,14 +608,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPublic",
+              "raw": "{{baseUrl}}/api/channels/public",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPublic"
+                "channels",
+                "public"
               ]
             }
           },
@@ -667,20 +639,14 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/channel/delete?channelId={{deleteChannelId}}",
+              "raw": "{{baseUrl}}/api/channels/{{deleteChannelId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "channelId",
-                  "value": "{{deleteChannelId}}"
-                }
+                "channels",
+                "{{deleteChannelId}}"
               ]
             }
           },
@@ -746,14 +712,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/message/create",
+              "raw": "{{baseUrl}}/api/messages",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "create"
+                "messages"
               ]
             }
           },
@@ -789,14 +754,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/message/create",
+              "raw": "{{baseUrl}}/api/messages",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "create"
+                "messages"
               ]
             }
           },
@@ -818,7 +782,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
@@ -830,20 +794,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/message/update?messageId={{messageId}}",
+              "raw": "{{baseUrl}}/api/messages/{{messageId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "messageId",
-                  "value": "{{messageId}}"
-                }
+                "messages",
+                "{{messageId}}"
               ]
             }
           },
@@ -855,14 +813,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/message/findAllByChannelId?channelId={{publicChannelId}}",
+              "raw": "{{baseUrl}}/api/messages?channelId={{publicChannelId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "findAllByChannelId"
+                "messages"
               ],
               "query": [
                 {
@@ -913,14 +870,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/message/create",
+              "raw": "{{baseUrl}}/api/messages",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "create"
+                "messages"
               ]
             }
           },
@@ -944,20 +900,14 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/message/delete?messageId={{deleteMessageId}}",
+              "raw": "{{baseUrl}}/api/messages/{{deleteMessageId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "messageId",
-                  "value": "{{deleteMessageId}}"
-                }
+                "messages",
+                "{{deleteMessageId}}"
               ]
             }
           },
@@ -996,14 +946,13 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/create",
+              "raw": "{{baseUrl}}/api/readStatuses",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "create"
+                "readStatuses"
               ]
             }
           },
@@ -1024,7 +973,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
@@ -1036,20 +985,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/update?readStatusId={{readStatusId}}",
+              "raw": "{{baseUrl}}/api/readStatuses/{{readStatusId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "readStatusId",
-                  "value": "{{readStatusId}}"
-                }
+                "readStatuses",
+                "{{readStatusId}}"
               ]
             }
           },
@@ -1074,14 +1017,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/findAllByUserId?userId={{userId}}",
+              "raw": "{{baseUrl}}/api/readStatuses?userId={{userId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "findAllByUserId"
+                "readStatuses"
               ],
               "query": [
                 {
@@ -1118,20 +1060,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/binaryContent/find?binaryContentId={{attachmentId}}",
+              "raw": "{{baseUrl}}/api/binaryContents/{{attachmentId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "binaryContent",
-                "find"
-              ],
-              "query": [
-                {
-                  "key": "binaryContentId",
-                  "value": "{{attachmentId}}"
-                }
+                "binaryContents",
+                "{{attachmentId}}"
               ]
             }
           },
@@ -1156,14 +1092,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/binaryContent/findAllByIdIn?binaryContentIds={{attachmentIds}}",
+              "raw": "{{baseUrl}}/api/binaryContents?binaryContentIds={{attachmentIds}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "binaryContent",
-                "findAllByIdIn"
+                "binaryContents"
               ],
               "query": [
                 {
@@ -1231,14 +1166,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -1266,20 +1200,14 @@
               "formdata": []
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/delete?userId=00000000-0000-0000-0000-000000000000",
+              "raw": "{{baseUrl}}/api/users/00000000-0000-0000-0000-000000000000",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "00000000-0000-0000-0000-000000000000"
-                }
+                "users",
+                "00000000-0000-0000-0000-000000000000"
               ]
             }
           },
@@ -1300,7 +1228,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "formdata",
@@ -1321,20 +1249,14 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/update?userId=abc",
+              "raw": "{{baseUrl}}/api/users/abc",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "abc"
-                }
+                "users",
+                "abc"
               ]
             }
           },
@@ -1443,7 +1365,7 @@
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
@@ -1455,20 +1377,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/update?channelId={{privateChannelId}}",
+              "raw": "{{baseUrl}}/api/channels/{{privateChannelId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "channelId",
-                  "value": "{{privateChannelId}}"
-                }
+                "channels",
+                "{{privateChannelId}}"
               ]
             }
           },
@@ -1492,20 +1408,14 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/channel/delete?channelId={{deleteChannelId}}",
+              "raw": "{{baseUrl}}/api/channels/{{deleteChannelId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "channelId",
-                  "value": "{{deleteChannelId}}"
-                }
+                "channels",
+                "{{deleteChannelId}}"
               ]
             }
           },
@@ -1529,14 +1439,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/message/findAllByChannelId?channelId=00000000-0000-0000-0000-000000000000",
+              "raw": "{{baseUrl}}/api/messages?channelId=00000000-0000-0000-0000-000000000000",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "findAllByChannelId"
+                "messages"
               ],
               "query": [
                 {
@@ -1575,14 +1484,13 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/create",
+              "raw": "{{baseUrl}}/api/readStatuses",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "create"
+                "readStatuses"
               ]
             }
           },
@@ -1606,20 +1514,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/binaryContent/find?binaryContentId={{deletedAttachmentId}}",
+              "raw": "{{baseUrl}}/api/binaryContents/{{deletedAttachmentId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "binaryContent",
-                "find"
-              ],
-              "query": [
-                {
-                  "key": "binaryContentId",
-                  "value": "{{deletedAttachmentId}}"
-                }
+                "binaryContents",
+                "{{deletedAttachmentId}}"
               ]
             }
           },
@@ -1647,14 +1549,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -1675,14 +1576,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPublic",
+              "raw": "{{baseUrl}}/api/channels/public",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPublic"
+                "channels",
+                "public"
               ]
             }
           },
@@ -1703,14 +1604,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPrivate",
+              "raw": "{{baseUrl}}/api/channels/private",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPrivate"
+                "channels",
+                "private"
               ]
             }
           },
@@ -1731,14 +1632,13 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/create",
+              "raw": "{{baseUrl}}/api/readStatuses",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "create"
+                "readStatuses"
               ]
             }
           },
@@ -1762,20 +1662,14 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/delete?userId=3fa85f64-5717-4562-b3fc-2c963f66afa6",
+              "raw": "{{baseUrl}}/api/users/3fa85f64-5717-4562-b3fc-2c963f66afa6",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-                }
+                "users",
+                "3fa85f64-5717-4562-b3fc-2c963f66afa6"
               ]
             }
           },
@@ -1798,14 +1692,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -1829,20 +1722,14 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/delete?userId=abc",
+              "raw": "{{baseUrl}}/api/users/abc",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "abc"
-                }
+                "users",
+                "abc"
               ]
             }
           },
@@ -1866,14 +1753,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/delete",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "delete"
+                "users"
               ]
             }
           },
@@ -1903,14 +1789,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -1989,14 +1874,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/message/create",
+              "raw": "{{baseUrl}}/api/messages",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "message",
-                "create"
+                "messages"
               ]
             }
           },
@@ -2005,7 +1889,7 @@
         {
           "name": "10. 비공개 채널 수정",
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
@@ -2017,20 +1901,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/update?channelId=61283bbb-67dc-4d14-bb80-e411381f0483",
+              "raw": "{{baseUrl}}/api/channels/61283bbb-67dc-4d14-bb80-e411381f0483",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "update"
-              ],
-              "query": [
-                {
-                  "key": "channelId",
-                  "value": "61283bbb-67dc-4d14-bb80-e411381f0483"
-                }
+                "channels",
+                "61283bbb-67dc-4d14-bb80-e411381f0483"
               ]
             }
           },
@@ -2051,14 +1929,13 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/create",
+              "raw": "{{baseUrl}}/api/readStatuses",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "create"
+                "readStatuses"
               ]
             }
           },
@@ -2079,14 +1956,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPublic",
+              "raw": "{{baseUrl}}/api/channels/public",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPublic"
+                "channels",
+                "public"
               ]
             }
           },
@@ -2107,14 +1984,13 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/readStatus/create",
+              "raw": "{{baseUrl}}/api/readStatuses",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "readStatus",
-                "create"
+                "readStatuses"
               ]
             }
           },
@@ -2135,14 +2011,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/channel/createPrivate",
+              "raw": "{{baseUrl}}/api/channels/private",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "channel",
-                "createPrivate"
+                "channels",
+                "private"
               ]
             }
           },
@@ -2165,14 +2041,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -2195,14 +2070,13 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/create",
+              "raw": "{{baseUrl}}/api/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "create"
+                "users"
               ]
             }
           },
@@ -2226,20 +2100,14 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/user/delete?userId=bb8b9a31-5c04-4604-b169-0e572a2cc18d",
+              "raw": "{{baseUrl}}/api/users/bb8b9a31-5c04-4604-b169-0e572a2cc18d",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "user",
-                "delete"
-              ],
-              "query": [
-                {
-                  "key": "userId",
-                  "value": "bb8b9a31-5c04-4604-b169-0e572a2cc18d"
-                }
+                "users",
+                "bb8b9a31-5c04-4604-b169-0e572a2cc18d"
               ]
             }
           },
