@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Controller
-@RequestMapping("/binaryContents")
+@RequestMapping("/api/binaryContents")
 @RequiredArgsConstructor
 public class BinaryContentController {
     private final BinaryContentService binaryContentService;

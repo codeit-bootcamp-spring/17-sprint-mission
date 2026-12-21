@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Controller
-@RequestMapping("/readStatuses")
+@RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
 public class ReadStatusController {
 
