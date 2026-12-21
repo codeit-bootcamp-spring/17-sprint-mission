@@ -5,17 +5,15 @@ import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
-@ResponseBody
+@RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService authService;
 
-    @RequestMapping(path = "login", method = RequestMethod.POST)
+    @PostMapping(path = "/login")
     public ResponseEntity<User> login(
             @RequestBody LoginRequest loginRequest
             ) {
