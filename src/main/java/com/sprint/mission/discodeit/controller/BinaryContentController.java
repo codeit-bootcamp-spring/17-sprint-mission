@@ -3,28 +3,31 @@ package com.sprint.mission.discodeit.controller;
 import com.sprint.mission.discodeit.dto.BinaryContentDto;
 import com.sprint.mission.discodeit.service.BinaryContentService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
+@RestController
 @RequestMapping("/api/binaryContents")
 @RequiredArgsConstructor
 public class BinaryContentController {
     private final BinaryContentService binaryContentService;
 
 
-    @RequestMapping(path = "/{binaryId}", method = RequestMethod.GET)
-    @ResponseBody
-    public BinaryContentDto find(@PathVariable UUID binaryId){
-        return binaryContentService.find(binaryId);
+    @GetMapping(path = "/{binaryId}")
+    public ResponseEntity<BinaryContentDto> find(@PathVariable UUID binaryId){
+        BinaryContentDto findBinaryContent = binaryContentService.find(binaryId);
+
+        return ResponseEntity.ok(findBinaryContent);
     }
 
-    @RequestMapping(method = RequestMethod.GET)
-    @ResponseBody
-    public List<BinaryContentDto> findAllByIdIn(@RequestParam List<UUID> binaryContentIds){
-        return binaryContentService.findAllByIdIn(binaryContentIds);
+    @GetMapping
+    public ResponseEntity<List<BinaryContentDto>> findAllByIdIn(@RequestParam List<UUID> binaryContentIds){
+        List<BinaryContentDto> binaryContentDtoList = binaryContentService.findAllByIdIn(binaryContentIds);
+
+        return ResponseEntity.ok(binaryContentDtoList);
     }
 }
