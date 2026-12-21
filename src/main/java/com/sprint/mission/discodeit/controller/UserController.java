@@ -74,12 +74,12 @@ public class UserController {
     }
 
     @RequestMapping(
-            value = "/updateUserStatusByUserId",
-            method = RequestMethod.PUT,
+            value = "/{userId}/userStatus",
+            method = RequestMethod.PATCH,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
     public ResponseEntity<UserStatus> updateUserStatusByUserId(
-            @RequestParam("userId") UUID userId,
+            @PathVariable("userId") UUID userId,
             @RequestBody UserStatusUpdateRequest request
     ) {
         UserStatus updatedStatus = userStatusService.updateByUserId(userId, request);
