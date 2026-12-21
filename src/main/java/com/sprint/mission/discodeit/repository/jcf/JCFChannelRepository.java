@@ -2,44 +2,42 @@ package com.sprint.mission.discodeit.repository.jcf;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Repository
 @ConditionalOnProperty(prefix = "discodeit.repository", name = "type", havingValue = "jcf", matchIfMissing = true)
 public class JCFChannelRepository implements ChannelRepository {
+// --- Fields ---
     private final Map<UUID, Channel> data = new HashMap<>();
-    private static JCFChannelRepository instance;
 
-    private JCFChannelRepository() {
-    }
+// --- ChannelRepository Implementation ---
+    @Override
+    public Channel save(Channel channel) {
+        ValidationUtils.requireNonNull(channel, "channel");
 
-    public static JCFChannelRepository getInstance() {
-        return (instance == null) ? instance = new JCFChannelRepository() : instance;
+        data.put(channel.getId(), channel);
+        return channel;
     }
 
     @Override
-    public Channel save(Channel entity) {
-        Objects.requireNonNull(entity, "Channel은 null일 수 없음.");
+    public Optional<Channel> findById(UUID id) {
+        ValidationUtils.requireNonNull(id, "id");
 
-        data.put(entity.getId(), entity);
-        return entity;
-    }
-
-    @Override
-    public Channel findById(UUID id) {
-        return data.get(id);
+        return Optional.ofNullable(data.get(id));
     }
 
     @Override
     public List<Channel> findAllById(List<UUID> ids) {
+        ValidationUtils.requireNonNull(ids, "ids");
+
         return ids.stream()
-                .map(data::get)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+                .map(this::findById)
+                .flatMap(Optional::stream)
+                .toList();
     }
 
     @Override
@@ -48,7 +46,9 @@ public class JCFChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public boolean delete(UUID id) {
-        return data.remove(id) != null;
+    public void deleteById(UUID id) {
+        ValidationUtils.requireNonNull(id, "id");
+
+        data.remove(id);
     }
 }

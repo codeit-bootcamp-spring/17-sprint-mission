@@ -1,10 +1,10 @@
 package com.sprint.mission.discodeit.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import org.jspecify.annotations.Nullable;
 
 public record UserUpdateRequest(
-        @NotBlank String newUsername,
-        @NotBlank String newEmail,
-        @NotBlank String newPassword
+        @Nullable String newUsername,
+        @Nullable String newEmail,
+        @Nullable String newPassword
 ) {
 }

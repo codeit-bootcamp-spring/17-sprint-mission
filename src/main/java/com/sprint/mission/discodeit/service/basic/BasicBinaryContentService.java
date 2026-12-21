@@ -5,38 +5,40 @@ import com.sprint.mission.discodeit.dto.BinaryContentDto;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.service.BinaryContentService;
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class BasicBinaryContentService implements BinaryContentService {
+    // --- Fields ---
     private final BinaryContentRepository binaryContentRepository;
 
+    // --- BinaryContentService Implementation ---
     @Override
     public BinaryContentDto create(BinaryContentCreateRequest request) {
-        BinaryContent entity = new BinaryContent(
-                request.fileName(), request.contentType(), request.bytes(), Instant.now()
-        );
+        ValidationUtils.requireNonNull(request, "request");
 
-        return toDto(binaryContentRepository.save(entity));
+        BinaryContent binaryContent = new BinaryContent(request.fileName(), request.contentType(), request.bytes());
+        binaryContentRepository.save(binaryContent);
+        return toDto(binaryContent);
     }
 
     @Override
     public BinaryContentDto find(UUID id) {
-        BinaryContent binaryContent = binaryContentRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("유효하지 않은 id"));
+        BinaryContent binaryContent = binaryContentRepository.findById(id).orElseThrow();
+
         return toDto(binaryContent);
     }
 
     @Override
     public List<BinaryContentDto> findAllByIdIn(List<UUID> ids) {
         List<BinaryContent> binaryContents = binaryContentRepository.findAllByIdIn(ids);
+
         return binaryContents.stream().map(this::toDto).toList();
     }
 
@@ -45,6 +47,7 @@ public class BasicBinaryContentService implements BinaryContentService {
         binaryContentRepository.deleteById(id);
     }
 
+    // --- Private Methods ---
     private BinaryContentDto toDto(BinaryContent binaryContent) {
         return new BinaryContentDto(
                 binaryContent.getId(),

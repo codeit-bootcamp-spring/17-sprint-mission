@@ -1,6 +1,5 @@
 package com.sprint.mission.discodeit.dto;
 
-import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
@@ -18,6 +17,6 @@ public record MessageDto(
         @NotNull UUID authorId,
         @NotNull UUID channelId,
 
-        @Nullable List<UUID> attachmentIds
+        @NotNull List<@NotNull UUID> attachmentIds
 ) {
 }

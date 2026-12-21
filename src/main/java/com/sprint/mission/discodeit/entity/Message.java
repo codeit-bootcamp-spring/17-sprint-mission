@@ -1,11 +1,13 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.Getter;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Getter
@@ -19,26 +21,37 @@ public class Message  implements Serializable {
     private Instant updatedAt;
 
     private String content;
-    private UUID authorId;
-    private UUID channelId;
+    private final UUID authorId;
+    private final UUID channelId;
 
-    private List<UUID> attachmentIds;
+    private final List<UUID> attachmentIds;
 
-    public Message(String content, UUID authorId, UUID channelId, List<UUID> attachmentIds, Instant createdAt) {
+    public Message(String content, UUID authorId, UUID channelId, List<UUID> attachmentIds) {
+        ValidationUtils.requireNonEmpty(content, "content");
+        ValidationUtils.requireNonNull(authorId, "authorId");
+        ValidationUtils.requireNonNull(channelId, "channelId");
+        ValidationUtils.requireNonNull(attachmentIds, "attachmentIds");
+
         this.id = UUID.randomUUID();
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+
         this.content = content;
         this.authorId = authorId;
         this.channelId = channelId;
-        this.attachmentIds = attachmentIds;
-
-        this.createdAt = createdAt;
-        this.updatedAt = this.createdAt;
+        this.attachmentIds = List.copyOf(attachmentIds);
     }
 
-    public Message update(String content, Instant updatedAt) {
+    public boolean update(String content) {
+        ValidationUtils.requireNonEmpty(content, "content");
+
+        if(Objects.equals(this.content, content)) {
+            return false;
+        }
+        this.updatedAt = Instant.now();
+
         this.content = content;
-        this.updatedAt = updatedAt;
-        return this;
+        return true;
     }
 
     @Override

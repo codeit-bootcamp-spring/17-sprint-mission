@@ -1,11 +1,13 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.Getter;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 @Getter
@@ -18,23 +20,31 @@ public class UserStatus implements Serializable {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private UUID userId;
+    private final UUID userId;
     private Instant lastActiveAt;
 
-    public UserStatus(UUID userId, Instant lastActiveAt, Instant createdAt) {
+    public UserStatus(UUID userId, Instant lastActiveAt) {
+        ValidationUtils.requireNonNull(userId, "userId");
+        ValidationUtils.requireNonNull(lastActiveAt, "lastActiveAt");
+
         this.id = UUID.randomUUID();
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+
         this.userId = userId;
         this.lastActiveAt = lastActiveAt;
-        this.createdAt = createdAt;
-        this.updatedAt = this.createdAt;
     }
 
-    public void update(Instant lastActiveAt) {
-        if (lastActiveAt == null || lastActiveAt.equals(this.lastActiveAt))
-            return;
+    public boolean update(Instant lastActiveAt) {
+        ValidationUtils.requireNonNull(lastActiveAt, "lastActiveAt");
+
+        if (Objects.equals(this.lastActiveAt, lastActiveAt)) {
+            return false;
+        }
+        this.updatedAt = Instant.now();
 
         this.lastActiveAt = lastActiveAt;
-        this.updatedAt = Instant.now();
+        return true;
     }
 
     public boolean isOnline() {

@@ -1,10 +1,13 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.Getter;
+import org.jspecify.annotations.Nullable;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 @Getter
@@ -17,24 +20,34 @@ public class ReadStatus implements Serializable {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private UUID userId;
-    private UUID channelId;
+    private final UUID userId;
+    private final UUID channelId;
+
+    @Nullable
     private Instant lastReadAt;
 
-    public ReadStatus(UUID userId, UUID channelId, Instant lastReadAt, Instant createdAt) {
+    public ReadStatus(UUID userId, UUID channelId, @Nullable Instant lastReadAt) {
+        ValidationUtils.requireNonNull(userId, "userId");
+        ValidationUtils.requireNonNull(channelId, "channelId");
+
         this.id = UUID.randomUUID();
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+
         this.userId = userId;
         this.channelId = channelId;
         this.lastReadAt = lastReadAt;
-        this.createdAt = createdAt;
-        this.updatedAt = this.createdAt;
     }
 
-    public void update(Instant lastReadAt) {
-        if (lastReadAt == null || lastReadAt.equals(this.lastReadAt))
-            return;
+    public boolean update(Instant lastReadAt) {
+        ValidationUtils.requireNonNull(lastReadAt, "lastReadAt");
+
+        if (Objects.equals(this.lastReadAt, lastReadAt)) {
+            return false;
+        }
+        this.updatedAt = Instant.now();
 
         this.lastReadAt = lastReadAt;
-        this.updatedAt = Instant.now();
+        return true;
     }
 }

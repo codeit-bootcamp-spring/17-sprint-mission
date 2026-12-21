@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface UserStatusRepository {
 
-    UserStatus save(UserStatus entity);
+    UserStatus save(UserStatus userStatus);
     Optional<UserStatus> findById(UUID id);
     Optional<UserStatus> findByUserId(UUID id);
     List<UserStatus> findAll();
