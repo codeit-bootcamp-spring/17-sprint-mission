@@ -13,7 +13,7 @@ import java.util.NoSuchElementException;
 @Service
 @RequiredArgsConstructor
 public class BasicAuthService implements AuthService {
-    private final UserRepository userRepository;// 다른 서비스와 통신하지 않고 리포지토리만 불러옴
+    private final UserRepository userRepository;
 
     @Override
     public User login(LoginRequest request) {
