@@ -37,7 +37,6 @@ public class ChannelController {
         //비공개 채널은 이름을 저장하지 않음
     }
 
-    //채널 목록 조회는 특정 사용자가 볼 수 있는 채널만 돌려주므로 userId를 쿼리 파라미터로 받습니다
     // GET /api/channels
     @GetMapping
     public ResponseEntity<List<ChannelDto>> findAll(
@@ -46,7 +45,7 @@ public class ChannelController {
         return ResponseEntity.ok(channelService.findAllByUserId(userId));
     }
 
-
+    // PATCH /api/channels/{channelId}
     @PatchMapping(path = "/{channelId}")
     public ResponseEntity<ChannelDto> update(
             @PathVariable("channelId") UUID channelId,
@@ -54,6 +53,8 @@ public class ChannelController {
             ) {
         return ResponseEntity.ok(channelService.update(channelId, request));
     }
+
+    // DELETE /api/channels/{channelId}
     @DeleteMapping(path = "/{channelId}")
     public ResponseEntity<Void> delete(
             @PathVariable("channelId") UUID channelId
