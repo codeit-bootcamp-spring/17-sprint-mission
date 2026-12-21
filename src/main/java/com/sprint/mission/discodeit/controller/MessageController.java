@@ -17,12 +17,11 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/message")
+@RequestMapping("/api/messages")
 public class MessageController {
     private final MessageService messageService;
 
     @RequestMapping(
-            value = "/create",
             method = RequestMethod.POST,
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
@@ -36,12 +35,12 @@ public class MessageController {
     }
 
     @RequestMapping(
-            value = "/update",
-            method = RequestMethod.PUT,
+            value = "/{messageId}",
+            method = RequestMethod.PATCH,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
     public ResponseEntity<Message> update(
-            @RequestParam("messageId") UUID messageId,
+            @PathVariable("messageId") UUID messageId,
             @RequestBody MessageUpdateRequest request
     ) {
         Message updatedMessage = messageService.update(messageId, request);
@@ -49,18 +48,17 @@ public class MessageController {
     }
 
     @RequestMapping(
-            value = "/delete",
+            value = "/{messageId}",
             method = RequestMethod.DELETE
     )
     public ResponseEntity<Void> delete(
-            @RequestParam("messageId") UUID messageId
+            @PathVariable("messageId") UUID messageId
     ) {
         messageService.delete(messageId);
         return ResponseEntity.noContent().build();
     }
 
     @RequestMapping(
-            value = "/findAllByChannelId",
             method = RequestMethod.GET
     )
     public ResponseEntity<List<Message>> findAllByChannelId(@RequestParam("channelId") UUID channelId) {
