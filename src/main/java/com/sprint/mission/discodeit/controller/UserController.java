@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.UserApi;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
@@ -19,11 +20,12 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApi {
   private final UserService userService;
   private final UserStatusService userStatusService;
 
   @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Override
   public ResponseEntity<UserDto> create(
       @RequestPart("request") UserCreateRequest request,
       @RequestPart(value = "profile", required = false) MultipartFile profile) {
@@ -35,6 +37,7 @@ public class UserController {
   }
 
   @GetMapping
+  @Override
   public ResponseEntity<List<UserDto>> findAll() {
     List<UserDto> users = userService.findAll();
 
@@ -42,6 +45,7 @@ public class UserController {
   }
 
   @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Override
   public ResponseEntity<UserDto> update(
       @PathVariable("userId") UUID userId,
       @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
@@ -54,12 +58,14 @@ public class UserController {
   }
 
   @DeleteMapping(path = "/{userId}")
+  @Override
   public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
     userService.delete(userId);
     return ResponseEntity.noContent().build();
   }
 
   @PatchMapping(path = "/{userId}/userStatus")
+  @Override
   public ResponseEntity<UserStatus> updateUserStatusByUserId(
       @PathVariable("userId") UUID userId, @RequestBody UserStatusUpdateRequest request) {
     UserStatus updatedUserStatus = userStatusService.updateByUserId(userId, request);
