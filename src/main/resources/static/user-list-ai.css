@@ -1,0 +1,58 @@
+/* AI-created alternate page; supplied styles.css is intentionally untouched. */
+:root {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+    color: #24302c;
+    background: #f4f6f5;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button { font: inherit; }
+.page-shell { width: min(100% - 48px, 920px); margin: 0 auto; padding: 75px 0 56px; }
+.page-header { text-align: center; margin-bottom: 39px; }
+.eyebrow { display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 750; font-size: 11px; letter-spacing: 0.16em; color: #587b65; }
+.brand-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: #25764a; color: #fff; font-size: 12px; letter-spacing: 0; }
+h1 { margin: 18px 0 9px; font-size: clamp(32px, 4.5vw, 44px); font-weight: 820; letter-spacing: -0.055em; color: #1f2724; }
+.page-description { margin: 0; font-size: 14px; color: #7b8580; }
+.users-panel { background: white; border: 1px solid #e6ebe7; box-shadow: 0 13px 38px rgba(30, 45, 35, .055); border-radius: 18px; overflow: hidden; }
+.panel-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 23px 28px 6px; }
+.panel-heading { display: flex; align-items: center; gap: 10px; }
+h2 { margin: 0; font-size: 17px; font-weight: 780; letter-spacing: -0.025em; }
+.count { border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 750; background: #eaf5ee; color: #297447; }
+.refresh-button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; border: 1px solid #e0e8e2; border-radius: 10px; background: #fff; color: #496053; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.refresh-button:hover { background: #f2f8f4; }
+.refresh-button:focus-visible { outline: 3px solid #9cd4ad; outline-offset: 2px; }
+.refresh-button:disabled { opacity: .6; cursor: wait; }
+.helper-text { margin: 0; padding: 0 28px 15px; color: #929b95; font-size: 12px; }
+.user-row { display: flex; align-items: center; gap: 20px; min-height: 120px; padding: 21px 28px; border-top: 1px solid #eff2ef; }
+.avatar { position: relative; flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #e1f2e5, #d9e5ee); border: 2px solid #edf3ee; overflow: hidden; display: grid; place-items: center; }
+.avatar-fallback { display: grid; place-items: center; width: 100%; height: 100%; font-size: 24px; font-weight: 820; color: #4d8866; text-transform: uppercase; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.user-details { min-width: 0; flex: 1; }
+.user-name { margin: 0 0 6px; color: #222a26; font-size: 21px; font-weight: 790; line-height: 1.2; overflow-wrap: anywhere; }
+.user-email { margin: 0; color: #76817b; font-size: 14px; overflow-wrap: anywhere; }
+.status { display: inline-flex; gap: 7px; align-items: center; justify-content: center; padding: 8px 13px; min-width: 82px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.status::before { content: ''; width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
+.status.online { color: #228b43; background: #e6f6e9; }
+.status.offline { color: #76827b; background: #eff1ef; }
+.state-message { padding: 55px 22px; text-align: center; color: #78837d; font-size: 14px; }
+.loading-spinner { display: inline-block; vertical-align: -3px; width: 15px; height: 15px; margin-right: 10px; border: 2px solid #d5e8db; border-top-color: #27854d; border-radius: 50%; animation: spin .7s linear infinite; }
+.state-title { font-size: 16px; font-weight: 740; color: #344338; margin: 0 0 6px; }
+.state-details { margin: 0; font-size: 13px; line-height: 1.65; }
+.page-footer { padding: 27px 0; text-align: center; font-size: 12px; color: #a1aaa3; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+  .page-shell { width: min(100% - 28px, 920px); padding-top: 45px; }
+  .page-header { margin-bottom: 27px; }
+  .users-panel { border-radius: 14px; }
+  .panel-toolbar { padding: 20px 16px 7px; }
+  .helper-text { padding: 0 16px 13px; }
+  .user-row { gap: 12px; min-height: 100px; padding: 17px 16px; }
+  .avatar { flex-basis: 56px; width: 56px; height: 56px; }
+  .avatar-fallback { font-size: 20px; }
+  .user-name { font-size: 17px; }
+  .user-email { font-size: 12px; }
+  .status { padding: 7px 9px; min-width: 69px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
