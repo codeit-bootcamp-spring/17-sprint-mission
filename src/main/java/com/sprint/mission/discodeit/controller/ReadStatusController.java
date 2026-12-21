@@ -33,8 +33,8 @@ public class ReadStatusController {
         return ResponseEntity.ok(updateReadStatus);
     }
 
-    @GetMapping(path = "/{userId}")
-    public ResponseEntity<List<ReadStatusDto>> findAllByUserId(@PathVariable UUID userId){
+    @GetMapping
+    public ResponseEntity<List<ReadStatusDto>> findAllByUserId(@RequestParam UUID userId){
         List<ReadStatusDto> readStatusDtosList = readStatusService.findAllByUserId(userId);
         return ResponseEntity.ok(readStatusDtosList);
     }

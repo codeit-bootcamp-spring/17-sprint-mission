@@ -51,8 +51,8 @@ public class ChannelController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping(path = "/{userId}")
-    public ResponseEntity<List<ChannelDto>> findAllByUserId(@PathVariable UUID userId) {
+    @GetMapping
+    public ResponseEntity<List<ChannelDto>> findAllByUserId(@RequestParam UUID userId) {
         List<ChannelDto> channelListByUserId = channelService.findAllByUserId(userId);
 
         return ResponseEntity.ok(channelListByUserId);

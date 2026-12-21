@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.AuthService;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
+import com.sprint.mission.discodeit.util.BinaryRequestHelper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -26,12 +27,13 @@ public class UserController {
 
     private final UserService userService;
     private final UserStatusService userStatusService;
+    private final BinaryRequestHelper binaryRequestHelper;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> create(@RequestPart("userCreateRequest") UserCreateRequest request,
                                        @RequestPart(value = "profile", required = false)MultipartFile profile){
         Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
-                .flatMap(this::resolveProfileRequest);
+                .flatMap(binaryRequestHelper::toBinaryRequest);
 
         UserDto createUser = userService.create(request, profileRequest);
 
@@ -39,15 +41,13 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createUser);
     }
 
-    @PatchMapping(path = "/{userId}",
-    consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
+    @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> update(
             @PathVariable UUID userId,
             @RequestPart("userUpdateRequest") UserUpdateRequest request,
             @RequestPart(value = "profile", required = false)MultipartFile profile){
 
-        Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile).flatMap(this::resolveProfileRequest);
+        Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile).flatMap(binaryRequestHelper::toBinaryRequest);
 
         UserDto updateUser = userService.update(userId, request, profileRequest);
 
@@ -80,25 +80,6 @@ public class UserController {
         UserStatusDto updateUserStatus = userStatusService.updateByUserId(userId, request);
 
         return ResponseEntity.ok(updateUserStatus);
-    }
-
-
-    private Optional<BinaryContentCreateRequest> resolveProfileRequest(MultipartFile file){
-
-        if (file.isEmpty()){
-            return Optional.empty();
-        }
-
-        try {
-            return Optional.of(new BinaryContentCreateRequest(
-                    file.getOriginalFilename(),
-                    file.getContentType(),
-                    file.getBytes()
-            ));
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
 }

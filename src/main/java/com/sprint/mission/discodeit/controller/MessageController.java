@@ -2,12 +2,11 @@ package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.MessageService;
-import com.sprint.mission.discodeit.service.ReadStatusService;
+import com.sprint.mission.discodeit.util.BinaryRequestHelper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,6 +20,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class MessageController {
     private final MessageService messageService;
+    private final BinaryRequestHelper binaryRequestHelper;
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -31,7 +31,7 @@ public class MessageController {
         List<BinaryContentCreateRequest> attachmentRequest = Optional.ofNullable(attachments)
                 .orElse(List.of())
                 .stream()
-                .map(this::toBinaryRequest)
+                .map(binaryRequestHelper::toBinaryRequest)
                 .flatMap(Optional::stream)
                 .toList();
 
@@ -42,7 +42,7 @@ public class MessageController {
 
     @PatchMapping(path = "/{messageId}")
     public ResponseEntity<MessageDto> update(@PathVariable UUID messageId,
-                             MessageUpdateRequest request){
+                              @RequestBody MessageUpdateRequest request){
 
         MessageDto updateMessage = messageService.update(messageId, request);
 
@@ -56,28 +56,11 @@ public class MessageController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping(path = "/{channelId}")
-    public ResponseEntity<List<MessageDto>> findByChannel(@PathVariable UUID channelId){
+    @GetMapping
+    public ResponseEntity<List<MessageDto>> findByChannel(@RequestParam UUID channelId){
         List<MessageDto> messageList = messageService.findByChannel(channelId);
 
         return ResponseEntity.ok(messageList);
     }
 
-
-    private Optional<BinaryContentCreateRequest> toBinaryRequest(MultipartFile file){
-            if (file.isEmpty())
-                return Optional.empty();
-
-        try {
-            return Optional.of(new BinaryContentCreateRequest(
-                    file.getOriginalFilename(),
-                    file.getContentType(),
-                    file.getBytes()
-            ));
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-    }
 }

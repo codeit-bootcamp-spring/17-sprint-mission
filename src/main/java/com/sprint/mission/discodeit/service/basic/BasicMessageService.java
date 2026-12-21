@@ -29,7 +29,7 @@ public class BasicMessageService implements MessageService {
 
 
     private MessageDto toDto(Message message){
-        return new MessageDto(message.getId(), message.getCreatedAt(), message.getUpdatedAt(),
+        return new MessageDto(message.getId(), message.getText(),message.getCreatedAt(), message.getUpdatedAt(),
                 message.getUserId(), message.getChannelId(), message.getAttachmentIds());
     }
 
