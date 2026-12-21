@@ -17,18 +17,14 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/message")
+@RestController
+@RequestMapping("/api/messages")
 @RequiredArgsConstructor
 public class MessageController {
 
   private final MessageService messageService;
 
-  @RequestMapping(
-      path = "/create",
-      method = RequestMethod.POST,
-      consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
   public ResponseEntity<MessageDto> create(
       @RequestPart("request") MessageCreateRequest request,
       @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
@@ -39,19 +35,16 @@ public class MessageController {
     return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
   }
 
-  @RequestMapping(path = "/findAllByChannelId", method = RequestMethod.GET)
+  @GetMapping(path = "/{channelId}")
   public ResponseEntity<List<MessageDto>> findAllByChannelId(
-      @RequestParam("channelId") UUID channelId) {
+      @PathVariable("channelId") UUID channelId) {
     List<MessageDto> messages = messageService.findAllByChannelId(channelId);
     return ResponseEntity.ok(messages);
   }
 
-  @RequestMapping(
-      path = "/update",
-      method = RequestMethod.PUT,
-      consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @PatchMapping(path = "/{messageId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
   public ResponseEntity<MessageDto> update(
-      @RequestParam("messageId") UUID messageId,
+      @PathVariable("messageId") UUID messageId,
       @RequestPart("request") MessageUpdateRequest request,
       @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
     // 첨부 파일 수정
@@ -61,8 +54,8 @@ public class MessageController {
     return ResponseEntity.ok(updatedMessage);
   }
 
-  @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
-  public ResponseEntity<Void> delete(@RequestParam("messageId") UUID messageId) {
+  @DeleteMapping(path = "/{messageId}")
+  public ResponseEntity<Void> delete(@PathVariable("messageId") UUID messageId) {
     messageService.delete(messageId);
     return ResponseEntity.noContent().build();
   }

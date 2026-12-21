@@ -14,22 +14,21 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/channel")
+@RestController
+@RequestMapping("/api/channels")
 @RequiredArgsConstructor
 public class ChannelController {
 
   private final ChannelService channelService;
 
-  @RequestMapping(path = "/createPublic", method = RequestMethod.POST)
+  @PostMapping(path = "/public")
   public ResponseEntity<ChannelDto> createPublic(@RequestBody PublicChannelCreateRequest request) {
 
     ChannelDto createdChannel = channelService.create(request);
     return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
   }
 
-  @RequestMapping(path = "/createPrivate", method = RequestMethod.POST)
+  @PostMapping(path = "/private")
   public ResponseEntity<ChannelDto> createPrivate(
       @RequestBody PrivateChannelCreateRequest request) {
 
@@ -37,21 +36,21 @@ public class ChannelController {
     return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
   }
 
-  @RequestMapping(path = "/findAll", method = RequestMethod.GET)
-  public ResponseEntity<List<ChannelDto>> findAllByUserId(@RequestParam UUID userId) {
+  @GetMapping(path = "/{userId}")
+  public ResponseEntity<List<ChannelDto>> findAllByUserId(@PathVariable UUID userId) {
     List<ChannelDto> channels = channelService.findAllByUserId(userId);
     return ResponseEntity.ok(channels);
   }
 
-  @RequestMapping(path = "/update", method = RequestMethod.PUT)
+  @PatchMapping(path = "/{channelId}")
   public ResponseEntity<ChannelDto> updatePublic(
-      @RequestParam UUID channelId, @RequestBody PublicChannelUpdateRequest request) {
+      @PathVariable UUID channelId, @RequestBody PublicChannelUpdateRequest request) {
     ChannelDto channel = channelService.update(channelId, request);
     return ResponseEntity.ok(channel);
   }
 
-  @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
-  public ResponseEntity<Void> delete(@RequestParam UUID channelId) {
+  @DeleteMapping(path = "/{channelId}")
+  public ResponseEntity<Void> delete(@PathVariable UUID channelId) {
     channelService.delete(channelId);
     return ResponseEntity.noContent().build();
   }

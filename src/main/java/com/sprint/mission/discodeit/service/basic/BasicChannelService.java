@@ -116,13 +116,13 @@ public class BasicChannelService implements ChannelService {
   }
 
   public ChannelDto toDto(Channel channel) {
-
+    System.out.println("1. toDto 시작");
     Instant lastMessageAt =
         messageRepository.findAllByChannelId(channel.getId()).stream()
             .map(Message::getCreatedAt)
             .max(Comparator.naturalOrder())
             .orElse(null);
-
+    System.out.println("2. 메시지 조회 완료");
     // 비공개 채널이라면 해당 채널의 ReadStatus 를 가진 사람이 곧 사용자임
     List<UUID> participantIds =
         channel.getChannelType() == ChannelType.PRIVATE
@@ -130,6 +130,7 @@ public class BasicChannelService implements ChannelService {
                 .map(ReadStatus::getUserId)
                 .toList()
             : List.of();
+    System.out.println("3. 참여자 조회 완료");
     return new ChannelDto(
         channel.getId(),
         channel.getChannelType(),

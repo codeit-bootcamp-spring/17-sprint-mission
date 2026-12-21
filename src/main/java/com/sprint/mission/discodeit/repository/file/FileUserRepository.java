@@ -37,13 +37,16 @@ public class FileUserRepository implements UserRepository {
     ReentrantLock lock = fileLockProvider.getLock(filePath);
     lock.lock();
     // 파일 존재 여부 확인 중 상태가 바뀔 수 있기에 검사 전 잠금을 획득함
-    if (!Files.exists(filePath)) {
-      return new HashMap<>();
-    }
-    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
-      return (Map<UUID, User>) in.readObject();
-    } catch (IOException | ClassNotFoundException e) {
-      throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+    try {
+      if (!Files.exists(filePath)) {
+        return new HashMap<>();
+      }
+
+      try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
+        return (Map<UUID, User>) in.readObject();
+      } catch (IOException | ClassNotFoundException e) {
+        throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+      }
     } finally {
       lock.unlock();
     }

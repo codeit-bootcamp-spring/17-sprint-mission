@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.repository.file;
 
+import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
@@ -39,13 +40,16 @@ public class FileReadStatusRepository implements ReadStatusRepository {
     ReentrantLock lock = fileLockProvider.getLock(filePath);
     lock.lock();
 
-    if (!Files.exists(filePath)) {
-      return new HashMap<>();
-    }
-    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
-      return (Map<UUID, ReadStatus>) in.readObject();
-    } catch (IOException | ClassNotFoundException e) {
-      throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+    try {
+      if (!Files.exists(filePath)) {
+        return new HashMap<>();
+      }
+
+      try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
+        return (Map<UUID, ReadStatus>) in.readObject();
+      } catch (IOException | ClassNotFoundException e) {
+        throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+      }
     } finally {
       lock.unlock();
     }

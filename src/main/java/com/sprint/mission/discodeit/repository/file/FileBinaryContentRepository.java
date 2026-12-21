@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.BinaryContent;
+import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -38,13 +39,16 @@ public class FileBinaryContentRepository implements BinaryContentRepository {
     ReentrantLock lock = fileLockProvider.getLock(filePath);
     lock.lock();
 
-    if (!Files.exists(filePath)) {
-      return new HashMap<>();
-    }
-    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
-      return (Map<UUID, BinaryContent>) in.readObject();
-    } catch (IOException | ClassNotFoundException e) {
-      throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+    try {
+      if (!Files.exists(filePath)) {
+        return new HashMap<>();
+      }
+
+      try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filePath.toFile()))) {
+        return (Map<UUID, BinaryContent>) in.readObject();
+      } catch (IOException | ClassNotFoundException e) {
+        throw new RuntimeException("파일을 읽지 못했습니다: " + filePath, e);
+      }
     } finally {
       lock.unlock();
     }

@@ -7,37 +7,35 @@ import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/readStatus")
+@RestController
+@RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
 public class ReadStatusController {
 
   private final ReadStatusService readStatusService;
 
-  @RequestMapping(path = "/create", method = RequestMethod.POST)
+  @PostMapping
   public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request) {
 
     ReadStatus createdReadStatus = readStatusService.create(request);
     return ResponseEntity.status(HttpStatus.CREATED).body(createdReadStatus);
   }
 
-  @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
-  public ResponseEntity<List<ReadStatus>> findAllByUserId(@RequestParam("userId") UUID userId) {
+  @GetMapping(path = "/{userId}")
+  public ResponseEntity<List<ReadStatus>> findAllByUserId(@PathVariable("userId") UUID userId) {
 
     List<ReadStatus> statuses = readStatusService.findAllByUserId(userId);
     return ResponseEntity.ok(statuses);
   }
 
-  @RequestMapping(path = "/update", method = RequestMethod.PUT)
+  @PatchMapping(path = "/{readStatusId}")
   public ResponseEntity<ReadStatus> update(
-      @RequestParam("readStatusId") UUID readStatusId,
+      @PathVariable("readStatusId") UUID readStatusId,
       @RequestBody ReadStatusUpdateRequest request) {
 
     ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
