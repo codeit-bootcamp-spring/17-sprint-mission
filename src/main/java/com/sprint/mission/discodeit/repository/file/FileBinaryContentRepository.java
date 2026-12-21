@@ -30,7 +30,7 @@ public class FileBinaryContentRepository implements BinaryContentRepository {
 
     @Override
     public Optional<BinaryContent> findById(UUID id){
-        if (repository.isExists(id))
+        if (!repository.isExists(id))
             return Optional.empty();
 
         return Optional.ofNullable(repository.findById(id));

@@ -13,13 +13,15 @@ public class BinaryContent implements Serializable {
     private UUID userId;
     private UUID meesageId;
     private final String fileName;
+    private final String contentType;
     private byte[] bytes;
     private final Instant createdAt;
 
 
-    public BinaryContent(String fileName, byte[] bytes){
+    public BinaryContent(String fileName,String contentType, byte[] bytes){
         this.id = UUID.randomUUID();
         this.fileName = fileName;
+        this.contentType = contentType;
         this.bytes = bytes;
 
         this.createdAt = Instant.now();

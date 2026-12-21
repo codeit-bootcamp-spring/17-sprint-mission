@@ -34,7 +34,7 @@ public class FileReadStatusRepository implements ReadStatusRepository {
 
     @Override
     public Optional<ReadStatus> findById(UUID id){
-        if (repository.isExists(id))
+        if (!repository.isExists(id))
             return Optional.empty();
 
         return Optional.ofNullable(repository.findById(id));

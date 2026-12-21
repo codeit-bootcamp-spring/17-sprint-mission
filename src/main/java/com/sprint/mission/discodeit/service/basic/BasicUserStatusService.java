@@ -32,11 +32,12 @@ public class BasicUserStatusService implements UserStatusService {
     }
 
     private UserStatusDto toDto(UserStatus userStatus){
-        return new UserStatusDto(userStatus.getId(), userStatus.getCreatedAt(), userStatus.getUpdatedAt(), userStatus.getUserId());
+        return new UserStatusDto(userStatus.getId(), userStatus.getCreatedAt(), userStatus.getUpdatedAt(), userStatus.getUserId(),
+                userStatus.getLastActiveAt(), userStatus.isOnline());
     }
 
     private UserStatus findUserStatus(UUID id) {
-        return userStatusRepository.findById(id)
+        return userStatusRepository.findByUserId(id)
                 .orElseThrow(() -> new NoSuchElementException("유저 정보를 찾지 못했습니다." + id));
     }
 

@@ -18,7 +18,7 @@ public class BasicBinaryContentService implements BinaryContentService {
 
 
     private BinaryContentDto toDto(BinaryContent binaryContent){
-        return new BinaryContentDto(binaryContent.getFileName(), binaryContent.getBytes(), binaryContent.getCreatedAt());
+        return new BinaryContentDto(binaryContent.getFileName(), binaryContent.getContentType(), binaryContent.getBytes(), binaryContent.getCreatedAt());
     }
 
     private BinaryContent findBinaryContent(UUID id){
@@ -30,6 +30,7 @@ public class BasicBinaryContentService implements BinaryContentService {
     public BinaryContentDto create(BinaryContentCreateRequest request){
         BinaryContent binaryContent = new BinaryContent(
                 request.filename(),
+                request.contentType(),
                 request.bytes());
 
         binaryContentRepository.save(binaryContent);
@@ -43,9 +44,9 @@ public class BasicBinaryContentService implements BinaryContentService {
     }
 
     @Override
-    public List<BinaryContentDto> findAllByIdIn(UUID id){
+    public List<BinaryContentDto> findAllByIdIn(List<UUID> ids){
         return binaryContentRepository.findAll().stream()
-                .filter(b -> b.getUserId().equals(id))
+                .filter(b -> ids.contains(b.getId()))
                 .map(this::toDto)
                 .toList();
     }
