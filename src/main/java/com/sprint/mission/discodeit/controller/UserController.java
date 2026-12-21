@@ -28,7 +28,6 @@ public class UserController {
     private final UserStatusService userStatusService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UserDto> create(@RequestPart("userCreateRequest") UserCreateRequest request,
                                        @RequestPart(value = "profile", required = false)MultipartFile profile){
         Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
