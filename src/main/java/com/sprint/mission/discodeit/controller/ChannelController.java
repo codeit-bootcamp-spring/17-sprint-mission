@@ -20,44 +20,39 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ChannelController {
 
-    private final ChannelService channelService;
+  private final ChannelService channelService;
 
-    @RequestMapping (path="/createPublic", method = RequestMethod.POST)
-    public ResponseEntity<ChannelDto> createPublic(
-            @RequestBody PublicChannelCreateRequest request){
+  @RequestMapping(path = "/createPublic", method = RequestMethod.POST)
+  public ResponseEntity<ChannelDto> createPublic(@RequestBody PublicChannelCreateRequest request) {
 
-        ChannelDto createdChannel = channelService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
-    }
+    ChannelDto createdChannel = channelService.create(request);
+    return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
+  }
 
-    @RequestMapping (path="/createPrivate", method = RequestMethod.POST)
-    public ResponseEntity<ChannelDto> createPrivate(
-            @RequestBody PrivateChannelCreateRequest request){
+  @RequestMapping(path = "/createPrivate", method = RequestMethod.POST)
+  public ResponseEntity<ChannelDto> createPrivate(
+      @RequestBody PrivateChannelCreateRequest request) {
 
-        ChannelDto createdChannel = channelService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
-    }
+    ChannelDto createdChannel = channelService.create(request);
+    return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
+  }
 
-    @RequestMapping(path="/findAll", method=RequestMethod.GET)
-    public ResponseEntity<List<ChannelDto>> findAllByUserId(@RequestParam UUID userId){
-        List<ChannelDto>  channels = channelService.findAllByUserId(userId);
-        return ResponseEntity.ok(channels);
-    }
+  @RequestMapping(path = "/findAll", method = RequestMethod.GET)
+  public ResponseEntity<List<ChannelDto>> findAllByUserId(@RequestParam UUID userId) {
+    List<ChannelDto> channels = channelService.findAllByUserId(userId);
+    return ResponseEntity.ok(channels);
+  }
 
-    @RequestMapping(path="/update", method = RequestMethod.PUT)
-    public ResponseEntity<ChannelDto> updatePublic(
-            @RequestParam UUID channelId, @RequestBody PublicChannelUpdateRequest request
-            ){
-        ChannelDto channel = channelService.update(channelId, request);
-        return ResponseEntity.ok(channel);
-    }
+  @RequestMapping(path = "/update", method = RequestMethod.PUT)
+  public ResponseEntity<ChannelDto> updatePublic(
+      @RequestParam UUID channelId, @RequestBody PublicChannelUpdateRequest request) {
+    ChannelDto channel = channelService.update(channelId, request);
+    return ResponseEntity.ok(channel);
+  }
 
-    @RequestMapping(path="/delete", method = RequestMethod.DELETE)
-    public ResponseEntity<Void> delete(@RequestParam UUID channelId){
-        channelService.delete(channelId);
-        return ResponseEntity.noContent().build();
-
-    }
-
-
+  @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
+  public ResponseEntity<Void> delete(@RequestParam UUID channelId) {
+    channelService.delete(channelId);
+    return ResponseEntity.noContent().build();
+  }
 }

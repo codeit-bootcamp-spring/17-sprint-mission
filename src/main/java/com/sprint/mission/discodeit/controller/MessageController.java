@@ -23,43 +23,47 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class MessageController {
 
-    private final MessageService messageService;
+  private final MessageService messageService;
 
-    @RequestMapping(path="/create", method = RequestMethod.POST,
-    consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<MessageDto> create(
-            @RequestPart ("request") MessageCreateRequest request,
-            @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments){
+  @RequestMapping(
+      path = "/create",
+      method = RequestMethod.POST,
+      consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  public ResponseEntity<MessageDto> create(
+      @RequestPart("request") MessageCreateRequest request,
+      @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
 
-        List<BinaryContentCreateRequest> attachmentRequests =
-                BinaryContentRequestConverter.toRequests(attachments);
-        MessageDto createdMessage = messageService.create(request, attachmentRequests);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
-    }
+    List<BinaryContentCreateRequest> attachmentRequests =
+        BinaryContentRequestConverter.toRequests(attachments);
+    MessageDto createdMessage = messageService.create(request, attachmentRequests);
+    return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
+  }
 
-    @RequestMapping(path="/findAllByChannelId", method = RequestMethod.GET)
-    public ResponseEntity<List<MessageDto>> findAllByChannelId(@RequestParam("channelId") UUID channelId){
-        List<MessageDto> messages = messageService.findAllByChannelId(channelId);
-        return ResponseEntity.ok(messages);
-    }
+  @RequestMapping(path = "/findAllByChannelId", method = RequestMethod.GET)
+  public ResponseEntity<List<MessageDto>> findAllByChannelId(
+      @RequestParam("channelId") UUID channelId) {
+    List<MessageDto> messages = messageService.findAllByChannelId(channelId);
+    return ResponseEntity.ok(messages);
+  }
 
-    @RequestMapping(path="/update", method = RequestMethod.PUT,
-    consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<MessageDto> update(@RequestParam("messageId") UUID messageId,
-                                             @RequestPart("request") MessageUpdateRequest request,
-                                             @RequestPart(value="attachments", required = false) List<MultipartFile> attachments){
-        // 첨부 파일 수정
-        List<BinaryContentCreateRequest> attachmentRequests =
-                BinaryContentRequestConverter.toRequests(attachments);
-        MessageDto updatedMessage = messageService.update(messageId, request, attachmentRequests);
-        return ResponseEntity.ok(updatedMessage);
-    }
+  @RequestMapping(
+      path = "/update",
+      method = RequestMethod.PUT,
+      consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  public ResponseEntity<MessageDto> update(
+      @RequestParam("messageId") UUID messageId,
+      @RequestPart("request") MessageUpdateRequest request,
+      @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
+    // 첨부 파일 수정
+    List<BinaryContentCreateRequest> attachmentRequests =
+        BinaryContentRequestConverter.toRequests(attachments);
+    MessageDto updatedMessage = messageService.update(messageId, request, attachmentRequests);
+    return ResponseEntity.ok(updatedMessage);
+  }
 
-    @RequestMapping(path="/delete", method = RequestMethod.DELETE)
-    public ResponseEntity<Void> delete(@RequestParam("messageId") UUID messageId){
-        messageService.delete(messageId);
-        return ResponseEntity.noContent().build();
-    }
-
-
+  @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
+  public ResponseEntity<Void> delete(@RequestParam("messageId") UUID messageId) {
+    messageService.delete(messageId);
+    return ResponseEntity.noContent().build();
+  }
 }

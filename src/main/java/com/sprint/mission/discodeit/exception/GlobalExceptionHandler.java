@@ -12,15 +12,15 @@ import java.util.NoSuchElementException;
 @ResponseBody
 public class GlobalExceptionHandler {
 
-    // 찾는 대상이 없을 때 Service가 던지는 예외
-    @ExceptionHandler(NoSuchElementException.class)
-    public ResponseEntity<String> handleNotFound(NoSuchElementException e){
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-    }
+  // 찾는 대상이 없을 때 Service가 던지는 예외
+  @ExceptionHandler(NoSuchElementException.class)
+  public ResponseEntity<String> handleNotFound(NoSuchElementException e) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+  }
 
-    // 중복처럼 요청 값이 규칙에 어긋날 때 Service가 던지는 예외
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleBadRequest(IllegalArgumentException e){
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-    }
+  // 중복처럼 요청 값이 규칙에 어긋날 때 Service가 던지는 예외
+  @ExceptionHandler(IllegalArgumentException.class)
+  public ResponseEntity<String> handleBadRequest(IllegalArgumentException e) {
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+  }
 }

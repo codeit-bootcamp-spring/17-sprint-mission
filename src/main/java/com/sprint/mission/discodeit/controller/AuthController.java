@@ -18,13 +18,11 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthService authService;
+  private final AuthService authService;
 
-    @RequestMapping(path="/login", method = RequestMethod.POST)
-    public ResponseEntity<UserDto> login(@RequestBody LoginRequest request){
-        UserDto user = authService.login(request);
-        return ResponseEntity.ok(user);
-    }
-
-
+  @RequestMapping(path = "/login", method = RequestMethod.POST)
+  public ResponseEntity<UserDto> login(@RequestBody LoginRequest request) {
+    UserDto user = authService.login(request);
+    return ResponseEntity.ok(user);
+  }
 }

@@ -7,37 +7,38 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
-@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "jcf", matchIfMissing = true)
+@ConditionalOnProperty(
+    name = "discodeit.repository.type",
+    havingValue = "jcf",
+    matchIfMissing = true)
 @Repository
 public class JCFChannelRepository implements ChannelRepository {
 
-    private final Map<UUID, Channel> data = new HashMap<>();
+  private final Map<UUID, Channel> data = new HashMap<>();
 
-    @Override
-    public Channel save(Channel channel) {
-        data.put(channel.getId(), channel);
-        return channel;
-    }
+  @Override
+  public Channel save(Channel channel) {
+    data.put(channel.getId(), channel);
+    return channel;
+  }
 
-    @Override
-    public boolean existsById(UUID channelId) {
-        return data.containsKey(channelId);
-    }
+  @Override
+  public boolean existsById(UUID channelId) {
+    return data.containsKey(channelId);
+  }
 
-    @Override
-    public Optional<Channel> findById(UUID channelId) {
-        return Optional.ofNullable(data.get(channelId));
-    }
+  @Override
+  public Optional<Channel> findById(UUID channelId) {
+    return Optional.ofNullable(data.get(channelId));
+  }
 
-    @Override
-    public List<Channel> findAll() {
-        return new ArrayList<>(data.values());
-    }
+  @Override
+  public List<Channel> findAll() {
+    return new ArrayList<>(data.values());
+  }
 
-
-
-    @Override
-    public Channel deleteById(UUID channelId) {
-        return data.remove(channelId);
-    }
+  @Override
+  public Channel deleteById(UUID channelId) {
+    return data.remove(channelId);
+  }
 }

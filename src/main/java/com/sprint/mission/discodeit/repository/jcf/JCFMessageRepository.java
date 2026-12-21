@@ -10,51 +10,51 @@ import org.springframework.stereotype.Repository;
 import java.nio.file.Path;
 import java.util.*;
 
-@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "jcf", matchIfMissing = true)
+@ConditionalOnProperty(
+    name = "discodeit.repository.type",
+    havingValue = "jcf",
+    matchIfMissing = true)
 @Repository
 public class JCFMessageRepository implements MessageRepository {
 
-    private final Map<UUID, Message> data = new HashMap<>();
+  private final Map<UUID, Message> data = new HashMap<>();
 
-    @Override
-    public Message save(Message message) {
-        data.put(message.getId(), message);
-        return message;
+  @Override
+  public Message save(Message message) {
+    data.put(message.getId(), message);
+    return message;
+  }
+
+  @Override
+  public boolean existsById(UUID messageId) {
+    return data.containsKey(messageId);
+  }
+
+  @Override
+  public Optional<Message> findById(UUID messageId) {
+    return Optional.ofNullable(data.get(messageId));
+  }
+
+  @Override
+  public List<Message> findAll() {
+    return new ArrayList<>(data.values());
+  }
+
+  @Override
+  public Message deleteById(UUID messageId) {
+    return data.remove(messageId);
+  }
+
+  @Override
+  public List<Message> findAllByChannelId(UUID channelId) {
+    return findAll().stream().filter(message -> message.getChannelId().equals(channelId)).toList();
+  }
+
+  @Override
+  public void deleteAllByChannelId(UUID channelId) {
+    List<Message> messages = findAllByChannelId(channelId);
+    for (Message message : messages) {
+      deleteById(message.getId());
     }
-
-    @Override
-    public boolean existsById(UUID messageId) {
-        return data.containsKey(messageId);
-    }
-
-    @Override
-    public Optional<Message> findById(UUID messageId) {
-        return Optional.ofNullable(data.get(messageId));
-    }
-
-    @Override
-    public List<Message> findAll() {
-        return new ArrayList<>(data.values());
-    }
-
-
-    @Override
-    public Message deleteById(UUID messageId) {
-        return data.remove(messageId);
-    }
-
-    @Override
-    public List<Message> findAllByChannelId(UUID channelId) {
-        return findAll().stream()
-                .filter(message -> message.getChannelId().equals(channelId))
-                .toList();
-    }
-
-    @Override
-    public void deleteAllByChannelId(UUID channelId) {
-        List<Message> messages = findAllByChannelId(channelId);
-        for (Message message : messages){
-            deleteById(message.getId());
-        }
-    }
+  }
 }

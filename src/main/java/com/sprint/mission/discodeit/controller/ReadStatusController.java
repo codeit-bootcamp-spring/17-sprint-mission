@@ -19,27 +19,28 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ReadStatusController {
 
-    private final ReadStatusService readStatusService;
+  private final ReadStatusService readStatusService;
 
-    @RequestMapping(path="/create", method = RequestMethod.POST)
-    public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request){
+  @RequestMapping(path = "/create", method = RequestMethod.POST)
+  public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request) {
 
-        ReadStatus createdReadStatus = readStatusService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdReadStatus);
-    }
+    ReadStatus createdReadStatus = readStatusService.create(request);
+    return ResponseEntity.status(HttpStatus.CREATED).body(createdReadStatus);
+  }
 
-    @RequestMapping(path="/findAllByUserId", method = RequestMethod.GET)
-    public ResponseEntity<List<ReadStatus>> findAllByUserId(@RequestParam("userId") UUID userId){
+  @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
+  public ResponseEntity<List<ReadStatus>> findAllByUserId(@RequestParam("userId") UUID userId) {
 
-        List<ReadStatus> statuses = readStatusService.findAllByUserId(userId);
-        return ResponseEntity.ok(statuses);
-    }
+    List<ReadStatus> statuses = readStatusService.findAllByUserId(userId);
+    return ResponseEntity.ok(statuses);
+  }
 
-    @RequestMapping(path="/update", method = RequestMethod.PUT)
-    public ResponseEntity<ReadStatus> update(@RequestParam("readStatusId") UUID readStatusId,
-                                             @RequestBody ReadStatusUpdateRequest request){
+  @RequestMapping(path = "/update", method = RequestMethod.PUT)
+  public ResponseEntity<ReadStatus> update(
+      @RequestParam("readStatusId") UUID readStatusId,
+      @RequestBody ReadStatusUpdateRequest request) {
 
-        ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
-        return ResponseEntity.ok(updatedReadStatus);
-    }
+    ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
+    return ResponseEntity.ok(updatedReadStatus);
+  }
 }

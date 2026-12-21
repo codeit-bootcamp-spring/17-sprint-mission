@@ -1,4 +1,3 @@
 package com.sprint.mission.discodeit.dto;
 
-public record PublicChannelCreateRequest(String channelName, String desc) {
-}
+public record PublicChannelCreateRequest(String channelName, String desc) {}

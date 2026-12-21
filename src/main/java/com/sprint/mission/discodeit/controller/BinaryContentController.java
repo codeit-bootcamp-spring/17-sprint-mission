@@ -20,19 +20,17 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class BinaryContentController {
 
-    private final BinaryContentService binaryContentService;
+  private final BinaryContentService binaryContentService;
 
-    @RequestMapping(path="/find",method = RequestMethod.GET)
-    public ResponseEntity<BinaryContent> find(@RequestParam("binaryContentId") UUID binaryContentId){
+  @RequestMapping(path = "/find", method = RequestMethod.GET)
+  public ResponseEntity<BinaryContent> find(@RequestParam("binaryContentId") UUID binaryContentId) {
 
-        return ResponseEntity.ok(binaryContentService.find(binaryContentId));
-    }
+    return ResponseEntity.ok(binaryContentService.find(binaryContentId));
+  }
 
-    @RequestMapping(path="/findAllByIdIn",method = RequestMethod.GET)
-    public ResponseEntity<List<BinaryContent>> findAllByIdIn(
-            @RequestParam("binaryContentIds") List<UUID> binaryContentIds){
-        return ResponseEntity.ok(binaryContentService.findAllIdIn(binaryContentIds));
-    }
-
-
+  @RequestMapping(path = "/findAllByIdIn", method = RequestMethod.GET)
+  public ResponseEntity<List<BinaryContent>> findAllByIdIn(
+      @RequestParam("binaryContentIds") List<UUID> binaryContentIds) {
+    return ResponseEntity.ok(binaryContentService.findAllIdIn(binaryContentIds));
+  }
 }
