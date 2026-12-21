@@ -6,6 +6,7 @@ import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,17 +16,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Controller
+@RestController
 @RequestMapping("/api/messages")
 @RequiredArgsConstructor
 public class MessageController {
     private final MessageService messageService;
 
 
-    @RequestMapping(method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @ResponseStatus(HttpStatus.CREATED)
-    @ResponseBody
-    public MessageDto create(
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<MessageDto> create(
             @RequestPart("messageCreateRequest")MessageCreateRequest request,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments
             ) {
@@ -36,27 +35,32 @@ public class MessageController {
                 .flatMap(Optional::stream)
                 .toList();
 
-        return messageService.create(request, attachmentRequest);
+        MessageDto createMessage = messageService.create(request, attachmentRequest);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(createMessage);
     }
 
-    @RequestMapping(path = "/{messageId}" , method =  RequestMethod.PUT)
-    @ResponseBody
-    public MessageDto update(@PathVariable UUID messageId,
+    @PatchMapping(path = "/{messageId}")
+    public ResponseEntity<MessageDto> update(@PathVariable UUID messageId,
                              MessageUpdateRequest request){
-        return messageService.update(messageId, request);
+
+        MessageDto updateMessage = messageService.update(messageId, request);
+
+        return ResponseEntity.ok(updateMessage);
     }
 
-    @RequestMapping(path = "/{messageId}", method = RequestMethod.DELETE)
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @ResponseBody
-    public void delete(@PathVariable UUID messageId){
+    @DeleteMapping(path = "/{messageId}")
+    public ResponseEntity<Void> delete(@PathVariable UUID messageId){
         messageService.delete(messageId);
+
+        return ResponseEntity.noContent().build();
     }
 
-    @RequestMapping(path = "/{channelId}", method = RequestMethod.GET)
-    @ResponseBody
-    public List<MessageDto> findByChannel(@PathVariable UUID channelId){
-        return messageService.findByChannel(channelId);
+    @GetMapping(path = "/{channelId}")
+    public ResponseEntity<List<MessageDto>> findByChannel(@PathVariable UUID channelId){
+        List<MessageDto> messageList = messageService.findByChannel(channelId);
+
+        return ResponseEntity.ok(messageList);
     }
 
 
