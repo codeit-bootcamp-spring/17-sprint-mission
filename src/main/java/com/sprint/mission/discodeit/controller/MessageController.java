@@ -5,6 +5,8 @@ import com.sprint.mission.discodeit.dto.request.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.request.MessageUpdateRequest;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.service.MessageService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,12 +17,14 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 import java.util.UUID;
 
+@Tag(name = "Message", description = "Message API")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/messages")
 public class MessageController {
     private final MessageService messageService;
 
+    @Operation(summary = "Message 생성")
     @RequestMapping(
             method = RequestMethod.POST,
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -34,6 +38,7 @@ public class MessageController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
     }
 
+    @Operation(summary = "Message 내용 수정")
     @RequestMapping(
             value = "/{messageId}",
             method = RequestMethod.PATCH,
@@ -47,6 +52,7 @@ public class MessageController {
         return ResponseEntity.ok(updatedMessage);
     }
 
+    @Operation(summary = "Message 삭제")
     @RequestMapping(
             value = "/{messageId}",
             method = RequestMethod.DELETE
@@ -58,6 +64,7 @@ public class MessageController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "Channel의 Message 목록 조회")
     @RequestMapping(
             method = RequestMethod.GET
     )

@@ -6,6 +6,8 @@ import com.sprint.mission.discodeit.dto.request.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.response.ChannelDto;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.service.ChannelService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,12 +17,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+@Tag(name = "Channel", description = "Channel API")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/channels")
 public class ChannelController {
     private final ChannelService channelService;
 
+    @Operation(summary = "Public Channel 생성")
     @RequestMapping(
             value = "/public",
             method = RequestMethod.POST,
@@ -31,6 +35,7 @@ public class ChannelController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
+    @Operation(summary = "Private Channel 생성")
     @RequestMapping(
             value = "/private",
             method = RequestMethod.POST,
@@ -41,6 +46,7 @@ public class ChannelController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
+    @Operation(summary = "Channel 정보 수정")
     @RequestMapping(
             value = "/{channelId}",
             method = RequestMethod.PATCH,
@@ -54,6 +60,7 @@ public class ChannelController {
         return ResponseEntity.ok(updatedChannel);
     }
 
+    @Operation(summary = "Channel 삭제")
     @RequestMapping(
             value = "/{channelId}",
             method = RequestMethod.DELETE
@@ -63,6 +70,7 @@ public class ChannelController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "User가 참여 중인 Channel 목록 조회")
     @RequestMapping(
             method = RequestMethod.GET
     )

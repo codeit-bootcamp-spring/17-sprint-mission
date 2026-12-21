@@ -8,6 +8,8 @@ import com.sprint.mission.discodeit.dto.response.UserDto;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -19,6 +21,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Tag(name = "User", description = "User API")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/users")
@@ -27,6 +30,7 @@ public class UserController {
     private final UserStatusService userStatusService;
 
     // UserCreate
+    @Operation(summary = "User 등록")
     @RequestMapping(
             method = RequestMethod.POST,
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -41,6 +45,7 @@ public class UserController {
     }
 
     // UserUpdate
+    @Operation(summary = "User 정보 수정")
     @RequestMapping(
             value = "/{userId}",
             method = RequestMethod.PATCH,
@@ -56,6 +61,7 @@ public class UserController {
         return ResponseEntity.ok(updatedUser);
     }
 
+    @Operation(summary = "User 삭제")
     @RequestMapping(
             value = "/{userId}",
             method = RequestMethod.DELETE
@@ -65,6 +71,7 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "전체 User 목록 조회")
     @RequestMapping(
             method = RequestMethod.GET
     )
@@ -73,6 +80,7 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
+    @Operation(summary = "User 온라인 상태 업데이트")
     @RequestMapping(
             value = "/{userId}/userStatus",
             method = RequestMethod.PATCH,
