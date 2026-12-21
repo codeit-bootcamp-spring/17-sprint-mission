@@ -17,12 +17,12 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/channel")
+@RequestMapping("/api/channels")
 public class ChannelController {
     private final ChannelService channelService;
 
     @RequestMapping(
-            value = "/createPublic",
+            value = "/public",
             method = RequestMethod.POST,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
@@ -32,7 +32,7 @@ public class ChannelController {
     }
 
     @RequestMapping(
-            value = "/createPrivate",
+            value = "/private",
             method = RequestMethod.POST,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
@@ -42,12 +42,12 @@ public class ChannelController {
     }
 
     @RequestMapping(
-            value = "/update",
-            method = RequestMethod.PUT,
+            value = "/{channelId}",
+            method = RequestMethod.PATCH,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
     public ResponseEntity<Channel> update(
-            @RequestParam("channelId") UUID channelId,
+            @PathVariable("channelId") UUID channelId,
             @RequestBody PublicChannelUpdateRequest request
     ) {
         Channel updatedChannel = channelService.update(channelId, request);
@@ -55,16 +55,15 @@ public class ChannelController {
     }
 
     @RequestMapping(
-            value = "/delete",
+            value = "/{channelId}",
             method = RequestMethod.DELETE
     )
-    public ResponseEntity<Void> delete(@RequestParam("channelId") UUID channelId) {
+    public ResponseEntity<Void> delete(@PathVariable("channelId") UUID channelId) {
         channelService.delete(channelId);
         return ResponseEntity.noContent().build();
     }
 
     @RequestMapping(
-            value = "/findAll",
             method = RequestMethod.GET
     )
     public ResponseEntity<List<ChannelDto>> findAll(@RequestParam("userId") UUID userId) {
