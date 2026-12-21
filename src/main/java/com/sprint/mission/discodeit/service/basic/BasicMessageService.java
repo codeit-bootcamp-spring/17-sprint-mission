@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.dto.BinaryContentRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
+import com.sprint.mission.discodeit.dto.MessageDto;
 import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
@@ -47,32 +48,36 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public Message create(MessageCreateRequest req) {
+    public MessageDto create(MessageCreateRequest req) {
         validateId(req.userId(), req.channelId());
         List<UUID> attachmentIds = resolveBinaryContentsRequest(req.attachments());
 
         Message message = new Message(req.userId(), req.channelId(), attachmentIds, req.text());
-        return messageRepository.save(message);
+        return MessageDto.of(messageRepository.save(message));
     }
 
     @Override
-    public Message find(UUID id) {
-        return messageRepository.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다." + id));
+    public MessageDto find(UUID id) {
+        return MessageDto.of(messageRepository.findById(id).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다." + id)));
     }
 
     @Override
-    public List<Message> findAll() {
-        return messageRepository.findAll();
+    public List<MessageDto> findAll() {
+        return messageRepository.findAll().stream()
+                .map(MessageDto::of)
+                .toList();
     }
 
     @Override
-    public List<Message> findAllByChannelId(UUID channelId) {
-        return messageRepository.findAllByChannelId(channelId);
+    public List<MessageDto> findAllByChannelId(UUID channelId) {
+        return messageRepository.findAllByChannelId(channelId).stream()
+                .map(MessageDto::of)
+                .toList();
     }
 
     @Override
     public void update(MessageUpdateRequest req) {
-        Message message = find(req.messageId());
+        Message message = messageRepository.findById(req.messageId()).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + req.messageId()));
         if(!message.getAuthorId().equals(req.userId())) throw new IllegalStateException("작성자만 수정할 수 있습니다.");
 
         if(req.text() != null && !req.text().isBlank() && !req.text().equals(message.getText())){
@@ -94,7 +99,9 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public List<Message> findByText(String text) {
-        return messageRepository.findByText(text);
+    public List<MessageDto> findByText(String text) {
+        return messageRepository.findByText(text).stream()
+                .map(MessageDto::of)
+                .toList();
     }
 }

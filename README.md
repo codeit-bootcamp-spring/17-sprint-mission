@@ -3,7 +3,7 @@ Spring 백엔드 트랙 17기 스프린트 미션 제출 리포지토리입니�
 
 ---
 
-# Spring Mission 2
+# Sprint Mission 2
 ## JCF와 File IO 비교
 ### JCF방식
 - 데이터 영속성 없음
@@ -34,7 +34,7 @@ Spring 백엔드 트랙 17기 스프린트 미션 제출 리포지토리입니�
 - Repository를 의존성 주입하여 main에서 Repository와 직접 상호작용하지 않도록 함.
 
 
-# Spring Mission 3
+# Sprint Mission 3
 ## `JavaApplication`과 `DiscodeitApplication`에서 Service를 초기화하는 방식의 차이:
 
 `IoC Container`:
@@ -44,3 +44,30 @@ Spring 백엔드 트랙 17기 스프린트 미션 제출 리포지토리입니�
 `DI`: `Java`와 `Discodeit`은 둘다 `Repository` 의존성을 주입하는 `DI`를 구현했지만, `Java`는 내가 직접 넣었고, `Discodeit`은 컨테이너가 알아서 넣어주는 차이이다.
 
 `Bean`: `@Repository`, `@Service` 어노테이션을 사용하여 구현체를 Bean으로 만들라고 컨테이너에게 알려주면, 컨테이너는 해당 어노테이션을 읽어서 해당 구현체들을 Bean으로 만든다. `ctx.getBean(...)`으로 꺼내서 쓸 수 있다.
+
+
+# Sprint Mission 4
+- SpringApplication은 아래처럼 간략하게 작성하는 게 보통이다.
+```java
+@SpringBootApplication
+public class DiscodeitApplication {
+	public static void main(String[] args) {
+		SpringApplication.run(DiscodeitApplication.class, args);
+    }
+}
+```
+- 필요한 bean은 getBean이 아닌 생성자 주입으로
+- 컨트롤러는 보통 Entity단위로 생성
+- URL은 복수형 명사로 (`/api/users`, `api/channels` 등)
+- 특정 하나를 가리킬 땐 **경로 변수** (`/api/users/{userId}`)
+- 목록을 걸러낼 땐 **쿼리 파라미터** (`/api/messages?channelId=...`)
+- `/api/`를 붙이는 이유: 없어도 동작은 하지만, 데이터용 주소라는 것을 명시적으로 표기하기 위한 관례.
+- `@RequestMapping(...)`: 메소드 위에 붙이며, '이 메소드가 이 요청을 처리한다' 를 표시
+- `@RequestBody`:  메소드 파라미터 앞에 붙이며, 클라이언트가 바디에 `JSON`을 바디에 담아 보내면 스프링이 해당 `DTO`객체로 자동으로 바꿈. 특별한 처리를 하지 않으면 `DTO`의 필드명과 `JSON`의 key가 완벽하게 동일해야 정상적으로 파싱됨. 메소드당 하나만 사용 가능함.
+- `@ResponseBody`: "이 메소드의 반환값을 HTTP 응답 바디에 그대로 써라" 라는 표식. 
+- `ResponseEntity<T>`: 상태 코드, 헤더, 바디를 모두 담을 수 있는 객체
+- `@PathVariable`:  **경로 변수**. 메소드 파라미터 앞에 붙이며, `/api/users/{userId}`의 `{userId}`를 지정할 수 있음. (`@PathVariable String userId`)
+- `@RequestParam`:  **쿼리 파라미터**. 메소드 파라미터 앞에 붙이며, `/api/messages?channelId=...`에서 `?`의 뒷부분을 지정.(`(@RequestParam UUID channelId)`)
+- 메소드 이름은 임의로 지정 가능.
+- `@Controller` 대신 `@RestController` 를 사용하면 모든 메서드에 `@ResponseBody`가 붙은 것으로 취급
+- 
