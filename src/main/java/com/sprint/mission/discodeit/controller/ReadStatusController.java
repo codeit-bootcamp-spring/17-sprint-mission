@@ -15,12 +15,11 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/readStatus")
+@RequestMapping("/api/readStatuses")
 public class ReadStatusController {
     private final ReadStatusService readStatusService;
 
     @RequestMapping(
-            value = "/create",
             method = RequestMethod.POST,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
@@ -30,12 +29,12 @@ public class ReadStatusController {
     }
 
     @RequestMapping(
-            value = "/update",
-            method = RequestMethod.PUT,
+            value = "/{readStatusId}",
+            method = RequestMethod.PATCH,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
     public ResponseEntity<ReadStatus> update(
-            @RequestParam("readStatusId") UUID readStatusId,
+            @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
             ) {
         ReadStatus updateReadStatus = readStatusService.update(readStatusId, request);
@@ -43,8 +42,6 @@ public class ReadStatusController {
     }
 
     @RequestMapping(
-
-            value = "/findAllByUserId",
             method = RequestMethod.GET
     )
     public ResponseEntity<List<ReadStatus>> findAllByUserId(
