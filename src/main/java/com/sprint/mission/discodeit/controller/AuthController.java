@@ -9,18 +9,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
-@ResponseBody
-@RequestMapping("api/auth")
 @RequiredArgsConstructor
+@RestController
+@RequestMapping("/api/auth")
 public class AuthController {
-    private final AuthService authService;
-    @RequestMapping(path = "login", method = RequestMethod.POST)
-    public ResponseEntity<User> login(
-            @RequestBody LoginRequest loginRequest)
-    {
-        User loginedUser = authService.login(loginRequest);
-        return ResponseEntity.ok(loginedUser);
-    }
 
+  private final AuthService authService;
+
+  @PostMapping(path = "login")
+  public ResponseEntity<User> login(@RequestBody LoginRequest loginRequest) {
+    User user = authService.login(loginRequest);
+    return ResponseEntity
+        .status(HttpStatus.OK)
+        .body(user);
+  }
 }
