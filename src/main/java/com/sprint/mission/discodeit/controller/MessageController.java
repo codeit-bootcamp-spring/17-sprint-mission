@@ -37,7 +37,10 @@ public class MessageController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public ResponseEntity<Message> create(
+            @Parameter(description = "Message 생성 정보",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
             @RequestPart("messageCreateRequest") MessageCreateRequest messageCreateRequest,
+            @Parameter(description = "Message 첨부 파일들")
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments
     ) {
         List<BinaryContentCreateRequest> attachmentRequests = MultipartFileConverter.toRequests(attachments);

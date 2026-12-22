@@ -43,7 +43,10 @@ public class UserController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public ResponseEntity<UserDto> create(
+            @Parameter(description = "User 생성 정보",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
             @RequestPart("userCreateRequest")UserCreateRequest userCreateRequest,
+            @Parameter(description = "User 프로필 이미지")
             @RequestPart(value = "profile", required = false)MultipartFile profile
             ) {
         Optional<BinaryContentCreateRequest> profileRequest = MultipartFileConverter.toRequest(profile);
@@ -64,7 +67,10 @@ public class UserController {
     public ResponseEntity<UserDto> update(
             @Parameter(description = "수정할 User ID")
             @PathVariable("userId") UUID userId,
+            @Parameter(description = "수정할 User 정보",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
             @RequestPart("userUpdateRequest")UserUpdateRequest userUpdateRequest,
+            @Parameter(description = "수정할 User 프로필 이미지")
             @RequestPart(value = "profile", required = false) MultipartFile profile
             ){
         Optional<BinaryContentCreateRequest> profileRequest = MultipartFileConverter.toRequest(profile);
