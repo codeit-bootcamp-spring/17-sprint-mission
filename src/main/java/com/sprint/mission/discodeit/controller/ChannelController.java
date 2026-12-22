@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ChannelApi;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
@@ -19,39 +20,43 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "/api/channels")
-public class ChannelController {
+public class ChannelController implements ChannelApi {
     private final ChannelService channelService;
 
     @PostMapping(path = "/public")
-    public ResponseEntity<ChannelDto> createPublicChannel(@RequestBody PublicChannelCreateRequest req) {
+    @Override
+    public ResponseEntity<ChannelDto> create(@RequestBody PublicChannelCreateRequest req) {
         ChannelDto channel = channelService.createPublic(req);
         return ResponseEntity.status(HttpStatus.CREATED).body(channel);
     }
 
     @PostMapping(path = "/private")
-    public ResponseEntity<ChannelDto> createPrivateChannel(@RequestBody PrivateChannelCreateRequest req) {
+    @Override
+    public ResponseEntity<ChannelDto> create(@RequestBody PrivateChannelCreateRequest req) {
         ChannelDto channel = channelService.createPrivate(req);
         return ResponseEntity.status(HttpStatus.CREATED).body(channel);
     }
 
     @PatchMapping(path = "/{channelId}")
-    public ResponseEntity<ChannelDto> updateChannel(@PathVariable("channelId") UUID channelId, @RequestBody PublicChannelUpdateRequest req){
+    @Override
+    public ResponseEntity<ChannelDto> update(@PathVariable("channelId") UUID channelId, @RequestBody PublicChannelUpdateRequest req){
         channelService.update(req, channelId);
         ChannelDto channel = channelService.find(channelId);
         return ResponseEntity.ok(channel);
     }
 
     @DeleteMapping(path = "/{channelId}")
-    public ResponseEntity<Void> deleteChannel(@PathVariable("channelId") UUID channelId){
+    @Override
+    public ResponseEntity<Void> delete(@PathVariable("channelId") UUID channelId){
         channelService.delete(channelId);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping
-    public ResponseEntity<List<ChannelDto>> getChannelList (@RequestParam("userId") UUID userId){
+    @Override
+    public ResponseEntity<List<ChannelDto>> findAll (@RequestParam("userId") UUID userId){
         List<ChannelDto> list = channelService.findAllByUserId(userId);
         return ResponseEntity.ok(list);
     }
-
 
 }
