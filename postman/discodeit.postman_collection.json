@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "fd3a5a30-4f54-49b2-9996-46d26391ff34",
+    "_postman_id": "9e32b0e8-48c1-4caa-8b7b-3fddf8a21890",
     "name": "discodeit",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "50971379",
-    "_collection_link": "https://go.postman.co/collection/50971379-fd3a5a30-4f54-49b2-9996-46d26391ff34?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/50971379-9e32b0e8-48c1-4caa-8b7b-3fddf8a21890?source=collection_link"
   },
   "item": [
     {
@@ -52,9 +52,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "치이카와03.jpeg"
-                  ]
+                  "src": "치이카와03.jpeg"
                 }
               ]
             },
@@ -101,9 +99,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "치이카와02.jpeg"
-                  ]
+                  "src": "치이카와02.jpeg"
                 },
                 {
                   "key": "userCreateRequest",
@@ -198,9 +194,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "치이카와01.jpeg"
-                  ]
+                  "src": "치이카와01.jpeg"
                 }
               ]
             },
@@ -289,9 +283,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "/C:/Users/tlgja/OneDrive/바탕 화면/우사기 배경.jpeg"
-                  ],
+                  "src": "/C:/Users/tlgja/OneDrive/바탕 화면/우사기 배경.jpeg",
                   "disabled": true
                 },
                 {
@@ -691,16 +683,12 @@
                 {
                   "key": "attachments",
                   "type": "file",
-                  "src": [
-                    "치이카와01.jpeg"
-                  ]
+                  "src": "치이카와01.jpeg"
                 },
                 {
                   "key": "attachments",
                   "type": "file",
-                  "src": [
-                    "치이카와02.jpeg"
-                  ]
+                  "src": "치이카와02.jpeg"
                 },
                 {
                   "key": "messageCreateRequest",
@@ -863,9 +851,7 @@
                 {
                   "key": "attachments",
                   "type": "file",
-                  "src": [
-                    "치이카와03.jpeg"
-                  ]
+                  "src": "치이카와03.jpeg"
                 }
               ]
             },
@@ -1145,9 +1131,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "/C:/Users/tlgja/OneDrive/바탕 화면/우사기 배경.jpeg"
-                  ],
+                  "src": "/C:/Users/tlgja/OneDrive/바탕 화면/우사기 배경.jpeg",
                   "disabled": true
                 },
                 {
@@ -1242,9 +1226,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "/C:/Users/tlgja/OneDrive/바탕 화면/치이카와01.jpeg"
-                  ]
+                  "src": "/C:/Users/tlgja/OneDrive/바탕 화면/치이카와01.jpeg"
                 }
               ]
             },
@@ -1270,9 +1252,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"401 Unauthorized\", () => pm.response.to.have.status(401));",
                   "pm.test(\"에러 메시지가 있음\", () => pm.expect(pm.response.json().message).to.be.a(\"string\").and.not.empty);",
-                  "pm.test(\"400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"401 Unauthorized\", () => pm.response.to.have.status(401));",
                   "pm.test(\"어느 쪽이 틀렸는지 알려주지 않음\", () => {",
                   "    pm.expect(pm.response.json().message).to.eql(\"username 또는 password가 올바르지 않습니다.\");",
                   "});"
@@ -1782,9 +1764,7 @@
                 {
                   "key": "profile",
                   "type": "file",
-                  "src": [
-                    "1mb이상이미지.png"
-                  ]
+                  "src": "1mb이상이미지.png"
                 }
               ]
             },

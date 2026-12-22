@@ -29,13 +29,13 @@ public class BasicChannelService implements ChannelService {
     private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public Channel createPublic(PublicChannelCreateRequest request) {
+    public ChannelDto createPublic(PublicChannelCreateRequest request) {
         Channel channel = new Channel(ChannelType.PUBLIC, request.name(), request.description());
-        return channelRepository.save(channel);
+        return toDto(channelRepository.save(channel));
     }
 
     @Override
-    public Channel createPrivate(PrivateChannelCreateRequest request) {
+    public ChannelDto createPrivate(PrivateChannelCreateRequest request) {
         List<UUID> participantIds = request.participantIds();
 
         // 추가: 참여자 목록이 없으면 채널을 만들기 전에 막는다.
@@ -59,7 +59,7 @@ public class BasicChannelService implements ChannelService {
             ReadStatus readStatus = new ReadStatus(userId, savedChannel.getId(), savedChannel.getCreatedAt());
             readStatusRepository.save(readStatus);
         }
-        return savedChannel;
+        return toDto(savedChannel);
     }
 
     @Override
@@ -90,7 +90,7 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public Channel update(UUID channelId, PublicChannelUpdateRequest request) {
+    public ChannelDto update(UUID channelId, PublicChannelUpdateRequest request) {
         Channel channel = channelRepository.findById(channelId)
                 .orElseThrow(() -> new NoSuchElementException("Channel을 찾을 수 없습니다. id=" + channelId));
         // PRIVATE 채널은 수정 불가
@@ -99,7 +99,7 @@ public class BasicChannelService implements ChannelService {
         }
 
         channel.update(request.newName(), request.newDescription());
-        return channelRepository.save(channel);
+        return toDto(channelRepository.save(channel));
     }
 
     @Override
