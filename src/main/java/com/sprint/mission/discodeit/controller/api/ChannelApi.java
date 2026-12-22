@@ -38,6 +38,8 @@ public interface ChannelApi {
     @ApiResponse(responseCode = "200", description = "Channel 정보가 성공적으로 수정됨")
     @ApiResponse(responseCode = "404", description = "Channel을 찾을 수 없음",
             content = @Content(examples = @ExampleObject(value = "Channel with id {channelId} not found")))
+    @ApiResponse(responseCode = "400", description = "Private Channel은 수정할 수 없음",
+            content = @Content(examples = @ExampleObject(value = "Private Channel cannot be updated")))
     ResponseEntity<ChannelDto> update(
             @Parameter(description = "수정할 Channel ID") UUID channelId,
             @Parameter(description = "수정할 Channel 정보")PublicChannelUpdateRequest request);
