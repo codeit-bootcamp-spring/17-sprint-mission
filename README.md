@@ -22,17 +22,27 @@
 - Spring Boot
 - Lombok
 - Postman
-- Springdoc-openApi (Swagger)
+- springdoc-openapi (Swagger)
 - google-java-format
-- RailWay 배포
+- Railway 배포
 
 ## 실행 방법
 
 1. IntelliJ에서 프로젝트를 엽니다.
 2. `DiscodeitApplication`의 `main` 메서드를 실행합니다.
 3. 서버가 뜨면 http://localhost:8080 으로 API를 호출합니다.
-4. Railway 도메인 17-sprint-mission-production-ff8dad76.up.railway.app
-5. Swagger UI http://localhost:8080/swagger-ui/index.html
+4. Swagger UI http://localhost:8080/swagger-ui/index.html
+
+## 배포 
+- Railway 도메인 [17-sprint-mission-production-ff8dad76.up.railway.app](https://17-sprint-mission-production-ff8dad76.up.railway.app/)
+
+## API 목록
+- 배포된 Swagger UI
+- https://17-sprint-mission-production-ff8dad76.up.railway.app/swagger-ui/index.html
+- 
+- ![스크린샷 2026-12-22 오후 4.36.47.png](../Desktop/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-22%20%EC%98%A4%ED%9B%84%204.36.47.png)
+- PostMan json 파일
+- [스프린트 미션 5.postman_collection.json](../Postman/files/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8%20%EB%AF%B8%EC%85%98%205.postman_collection.json)
 
 
 ## 저장 방식 비교
