@@ -9,11 +9,16 @@ import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -31,6 +36,8 @@ public class UserController {
 
     // UserCreate
     @Operation(summary = "User 등록")
+    @ApiResponse(responseCode = "201", description = "User가 성공적으로 생성됨")
+    @ApiResponse(responseCode = "400", description = "같은 email 또는 username를 사용하는 User가 이미 존재함", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @RequestMapping(
             method = RequestMethod.POST,
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -46,12 +53,16 @@ public class UserController {
 
     // UserUpdate
     @Operation(summary = "User 정보 수정")
+    @ApiResponse(responseCode = "200", description = "User 정보가 성공적으로 수정됨")
+    @ApiResponse(responseCode = "400", description = "같은 email 또는 username를 사용하는 User가 이미 존재함", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "User를 찾을 수 없음", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @RequestMapping(
             value = "/{userId}",
             method = RequestMethod.PATCH,
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public ResponseEntity<UserDto> update(
+            @Parameter(description = "수정할 User ID")
             @PathVariable("userId") UUID userId,
             @RequestPart("userUpdateRequest")UserUpdateRequest userUpdateRequest,
             @RequestPart(value = "profile", required = false) MultipartFile profile
@@ -62,16 +73,20 @@ public class UserController {
     }
 
     @Operation(summary = "User 삭제")
+    @ApiResponse(responseCode = "204", description = "User가 성공적으로 삭제됨")
+    @ApiResponse(responseCode = "404", description = "User를 찾을 수 없음",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @RequestMapping(
             value = "/{userId}",
             method = RequestMethod.DELETE
     )
-    public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
+    public ResponseEntity<Void> delete(@Parameter(description = "삭제할 User ID") @PathVariable("userId") UUID userId) {
         userService.delete(userId);
         return ResponseEntity.noContent().build();
     }
 
     @Operation(summary = "전체 User 목록 조회")
+    @ApiResponse(responseCode = "200", description = "User 목록 조회 성공")
     @RequestMapping(
             method = RequestMethod.GET
     )
@@ -81,12 +96,15 @@ public class UserController {
     }
 
     @Operation(summary = "User 온라인 상태 업데이트")
+    @ApiResponse(responseCode = "200", description = "User 온라인 상태가 성공적으로 업데이트됨")
+    @ApiResponse(responseCode = "404", description = "해당 User의 UserStatus를 찾을 수 없음", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @RequestMapping(
             value = "/{userId}/userStatus",
             method = RequestMethod.PATCH,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
     public ResponseEntity<UserStatus> updateUserStatusByUserId(
+            @Parameter(description = "조회할 User ID")
             @PathVariable("userId") UUID userId,
             @RequestBody UserStatusUpdateRequest request
     ) {
