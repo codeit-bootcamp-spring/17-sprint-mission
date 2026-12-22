@@ -68,7 +68,7 @@ public class BasicChannelService implements ChannelService {
 
         for (UUID userId : request.participantIds()) {
             if (userRepository.findById(userId).isEmpty()) {
-                throw new IllegalArgumentException("User with id " + userId + " not found");
+                throw new NoSuchElementException("User with id " + userId + " not found");
             }
         }
 
