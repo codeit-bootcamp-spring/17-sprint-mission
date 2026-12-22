@@ -10,15 +10,15 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 
-@Tag(name= "Auth", description = "Auth API")
+@Tag(name= "Auth", description = "인증 API")
 public interface AuthApi {
 
-    @Operation(summary = "User 로그인")
-    @ApiResponse(responseCode = "201", description = "User가 성공적으로 로그인함")
-    @ApiResponse(responseCode = "400", description = "User의 비밀번호가 일치하지 않음",
-            content = @Content(examples = @ExampleObject(value = "Password does not match")))
-    @ApiResponse(responseCode = "404", description = "User를 찾을수 없음",
-            content = @Content(examples = @ExampleObject(value = "User with id {userId} not found")))
+    @Operation(summary = "로그인")
+    @ApiResponse(responseCode = "200", description = "로그인 성공")
+    @ApiResponse(responseCode = "400", description = "비밀번호가 일치하지 않음",
+            content = @Content(examples = @ExampleObject(value = "Wrong password")))
+    @ApiResponse(responseCode = "404", description = "사용자를 찾을수 없음",
+            content = @Content(examples = @ExampleObject(value = "User with username {username} not found")))
     ResponseEntity<User> login(
             @Parameter(description = "User 이름과 비밀번호")LoginRequest loginRequest
             );

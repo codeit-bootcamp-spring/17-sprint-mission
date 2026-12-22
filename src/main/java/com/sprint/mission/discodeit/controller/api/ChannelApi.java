@@ -19,13 +19,13 @@ import java.util.UUID;
 @Tag(name = "Channel", description = "Channel API")
 public interface ChannelApi {
 
-    @Operation(summary = "공개 Channel 생성")
-    @ApiResponse(responseCode = "201", description = "공개 Channel이 성공적으로 생성됨")
+    @Operation(summary = "Public Channel 생성")
+    @ApiResponse(responseCode = "201", description = "Public Channel이 성공적으로 생성됨")
     ResponseEntity<ChannelDto> createPublic(
             @Parameter(description = "공개 Channel 생성 정보")PublicChannelCreateRequest request);
 
-    @Operation(summary = "비공개 Channel 생성")
-    @ApiResponse(responseCode = "201", description = "비공개 Channel이 성공적으로 생성됨")
+    @Operation(summary = "Private Channel 생성")
+    @ApiResponse(responseCode = "201", description = "Private Channel이 성공적으로 생성됨")
     ResponseEntity<ChannelDto> createPrivate(
             @Parameter(description = "비공개 Channel 생성 정보")PrivateChannelCreateRequest request);
 
