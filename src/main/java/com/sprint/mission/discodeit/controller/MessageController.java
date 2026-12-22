@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.MessageApi;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.util.BinaryRequestHelper;
@@ -18,12 +19,13 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/messages")
 @RequiredArgsConstructor
-public class MessageController {
+public class MessageController implements MessageApi {
     private final MessageService messageService;
     private final BinaryRequestHelper binaryRequestHelper;
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<MessageDto> create(
             @RequestPart("messageCreateRequest")MessageCreateRequest request,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments
@@ -41,6 +43,7 @@ public class MessageController {
     }
 
     @PatchMapping(path = "/{messageId}")
+    @Override
     public ResponseEntity<MessageDto> update(@PathVariable UUID messageId,
                               @RequestBody MessageUpdateRequest request){
 
@@ -50,6 +53,7 @@ public class MessageController {
     }
 
     @DeleteMapping(path = "/{messageId}")
+    @Override
     public ResponseEntity<Void> delete(@PathVariable UUID messageId){
         messageService.delete(messageId);
 
@@ -57,6 +61,7 @@ public class MessageController {
     }
 
     @GetMapping
+    @Override
     public ResponseEntity<List<MessageDto>> findByChannel(@RequestParam UUID channelId){
         List<MessageDto> messageList = messageService.findByChannel(channelId);
 
