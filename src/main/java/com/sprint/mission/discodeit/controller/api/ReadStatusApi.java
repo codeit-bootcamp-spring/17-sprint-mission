@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.controller.api;
 
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusDto;
+import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -30,7 +31,8 @@ public interface ReadStatusApi {
     @ApiResponse(responseCode = "200", description = "ReadStatus가 성공적으로 수정됨")
     @ApiResponse(responseCode = "404", description = "ReadStatus를 찾을 수 없음",
     content = @Content(examples = @ExampleObject(value = "ReadStatus with id {readStatusId} not found")))
-    ResponseEntity<ReadStatusDto> update(@Parameter(description = "ReadStatus의 ID") UUID readId);
+    ResponseEntity<ReadStatusDto> update(@Parameter(description = "ReadStatus의 ID") UUID readId,
+                                         @Parameter(description = "ReadStatus의 수정 정보")ReadStatusUpdateRequest request);
 
     @Operation(summary = "해당 User의 ReadStatus 목록 조회")
     @ApiResponse(responseCode = "200", description = "ReadStatus를 성공적으로 조회")

@@ -54,7 +54,7 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
-        String name = request.name();
+        String name = request.username();
         String email = request.email();
 
         if (name == null || name.isBlank()
@@ -64,7 +64,7 @@ public class BasicUserService implements UserService {
         }
 
 
-        validateName(request.name());
+        validateName(request.username());
         validateEmail(request.email());
 
 
@@ -81,7 +81,7 @@ public class BasicUserService implements UserService {
               .orElse(null);
 
         User user = new User(
-                request.name(),
+                request.username(),
                 request.email(),
                 request.password(),
                 profileId
@@ -112,11 +112,11 @@ public class BasicUserService implements UserService {
     public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         User user = findUser(userId);
 
-        if (!request.name().equals(user.getUserName()))
-            validateName(request.name());
+        if (!request.newUsername().equals(user.getUserName()))
+            validateName(request.newUsername());
 
-        if (!request.email().equals(user.getUserEmail()))
-            validateEmail(request.email());
+        if (!request.newEmail().equals(user.getUserEmail()))
+            validateEmail(request.newEmail());
 
 
         UUID newProfileId = profile
@@ -136,7 +136,7 @@ public class BasicUserService implements UserService {
                 })
                 .orElse(user.getProfileId());
 
-        user.update(request.name(), request.email(), newProfileId);
+        user.update(request.newUsername(), request.newEmail(), newProfileId);
 
         userRepository.save(user);
 

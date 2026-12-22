@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusDto;
+import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
@@ -60,7 +61,7 @@ public class BasicReadStatusService implements ReadStatusService {
         validateChannelExists(request.channelId());
         validateReadStatusNotExists(request.userId(), request.channelId());
 
-        ReadStatus readStatus = new ReadStatus(request.userId(), request.channelId(), Instant.now());
+        ReadStatus readStatus = new ReadStatus(request.userId(), request.channelId(), Instant.now(), Instant.now());
 
         readStatusRepository.save(readStatus);
 
@@ -80,11 +81,11 @@ public class BasicReadStatusService implements ReadStatusService {
     }
 
     @Override
-    public ReadStatusDto update(UUID id){
+    public ReadStatusDto update(UUID id, ReadStatusUpdateRequest request){
 
         ReadStatus readStatus = findReadStatus(id);
 
-        readStatus.update();
+        readStatus.update(request.newLastReadAt());
 
         readStatusRepository.save(readStatus);
 

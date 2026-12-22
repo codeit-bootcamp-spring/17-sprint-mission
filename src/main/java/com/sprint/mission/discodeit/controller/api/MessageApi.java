@@ -22,9 +22,9 @@ public interface MessageApi {
     @Operation(summary = "Message 등록")
     @ApiResponse(responseCode = "201", description = "Message를 성공적으로 등록함")
     @ApiResponse(responseCode = "404", description = "User 또는 Channel을 찾을 수 없음",
-    content = @Content(examples = {
-            @ExampleObject(value = "User with id {userId} not found"),
-            @ExampleObject(value = "Channel with id {channelId} not found")
+    content = @Content(mediaType = "*/*", examples = {
+            @ExampleObject(name = "User not found", value = "User with id {userId} not found"),
+            @ExampleObject(name = "Channel not found", value = "Channel with id {channelId} not found")
     }))
     public ResponseEntity<MessageDto> create(@Parameter(description = "Message 생성 정보") MessageCreateRequest request,
                                              @Parameter(description = "첨부파일 (여러개 가능)") List<MultipartFile> attachments);

@@ -51,7 +51,7 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto createPublic(PublicChannelCreateRequest request) {
-        Channel channel = new Channel(Channel.ChannelType.PUBLIC, request.channelName());
+        Channel channel = new Channel(Channel.ChannelType.PUBLIC, request.name());
 
         channelRepository.save(channel);
 
@@ -78,7 +78,7 @@ public class BasicChannelService implements ChannelService {
 
         for (UUID userId : request.participantIds()) {
 
-            ReadStatus readStatus = new ReadStatus(userId, channel.getId(), channel.getCreatedAt());
+            ReadStatus readStatus = new ReadStatus(userId, channel.getId(), channel.getCreatedAt(), Instant.now());
             readStatusRepository.save(readStatus);
         }
 
@@ -113,7 +113,7 @@ public class BasicChannelService implements ChannelService {
             throw new IllegalArgumentException("비공개 채널입니다.");
 
 
-        channel.update(request.name());
+        channel.update(request.newName());
 
         channelRepository.save(channel);
 

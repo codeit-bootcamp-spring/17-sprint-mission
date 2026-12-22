@@ -16,9 +16,9 @@ public interface AuthApi {
     @Operation(summary = "Login")
     @ApiResponse(responseCode = "200", description = "Login 성공함")
     @ApiResponse(responseCode = "404", description = "User 또는 UserStatus 찾을 수 없음",
-    content = @Content(examples = {
-            @ExampleObject(value = "User with id {userId} not found"),
-            @ExampleObject(value = "UserStatus not found")
+    content = @Content(mediaType = "*/*", examples = {
+            @ExampleObject(name = "User not found", value = "User with id {userId} not found"),
+            @ExampleObject(name = "UserStatus not found", value = "UserStatus not found")
     }))
     @ApiResponse(responseCode = "400", description = "비밀번호가 일치하지 않음",
     content = @Content(examples = @ExampleObject(value = "password not match")))

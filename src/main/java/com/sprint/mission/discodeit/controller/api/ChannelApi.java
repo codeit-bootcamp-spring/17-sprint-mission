@@ -25,7 +25,7 @@ public interface ChannelApi {
 
 
     @Operation(summary = "Private Channel 등록")
-    @ApiResponse(responseCode = "202", description = "Private Channel이 성공적으로 생성됨")
+    @ApiResponse(responseCode = "201", description = "Private Channel이 성공적으로 생성됨")
     @ApiResponse(responseCode = "400", description = "participantIds가 비어있음",
     content = @Content(examples = @ExampleObject(name = "참여자 없음", value = "participantIds는 비워둘 수 없습니다")))
     @ApiResponse(responseCode = "404", description = "participantIds가 비어있거나 존재하지 않는 User가 포함됨",

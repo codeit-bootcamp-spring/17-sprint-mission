@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.controller;
 import com.sprint.mission.discodeit.controller.api.ReadStatusApi;
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusDto;
+import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -30,8 +31,9 @@ public class ReadStatusController implements ReadStatusApi {
 
     @PatchMapping(path = "/{readId}")
     @Override
-    public ResponseEntity<ReadStatusDto> update(@PathVariable UUID readId){
-        ReadStatusDto updateReadStatus = readStatusService.update(readId);
+    public ResponseEntity<ReadStatusDto> update(@PathVariable UUID readId,
+                                                @RequestBody ReadStatusUpdateRequest request){
+        ReadStatusDto updateReadStatus = readStatusService.update(readId, request);
 
         return ResponseEntity.ok(updateReadStatus);
     }

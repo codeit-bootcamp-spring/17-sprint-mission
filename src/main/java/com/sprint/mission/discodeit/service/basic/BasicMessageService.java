@@ -50,7 +50,7 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachment) {
-        validateUserExists(request.userId());
+        validateUserExists(request.authorId());
         validateChannelExists(request.channelId());
 
 
@@ -66,7 +66,7 @@ public class BasicMessageService implements MessageService {
                 .toList();
 
 
-        Message message = new Message(request.text(), request.userId(), request.channelId(), attachments);
+        Message message = new Message(request.content(), request.authorId(), request.channelId(), attachments);
         messageRepository.save(message);
 
         return toDto(message);
@@ -106,7 +106,7 @@ public class BasicMessageService implements MessageService {
 
         Message message = findMessage(msgId);
 
-        message.update(request.text());
+        message.update(request.newContent());
 
         messageRepository.save(message);
 
