@@ -14,7 +14,7 @@ import java.util.NoSuchElementException;
 //반환한 문자열을 응답 본문에 그대로 사용합니다.
 @ResponseBody
 public class GlobalExceptionHandler {
-    // 찾는 대상이 없을 때 Service가 던지는 예외 입니다. 404 Not Found로 응답
+    // 찾는 대상이 없을 때 Service가 던지는 예외 입니다. 400 Not Found로 응답
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<String> handleNotFound(NoSuchElementException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());

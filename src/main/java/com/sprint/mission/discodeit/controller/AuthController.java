@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.controller.api.AuthApi;
 import com.sprint.mission.discodeit.dto.LoginRequest;
+import com.sprint.mission.discodeit.dto.UserDto;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -16,10 +17,10 @@ public class AuthController implements AuthApi {
 
     @PostMapping(path = "/login")
     @Override
-    public ResponseEntity<User> login(
+    public ResponseEntity<UserDto> login(
             @RequestBody LoginRequest loginRequest
             ) {
-        User user = authService.login(loginRequest);
+        UserDto user = authService.login(loginRequest);
         return ResponseEntity.ok(user);
     }
 }

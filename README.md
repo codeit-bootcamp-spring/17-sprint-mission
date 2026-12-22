@@ -10,8 +10,8 @@
 - 메시지 수신 정보: 생성, 수정, 특정 사용자의 수신 정보 조회
 - 바이너리 파일: 1개 또는 여러개 조회
 - 웹 API 예외 전역 처리
-- 정적 리소스 서빙: 사용자 목록 화면
-- 저장 방식 선택: 메모리 또는 파일(객체 직렬화)
+- 정적 리소스 서빙: 프론트 엔드 연동
+- 저장 방식 선택: 파일(객체 직렬화)
 
 ## 개발 환경
 
@@ -22,34 +22,18 @@
 - Spring Boot
 - Lombok
 - Postman
+- Springdoc-openApi (Swagger)
+- google-java-format
+- RailWay 배포
 
 ## 실행 방법
 
 1. IntelliJ에서 프로젝트를 엽니다.
 2. `DiscodeitApplication`의 `main` 메서드를 실행합니다.
-3. 서버가 뜨면 https://localhost:8080 으로 API를 호출합니다.
+3. 서버가 뜨면 http://localhost:8080 으로 API를 호출합니다.
+4. Railway 도메인 17-sprint-mission-production-ff8dad76.up.railway.app
+5. Swagger UI http://localhost:8080/swagger-ui/index.html
 
-## 패키지 구조
-
-```
-17-sprint-mission
-└─ src/main
-   ├─ resources
-   │  ├─ application.yaml
-   │  └─ static/                          (심화: 사용자 목록 화면)
-   └─ java/com/sprint/mission/discodeit
-      ├─ DiscodeitApplication.java        (테스트 로직 삭제)
-      ├─ controller/                      (생성)
-      │  ├─ UserController, AuthController, ChannelController
-      │  ├─ MessageController, ReadStatusController, BinaryContentController
-      │  └─ BinaryContentRequestConverter   (파일 변환)
-      ├─ exception/                       (생성)
-      │  └─ GlobalExceptionHandler
-      ├─ dto/         (그대로)
-      ├─ entity/      (그대로)
-      ├─ repository/  (그대로)
-      └─ service/     (그대로)
-```
 
 ## 저장 방식 비교
 

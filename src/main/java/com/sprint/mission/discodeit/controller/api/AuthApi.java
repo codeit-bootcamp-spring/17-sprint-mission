@@ -1,7 +1,7 @@
 package com.sprint.mission.discodeit.controller.api;
 
 import com.sprint.mission.discodeit.dto.LoginRequest;
-import com.sprint.mission.discodeit.entity.User;
+import com.sprint.mission.discodeit.dto.UserDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -19,7 +19,7 @@ public interface AuthApi {
             content = @Content(examples = @ExampleObject(value = "Wrong password")))
     @ApiResponse(responseCode = "404", description = "사용자를 찾을수 없음",
             content = @Content(examples = @ExampleObject(value = "User with username {username} not found")))
-    ResponseEntity<User> login(
+    ResponseEntity<UserDto> login(
             @Parameter(description = "User 이름과 비밀번호")LoginRequest loginRequest
             );
 

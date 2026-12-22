@@ -30,7 +30,7 @@ public class MessageController implements MessageApi {
             @RequestPart(value = "attachments", required = false)List<MultipartFile> attachments
             // form-data로 보내야함
             ) {
-        List<BinaryContentCreateRequest> attachmentRequest = BinaryContentRequestConverter.toRequest(attachments);
+        List<BinaryContentCreateRequest> attachmentRequest = BinaryContentRequestConverter.toRequests(attachments);
         Message createdMessage = messageService.create(messageCreateRequest, attachmentRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
     }

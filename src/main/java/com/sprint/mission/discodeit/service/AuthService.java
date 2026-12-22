@@ -6,5 +6,5 @@ import com.sprint.mission.discodeit.entity.User;
 
 public interface AuthService {
     //이 인터페이스는 인증 서비스 이다 로그인을 담당하는 Dto 쓰는지 안쓰는지 모르겠음
-    User login(LoginRequest request);
+    UserDto login(LoginRequest request);
 }
