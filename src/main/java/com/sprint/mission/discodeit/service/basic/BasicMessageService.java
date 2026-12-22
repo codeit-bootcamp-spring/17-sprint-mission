@@ -29,11 +29,11 @@ public class BasicMessageService implements MessageService {
 
     private void validateId(UUID userId, UUID channelId){
         if (userRepository.findById(userId).isEmpty()) {
-            throw new IllegalArgumentException("존재하지 않는 사용자입니다." + userId);
+            throw new NoSuchElementException("존재하지 않는 사용자입니다." + userId);
         }
 
         if (channelRepository.findById(channelId).isEmpty()) {
-            throw new IllegalArgumentException("존재하지 않는 채널입니다." + channelId);
+            throw new NoSuchElementException("존재하지 않는 채널입니다." + channelId);
         }
     }
 

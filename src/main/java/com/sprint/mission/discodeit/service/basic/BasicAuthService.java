@@ -23,7 +23,7 @@ public class BasicAuthService implements AuthService {
     @Override
     public UserDto login(LoginRequest req) {
         User user = userRepository.findByName(req.username())
-                .orElseThrow(() -> new IllegalArgumentException("일치하는 아이디가 없습니다."));
+                .orElseThrow(() -> new NoSuchElementException("일치하는 아이디가 없습니다."));
         if(!user.getPassword().equals(req.password())) throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
         UserStatus status = userStatusRepository.findByUserId(user.getId())
                 .orElseThrow(() -> new NoSuchElementException("유저 상태를 찾을 수 없습니다."));

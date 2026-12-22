@@ -12,8 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,7 +29,7 @@ public class UserController implements UserApi {
     public ResponseEntity<UserDto> create(
             @RequestPart("userCreateRequest") UserCreateRequest req,
             @RequestPart(value="profile", required = false) MultipartFile profile) {
-        BinaryContentRequest profileRequest = toProfileRequest(profile);
+        BinaryContentRequest profileRequest = BinaryContentRequest.of(profile);
         UserDto user = userService.create(req, profileRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
@@ -42,7 +40,7 @@ public class UserController implements UserApi {
             @PathVariable("userId") UUID userId,
             @RequestPart("userUpdateRequest") UserUpdateRequest req,
             @RequestPart(value = "profile", required = false) MultipartFile profile) {
-        BinaryContentRequest profileRequest = toProfileRequest(profile);
+        BinaryContentRequest profileRequest = BinaryContentRequest.of(profile);
         userService.update(userId, req,profileRequest);
         UserDto user = userService.find(userId);
         return ResponseEntity.ok(user);
@@ -68,16 +66,5 @@ public class UserController implements UserApi {
     public ResponseEntity<List<UserDto>> findAll() {
         List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
-    }
-
-    private BinaryContentRequest toProfileRequest(MultipartFile profile){
-        if(profile == null || profile.isEmpty()){
-            return null;
-        }
-        try{
-            return new BinaryContentRequest(profile.getOriginalFilename(), profile.getContentType(), profile.getBytes());
-        }catch (IOException e){
-            throw new UncheckedIOException(e);
-        }
     }
 }
