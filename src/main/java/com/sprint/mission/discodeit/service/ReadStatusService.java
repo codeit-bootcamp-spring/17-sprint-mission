@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.service;
 
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusDto;
+import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.status.ReadStatus;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public interface ReadStatusService {
 
     List<ReadStatusDto> findAllByUserId(UUID userId);
 
-    ReadStatusDto update(UUID id);
+    ReadStatusDto update(UUID id, ReadStatusUpdateRequest request);
 
     void delete(UUID id);
 

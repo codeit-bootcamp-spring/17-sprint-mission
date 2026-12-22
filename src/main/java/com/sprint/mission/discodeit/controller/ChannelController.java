@@ -1,52 +1,66 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ChannelApi;
 import com.sprint.mission.discodeit.dto.ChannelDto;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@RequestMapping("/channels")
+@RestController
+@RequestMapping("/api/channels")
 @RequiredArgsConstructor
-public class ChannelController {
+public class ChannelController implements ChannelApi {
 
     private final ChannelService channelService;
 
-    @RequestMapping(path = "/public", method = RequestMethod.POST)
-    @ResponseBody
-    public ChannelDto createPublic(@RequestBody PublicChannelCreateRequest request){
-        return channelService.createPublic(request);
+    @PostMapping(path = "/public")
+    @Override
+    public ResponseEntity<ChannelDto> createPublic(@RequestBody PublicChannelCreateRequest request){
+
+        ChannelDto createPublicChannel =  channelService.createPublic(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(createPublicChannel);
     }
 
-    @RequestMapping(path = "/private", method = RequestMethod.POST)
-    @ResponseBody
-    public ChannelDto createPrivate(@RequestBody PrivateChannelCreateRequest request){
-        return channelService.createPrivate(request);
+    @PostMapping(path = "/private")
+    @Override
+    public ResponseEntity<ChannelDto> createPrivate(@RequestBody PrivateChannelCreateRequest request){
+        ChannelDto createPrivateChannel =  channelService.createPrivate(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(createPrivateChannel);
     }
 
-    @RequestMapping(path = "/{channelId}", method = RequestMethod.PUT)
-    @ResponseBody
-    public ChannelDto update(@PathVariable UUID channelId,
+    @PatchMapping(path = "/{channelId}")
+    @Override
+    public ResponseEntity<ChannelDto> update(@PathVariable UUID channelId,
             @RequestBody PublicChannelUpdateRequest request) {
-        return channelService.update(channelId, request);
+        ChannelDto updateChannel = channelService.update(channelId, request);
+
+        return ResponseEntity.ok(updateChannel);
     }
 
-    @RequestMapping(path = "/{channelId}", method = RequestMethod.DELETE)
-    @ResponseBody
-    public void delete(@PathVariable UUID channelId) {
+    @DeleteMapping(path = "/{channelId}")
+    @Override
+    public ResponseEntity<Void> delete(@PathVariable UUID channelId) {
         channelService.delete(channelId);
+
+        return ResponseEntity.noContent().build();
     }
 
-    @RequestMapping(path = "/{userId}", method = RequestMethod.GET)
-    @ResponseBody
-    public List<ChannelDto> findAllByUserId(@PathVariable UUID userId) {
-        return channelService.findAllByUserId(userId);
+    @GetMapping
+    @Override
+    public ResponseEntity<List<ChannelDto>> findAllByUserId(@RequestParam UUID userId) {
+        List<ChannelDto> channelListByUserId = channelService.findAllByUserId(userId);
+
+        return ResponseEntity.ok(channelListByUserId);
     }
 }

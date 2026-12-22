@@ -1,11 +1,16 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.UserApi;
 import com.sprint.mission.discodeit.dto.*;
+import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.AuthService;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
+import com.sprint.mission.discodeit.util.BinaryRequestHelper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,80 +20,72 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Controller
-@RequestMapping("/users")
+@RestController
+@RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApi {
 
 
     private final UserService userService;
     private final UserStatusService userStatusService;
+    private final BinaryRequestHelper binaryRequestHelper;
 
-    @RequestMapping(method = RequestMethod.POST)
-    @ResponseBody
-    public UserDto create(@RequestPart("userCreateRequest") UserCreateRequest request,
-                          @RequestPart(value = "profile", required = false)MultipartFile profile){
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
+    public ResponseEntity<UserDto> create(@RequestPart("userCreateRequest") UserCreateRequest request,
+                                       @RequestPart(value = "profile", required = false)MultipartFile profile){
         Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
-                .flatMap(this::resolveProfileRequest);
+                .flatMap(binaryRequestHelper::toBinaryRequest);
+
+        UserDto createUser = userService.create(request, profileRequest);
 
 
-        return userService.create(request, profileRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createUser);
     }
 
-    @RequestMapping(path = "/{userId}",
-            method = RequestMethod.PUT,
-    consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
-    @ResponseBody
-    public UserDto update(
+    @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
+    public ResponseEntity<UserDto> update(
             @PathVariable UUID userId,
             @RequestPart("userUpdateRequest") UserUpdateRequest request,
             @RequestPart(value = "profile", required = false)MultipartFile profile){
 
-        Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile).flatMap(this::resolveProfileRequest);
-        return userService.update(userId, request, profileRequest);
+        Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile).flatMap(binaryRequestHelper::toBinaryRequest);
+
+        UserDto updateUser = userService.update(userId, request, profileRequest);
+
+
+        return ResponseEntity.ok(updateUser);
+
     }
 
-    @RequestMapping(path = "/{userId}", method = RequestMethod.DELETE)
-    @ResponseBody
-    public void delete(@PathVariable UUID userId){
+    @DeleteMapping(path = "/{userId}")
+    @Override
+    public ResponseEntity<Void> delete(@PathVariable UUID userId){
 
         userService.delete(userId);
+
+        return ResponseEntity.noContent().build();
     }
 
 
-    @RequestMapping(method = RequestMethod.GET)
-    @ResponseBody
-    public List<UserDto> findAll(){
-        return userService.findByAll();
+    @GetMapping
+    @Override
+    public ResponseEntity<List<UserDto>> findAll(){
+        List<UserDto> userList = userService.findByAll();
+
+        return ResponseEntity.ok(userList);
     }
 
-    @RequestMapping(path = "/{userId}/userStatus", method = RequestMethod.PUT)
-    @ResponseBody
-    public UserStatusDto updateUserStatus(
+    @PatchMapping(path = "/{userId}/userStatus")
+    @Override
+    public ResponseEntity<UserStatusDto> updateUserStatus(
             @PathVariable UUID userId,
             @RequestBody UserStatusUpdateRequest request
     ) {
-        return userStatusService.updateByUserId(userId, request);
-    }
+        UserStatusDto updateUserStatus = userStatusService.updateByUserId(userId, request);
 
-
-    private Optional<BinaryContentCreateRequest> resolveProfileRequest(MultipartFile file){
-
-        if (file.isEmpty()){
-            return Optional.empty();
-        }
-
-        try {
-            return Optional.of(new BinaryContentCreateRequest(
-                    file.getOriginalFilename(),
-                    file.getContentType(),
-                    file.getBytes()
-            ));
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        return ResponseEntity.ok(updateUserStatus);
     }
 
 }

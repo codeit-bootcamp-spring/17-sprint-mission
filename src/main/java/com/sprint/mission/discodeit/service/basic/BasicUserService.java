@@ -32,12 +32,12 @@ public class BasicUserService implements UserService {
 
     private void validateName(String name){
         if (userRepository.existsByName(name))
-            throw new RuntimeException("이미 존재하는 아이디 입니다: " + name);
+            throw new IllegalArgumentException("이미 존재하는 아이디 입니다: " + name);
     }
 
     private void validateEmail(String email){
         if (userRepository.existsByEmail(email))
-            throw new RuntimeException("이미 존재하는 이메일 입니다: " + email);
+            throw new IllegalArgumentException("이미 존재하는 이메일 입니다: " + email);
     }
 
     private UserDto toDto(User user) {
@@ -54,9 +54,20 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+        String name = request.username();
+        String email = request.email();
 
-        validateName(request.name());
+        if (name == null || name.isBlank()
+                || email == null || email.isBlank()
+                || request.password() == null || request.password().isBlank()) {
+            throw new IllegalArgumentException("username, email, password는 비워 둘 수 없습니다.");
+        }
+
+
+        validateName(request.username());
         validateEmail(request.email());
+
+
 
       UUID profileId = profile
               .map(p -> {
@@ -70,7 +81,7 @@ public class BasicUserService implements UserService {
               .orElse(null);
 
         User user = new User(
-                request.name(),
+                request.username(),
                 request.email(),
                 request.password(),
                 profileId
@@ -101,11 +112,11 @@ public class BasicUserService implements UserService {
     public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         User user = findUser(userId);
 
-        if (!request.name().equals(user.getUserName()))
-            validateName(request.name());
+        if (!request.newUsername().equals(user.getUserName()))
+            validateName(request.newUsername());
 
-        if (!request.email().equals(user.getUserEmail()))
-            validateEmail(request.email());
+        if (!request.newEmail().equals(user.getUserEmail()))
+            validateEmail(request.newEmail());
 
 
         UUID newProfileId = profile
@@ -125,7 +136,7 @@ public class BasicUserService implements UserService {
                 })
                 .orElse(user.getProfileId());
 
-        user.update(request.name(), request.email(), newProfileId);
+        user.update(request.newUsername(), request.newEmail(), newProfileId);
 
         userRepository.save(user);
 
