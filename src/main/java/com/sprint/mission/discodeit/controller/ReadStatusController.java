@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ReadStatusApi;
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.ReadStatus;
@@ -15,11 +16,12 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
-public class ReadStatusController {
+public class ReadStatusController implements ReadStatusApi {
     private final ReadStatusService readStatusService;
 
     // POST /api/readStatuses
     @PostMapping
+    @Override
     public ResponseEntity<ReadStatus> create(
             @RequestBody ReadStatusCreateRequest request //UUID userId, UUID channelId, Instant lastReadAt
             ) {
@@ -28,6 +30,7 @@ public class ReadStatusController {
 
     // PATCH /api/readStatuses/{readStatusId}
     @PatchMapping(path = "/{readStatusId}")
+    @Override
     public ResponseEntity<ReadStatus> update(
             @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
@@ -37,6 +40,7 @@ public class ReadStatusController {
 
     // GET /api/readStatuses?userId
     @GetMapping
+    @Override
     public ResponseEntity<List<ReadStatus>> findAllByUserId(
             @RequestParam("userId") UUID userId
     ) {
