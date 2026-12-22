@@ -61,4 +61,9 @@ public class JCFReadStatusRepository implements ReadStatusRepository {
     public void deleteByChannelId(UUID channelId) {
         findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
     }
+
+    @Override
+    public void deleteAll(){
+        data.clear();
+    }
 }

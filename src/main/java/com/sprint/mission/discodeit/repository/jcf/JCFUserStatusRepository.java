@@ -42,4 +42,9 @@ public class JCFUserStatusRepository implements UserStatusRepository {
     public void deleteById(UUID id) {
         data.remove(id);
     }
+
+    @Override
+    public void deleteAll(){
+        data.clear();
+    }
 }

@@ -10,8 +10,9 @@ import java.util.UUID;
 public interface UserStatusService {
     UserStatus create(UserStatusCreateRequest req);
     UserStatus find(UUID id);
+    UserStatus findByUserId(UUID userId);
     List<UserStatus> findAll();
-    void update(UserStatusUpdateRequest req);
-    void updateByUserId(UUID userId);
+    void update(UserStatusUpdateRequest req, UUID statusId);
+    void updateByUserId(UserStatusUpdateRequest req, UUID userId);
     void delete(UUID id);
 }

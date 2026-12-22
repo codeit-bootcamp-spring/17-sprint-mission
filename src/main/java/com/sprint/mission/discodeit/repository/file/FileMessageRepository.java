@@ -47,7 +47,7 @@ public class FileMessageRepository implements MessageRepository {
     @Override
     public List<Message> findByText(String text) {
         return findAll().stream()
-                .filter(x -> x.getText().equals(text))
+                .filter(x -> x.getContent().equals(text))
                 .collect(Collectors.toList());
     }
 
@@ -59,5 +59,10 @@ public class FileMessageRepository implements MessageRepository {
     @Override
     public void deleteByChannelId(UUID channelId) {
         findAllByChannelId(channelId).forEach(x -> deleteById(x.getId()));
+    }
+
+    @Override
+    public void deleteAll(){
+        IOUtils.deleteAll(directory);
     }
 }

@@ -2,5 +2,5 @@ package com.sprint.mission.discodeit.dto;
 
 import java.util.UUID;
 
-public record UserUpdateRequest(UUID id, String username, String email, String password) {
+public record UserUpdateRequest(String newUsername, String newEmail, String newPassword) {
 }
