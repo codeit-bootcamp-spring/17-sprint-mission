@@ -8,5 +8,9 @@ spring:
 
 discodeit:
   repository:
-    type: jcf
+    type: file
     file-directory: .discodeit
+
+logging:
+  level:
+    org.springframework.web: DEBUG

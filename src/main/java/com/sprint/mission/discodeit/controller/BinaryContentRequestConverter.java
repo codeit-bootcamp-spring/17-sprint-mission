@@ -12,7 +12,7 @@ import java.util.Optional;
 
 //바이너리데이터로 업로드한 파일을 서비스가 받을수 있는 형태로 변환하는 클래스 메시지컨트롤러도 같이씀
 // MultipartFile으 HTTP 요청을 다루는 타입이라서 이 클래스도 controller 패키지에 둡니다.
-@Component
+
 public class BinaryContentRequestConverter {
     private BinaryContentRequestConverter() {
 
@@ -36,7 +36,7 @@ public class BinaryContentRequestConverter {
     }
 
     // 파일 여러개 바꾸기. 파일이 없다면 빈 리스트 리턴
-    public static List<BinaryContentCreateRequest> toRequest(List<MultipartFile> files) {
+    public static List<BinaryContentCreateRequest> toRequests(List<MultipartFile> files) {
         List<BinaryContentCreateRequest> requests =new ArrayList<>();
         if (files == null) {
             return requests;

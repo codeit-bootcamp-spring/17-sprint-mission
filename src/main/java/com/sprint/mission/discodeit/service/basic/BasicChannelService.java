@@ -36,7 +36,7 @@ public class BasicChannelService implements ChannelService {
     }
     @Override
     public ChannelDto createPrivate(PrivateChannelCreateRequest request) {
-        Channel channel = channelRepository.save(new Channel(Channel.ChannelType.PRIVATE, null, null));
+        Channel channel = channelRepository.save(new Channel(Channel.ChannelType.PRIVATE, request.name() , null));
         for (UUID userId : request.participantIds()) {
             readStatusRepository.save(new ReadStatus(userId, channel.getId(), channel.getCreatedAt()));
         }
