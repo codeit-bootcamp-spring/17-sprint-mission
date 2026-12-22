@@ -16,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import com.sprint.mission.discodeit.controller.api.UserApi;
 
 import java.io.IOException;
 import java.util.List;
@@ -25,11 +26,11 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/users")
-public class UserController {
+public class UserController implements UserApi {
 
   private final UserService userService;
   private final UserStatusService userStatusService;
-
+  @Override
   @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
   public ResponseEntity<User> create(
       @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
@@ -42,8 +43,9 @@ public class UserController {
         .status(HttpStatus.CREATED)
         .body(createdUser);
   }
-
-  @PatchMapping(path = "/{userId}")
+  @Override
+  @PatchMapping(path = "/{userId}",
+          consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
   public ResponseEntity<User> update(@PathVariable("userId") UUID userId,
       @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
       @RequestPart(value = "profile", required = false) MultipartFile profile
@@ -55,7 +57,7 @@ public class UserController {
         .status(HttpStatus.OK)
         .body(updatedUser);
   }
-
+  @Override
   @DeleteMapping(path = "/{userId}")
   public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
     userService.delete(userId);
@@ -63,7 +65,7 @@ public class UserController {
         .status(HttpStatus.NO_CONTENT)
         .build();
   }
-
+  @Override
   @GetMapping
   public ResponseEntity<List<UserDto>> findAll() {
     List<UserDto> users = userService.findAll();
@@ -71,7 +73,7 @@ public class UserController {
         .status(HttpStatus.OK)
         .body(users);
   }
-
+  @Override
   @PatchMapping(path = "/{userId}/userStatus")
   public ResponseEntity<UserStatus> updateUserStatusByUserId(@PathVariable("userId") UUID userId,
       @RequestBody UserStatusUpdateRequest request) {
