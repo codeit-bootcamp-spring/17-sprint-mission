@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ChannelApi;
 import com.sprint.mission.discodeit.dto.ChannelDto;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
@@ -17,11 +18,13 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/channels")
 @RequiredArgsConstructor
-public class ChannelController {
+public class ChannelController implements ChannelApi {
     private final ChannelService channelService;
 
     // POST /api/channels/public
+
     @PostMapping(path = "/public")
+    @Override
     public ResponseEntity<ChannelDto> createPublic(
             @RequestBody PublicChannelCreateRequest request
     ) {
@@ -30,6 +33,7 @@ public class ChannelController {
 
     // POST /api/channels/private
     @PostMapping(path = "/private")
+    @Override
     public ResponseEntity<ChannelDto> createPrivate(
             @RequestBody PrivateChannelCreateRequest request
     ) {
@@ -39,6 +43,7 @@ public class ChannelController {
 
     // GET /api/channels
     @GetMapping
+    @Override
     public ResponseEntity<List<ChannelDto>> findAll(
             @RequestParam("userId") UUID userId
     ) {
@@ -47,6 +52,7 @@ public class ChannelController {
 
     // PATCH /api/channels/{channelId}
     @PatchMapping(path = "/{channelId}")
+    @Override
     public ResponseEntity<ChannelDto> update(
             @PathVariable("channelId") UUID channelId,
             @RequestBody PublicChannelUpdateRequest request
@@ -56,6 +62,7 @@ public class ChannelController {
 
     // DELETE /api/channels/{channelId}
     @DeleteMapping(path = "/{channelId}")
+    @Override
     public ResponseEntity<Void> delete(
             @PathVariable("channelId") UUID channelId
     ) {
