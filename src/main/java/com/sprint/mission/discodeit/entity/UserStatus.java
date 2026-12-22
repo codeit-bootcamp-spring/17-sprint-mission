@@ -8,21 +8,22 @@ import java.util.UUID;
 
 @Getter
 public class UserStatus extends Entity{
+    private static final long serialVersionUID = 1L;
 
     private final UUID userId;
-    private Instant lastUpdateAt;
+    private Instant lastActiveAt;
 
     public UserStatus(UUID userId){
         this.userId = userId;
-        this.lastUpdateAt = Instant.now();
+        this.lastActiveAt = Instant.now();
     }
 
     public void updateLastUpdateAt(Instant newLastActiveAt){
-        this.lastUpdateAt = newLastActiveAt;
+        this.lastActiveAt = newLastActiveAt;
         updateTimestamp();
     }
 
-    public boolean isLoggedIn(){
-        return lastUpdateAt.isAfter(Instant.now().minus(Duration.ofMinutes(5)));
+    public boolean isOnline(){
+        return lastActiveAt.isAfter(Instant.now().minus(Duration.ofMinutes(5)));
     }
 }

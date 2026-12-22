@@ -34,6 +34,11 @@ public class BasicUserStatusService implements UserStatusService {
     }
 
     @Override
+    public UserStatus findByUserId(UUID userId) {
+        return userStatusRepository.findByUserId(userId).orElseThrow(() -> new NoSuchElementException("Status를 찾을 수 없습니다: " + userId));
+    }
+
+    @Override
     public List<UserStatus> findAll() {
         return userStatusRepository.findAll();
     }

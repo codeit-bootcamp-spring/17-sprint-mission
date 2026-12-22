@@ -4,6 +4,7 @@ import lombok.Getter;
 
 @Getter
 public class BinaryContent extends BaseEntity {
+    private static final long serialVersionUID = 1L;
     private final String fileName;
     private final String contentType;
     private final byte[] bytes;
@@ -12,5 +13,9 @@ public class BinaryContent extends BaseEntity {
         this.fileName = fileName;
         this.contentType = contentType;
         this.bytes = bytes;
+    }
+
+    public long getSize(){
+        return bytes.length;
     }
 }
