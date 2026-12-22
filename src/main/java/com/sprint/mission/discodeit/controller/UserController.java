@@ -5,7 +5,6 @@ import com.sprint.mission.discodeit.dto.request.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.request.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.request.UserStatusUpdateRequest;
 import com.sprint.mission.discodeit.dto.request.UserUpdateRequest;
-import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
@@ -13,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,8 +19,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
+@RestController
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
 public class UserController {
@@ -39,40 +36,37 @@ public class UserController {
     }
 
     @RequestMapping(path = "/create", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-
-    public ResponseEntity<User> create(@RequestPart("userCreateRequest") UserCreateRequest userCreateRequest, @RequestPart(value = "profile", required = false) MultipartFile profile) {
+    public ResponseEntity<UserDto> create(@RequestPart("userCreateRequest") UserCreateRequest userCreateRequest, @RequestPart(value = "profile", required = false) MultipartFile profile) {
 
         Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
 
-        User createUser = userService.create(userCreateRequest, profileRequest);
+        UserDto createUser = userService.create(userCreateRequest, profileRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createUser);
     }
 
     @RequestMapping(path = "/update", method = RequestMethod.PUT, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-
-    public ResponseEntity<User> update(@RequestParam("userId") UUID useId, @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest, @RequestPart(value = "profile", required = false) MultipartFile profile) {
+    public ResponseEntity<UserDto> update(@RequestParam("userId") UUID userId, @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest, @RequestPart(value = "profile", required = false) MultipartFile profile) {
 
         Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
 
-        User updateUser = userService.update(useId, userUpdateRequest, profileRequest);
+        UserDto updateUser = userService.update(userId, userUpdateRequest, profileRequest);
 
         return ResponseEntity.ok(updateUser);
     }
 
     @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
-    public ResponseEntity<User> delete(@RequestParam("userId") UUID useId) {
+    public ResponseEntity<Void> delete(@RequestParam("userId") UUID userId) {
 
-        userService.delete(useId);
+        userService.delete(userId);
 
         return ResponseEntity.noContent().build();
     }
 
     @RequestMapping(path = "/updateUserStatusByUserId", method = RequestMethod.PUT)
+    public ResponseEntity<UserStatus> updateUserStatusByUserId(@RequestParam("userId") UUID userId, @RequestBody UserStatusUpdateRequest request) {
 
-    public ResponseEntity<UserStatus> updateUserstatusByUserId(@RequestParam("userId") UUID useId, @RequestBody UserStatusUpdateRequest request) {
-
-        UserStatus updateStatus = userStatusService.updateByUserId(useId, request);
+        UserStatus updateStatus = userStatusService.updateByUserId(userId, request);
 
         return ResponseEntity.ok(updateStatus);
     }
