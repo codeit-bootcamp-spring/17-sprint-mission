@@ -1,7 +1,7 @@
 # 스프린트 미션 5: RESTful API, Swagger 문서, 프론트엔드 연동, 배포
 
-- 배포 주소: https://(배포 주소).up.railway.app
-- API 문서(Swagger UI): https://(배포 주소).up.railway.app/swagger-ui/index.html
+- 배포 주소: [https://(배포 주소).up.railway.app](https://17-sprint-mission-production-e94f6b3d.up.railway.app/)
+- API 문서(Swagger UI): [https://(배포 주소).up.railway.app/](https://17-sprint-mission-production-e94f6b3d.up.railway.app/swagger-ui/index.html)
 - Postman 컬렉션: `postman/discodeit.postman_collection.json`
 
 > 배포 환경은 데이터를 서버 디스크(`data/`)에 저장해서, 재배포하면 데이터가 초기화된다. 접속했을 때 비어 있으면 회원가입부터 해 주세요.
@@ -70,7 +70,8 @@ oasdiff로 제공된 스펙(Base)과 우리 `/v3/api-docs`(Revision)를 비교�
 ### 스펙과 일부러 다르게 둔 것
 
 - **사용자 등록·수정·로그인 응답은 스펙의 `User` 대신 `UserDto`를 쓴다.** 비밀번호가 응답에 실려 브라우저 개발자 도구, 로그, 프론트엔드 저장소에 남지 않게 하기 위해서다. `UserDto`에는 password를 뺀 `User`의 필드가 모두 있어서 프론트엔드 연동에는 영향이 없다.
-- **로그인 실패는 "사용자 없음"과 "비밀번호 틀림"을 구분하지 않고 둘 다 400으로 응답한다.** 스펙은 404와 400으로 나뉘어 있지만, 응답 코드로 가입된 username을 알아낼 수 없게(사용자 열거 방지) 하나로 두었다. 문서(`@ApiResponse`)도 실제 동작에 맞게 400만 적었다.
+- **로그인 실패는 "사용자 없음"과 "비밀번호 틀림"을 구분하지 않고 둘 다 401로 응답한다.** 스펙은 404와 400으로 나뉘어 있지만, 응답 코드로 가입된 username을 알아낼 수 없게(사용자 열거 방지) 하나로 두었다. 중복 가입 같은 다른 400과 구분되도록 인증 실패 전용 예외(`AuthenticationFailedException`)를 만들어 401로 매핑했다. 제공된 프론트엔드도 401일 때 "아이디 또는 비밀번호가 올바르지 않습니다."를 보여 준다. (미션 4 리뷰 반영)
+- **채널 생성·수정 응답은 스펙의 `Channel` 대신 `ChannelDto`를 쓴다.** 조회와 같은 모양으로 맞춰 클라이언트가 채널 응답을 한 가지로 다룰 수 있게 했다. 필드가 늘어나기만 해서 프론트엔드와 호환된다. (미션 4 리뷰 반영)
 - **문서의 서버 주소(`servers`)를 비워 두었다.** 스펙은 `http://localhost:8080`이지만, 그렇게 적으면 배포 주소의 Swagger UI에서 보낸 요청이 보는 사람의 컴퓨터로 간다. 비워 두면 springdoc이 접속한 주소를 자동으로 넣는다.
 
 ## 3. Swagger 문서 (springdoc-openapi)

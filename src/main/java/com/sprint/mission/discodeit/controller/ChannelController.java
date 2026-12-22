@@ -4,7 +4,6 @@ import com.sprint.mission.discodeit.dto.request.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.dto.request.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.request.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.response.ChannelDto;
-import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.service.ChannelService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -16,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.ErrorResponse;
+import com.sprint.mission.discodeit.dto.response.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,8 +35,8 @@ public class ChannelController {
             method = RequestMethod.POST,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    public ResponseEntity<Channel> createPublic(@RequestBody PublicChannelCreateRequest request) {
-        Channel createdChannel = channelService.createPublic(request);
+    public ResponseEntity<ChannelDto> createPublic(@RequestBody PublicChannelCreateRequest request) {
+        ChannelDto createdChannel = channelService.createPublic(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
@@ -48,8 +47,8 @@ public class ChannelController {
             method = RequestMethod.POST,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    public ResponseEntity<Channel> createPrivate(@RequestBody PrivateChannelCreateRequest request) {
-        Channel createdChannel = channelService.createPrivate(request);
+    public ResponseEntity<ChannelDto> createPrivate(@RequestBody PrivateChannelCreateRequest request) {
+        ChannelDto createdChannel = channelService.createPrivate(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
@@ -64,12 +63,12 @@ public class ChannelController {
             method = RequestMethod.PATCH,
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    public ResponseEntity<Channel> update(
+    public ResponseEntity<ChannelDto> update(
             @Parameter(description = "수정할 Channel ID")
             @PathVariable("channelId") UUID channelId,
             @RequestBody PublicChannelUpdateRequest request
     ) {
-        Channel updatedChannel = channelService.update(channelId, request);
+        ChannelDto updatedChannel = channelService.update(channelId, request);
         return ResponseEntity.ok(updatedChannel);
     }
 
