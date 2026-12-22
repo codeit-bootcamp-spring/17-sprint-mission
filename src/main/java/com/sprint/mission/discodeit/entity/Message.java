@@ -20,7 +20,7 @@ public class Message implements Serializable {
     private Instant updatedAt;
 
     // 고유 필드
-    public String content;
+    private String content;
     private final UUID channelId;
     private final UUID authorId;
     private final List<UUID> attachmentIds;
