@@ -24,7 +24,7 @@ public class IOUtils {
         return directory.resolve(id + ".ser");
     }
 
-    public static <T extends Serializable> void save(Path filePath, T data){
+    public static synchronized <T extends Serializable> void save(Path filePath, T data){
         try(FileOutputStream fos = new FileOutputStream(filePath.toFile());
             ObjectOutputStream oos = new ObjectOutputStream(fos);
         ){
@@ -34,7 +34,7 @@ public class IOUtils {
         }
     }
 
-    public static <T> List<T> load(Path directory, Class<T> type){
+    public static synchronized <T> List<T> load(Path directory, Class<T> type){
         if(Files.exists(directory)){
             try(var paths = Files.list(directory)) {
                 List<T> list = paths
@@ -59,7 +59,7 @@ public class IOUtils {
         }
     }
 
-    public static <T> T loadOne(Path filePath, Class<T> type){
+    public static synchronized <T> T loadOne(Path filePath, Class<T> type){
         if(!Files.exists(filePath)){
             return null;
         }
@@ -72,7 +72,7 @@ public class IOUtils {
         }
     }
 
-    public static void delete(Path filePath){
+    public static synchronized void delete(Path filePath){
         try{
             Files.deleteIfExists(filePath);
         } catch (IOException e) {
@@ -80,7 +80,7 @@ public class IOUtils {
         }
     }
 
-    public static void deleteAll(Path directory){
+    public static synchronized void deleteAll(Path directory){
         if(!Files.exists(directory)){
             return;
         }
