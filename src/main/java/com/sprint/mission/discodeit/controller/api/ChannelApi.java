@@ -51,5 +51,7 @@ public interface ChannelApi {
 
     @Operation(summary = "해당 User의 참가 Channel목록 조회")
     @ApiResponse(responseCode = "200", description = "Channel 목록 조회 성공")
+    @ApiResponse(responseCode = "404", description = "해당 User를 찾을 수 없음",
+    content = @Content(examples = @ExampleObject(value = "User with id {userId} not found")))
     public ResponseEntity<List<ChannelDto>> findAllByUserId(@Parameter(description = "해당 User의 ID")UUID userId);
 }
