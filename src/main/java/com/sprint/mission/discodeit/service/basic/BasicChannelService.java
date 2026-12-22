@@ -34,6 +34,7 @@ public class BasicChannelService implements ChannelService {
         return channelRepository.save(channel);
     }
 
+    @Override
     public Channel createPrivate(PrivateChannelCreateRequest request) {
         List<UUID> participantIds = request.participantIds();
 

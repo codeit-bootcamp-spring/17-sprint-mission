@@ -28,11 +28,6 @@ public class BasicUserService implements UserService {
     private final UserStatusRepository userStatusRepository;
 
     @Override
-    // 이전 코드
-//    public User create(String username, String email, String password) {
-//        User user = new User(username, email, password, null);
-//        return userRepository.save(user);
-//    }
     public UserDto create(UserCreateRequest userCreateRequest,
                        Optional<BinaryContentCreateRequest> profileCreateRequest) {
         String username = userCreateRequest.username();
