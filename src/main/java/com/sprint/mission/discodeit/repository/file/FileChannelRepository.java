@@ -3,48 +3,55 @@ package com.sprint.mission.discodeit.repository.file;
 import com.sprint.mission.discodeit.utils.SerializedFileStore;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Repository
 @ConditionalOnProperty(prefix = "discodeit.repository", name = "type", havingValue = "file")
 public class FileChannelRepository implements ChannelRepository {
+// --- Fields ---
     private final Path DIRECTORY;
     private static final String PRE_FIX = "channel_";
     private static final String POST_FIX = ".ser";
 
+// --- Constructors ---
     public FileChannelRepository(
             @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
     ) {
         this.DIRECTORY = Path.of(fileDirectory).resolve(Channel.class.getSimpleName());
     }
 
+// --- ChannelRepository Implementation ---
     @Override
-    public Channel save(Channel entity) {
-        Objects.requireNonNull(entity, "Channel은 null일 수 없음.");
+    public Channel save(Channel channel) {
+        ValidationUtils.requireNonNull(channel, "channel");
 
-        return SerializedFileStore.serialize(entity, getPath(entity.getId()));
+        SerializedFileStore.serialize(channel, getPath(channel.getId()));
+        return channel;
     }
 
     @Override
-    public Channel findById(UUID id) {
+    public Optional<Channel> findById(UUID id) {
+        ValidationUtils.requireNonNull(id, "id");
+
         return SerializedFileStore.deserialize(Channel.class, getPath(id));
     }
 
     @Override
     public List<Channel> findAllById(List<UUID> ids) {
+        ValidationUtils.requireNonNull(ids, "ids");
+
         return ids.stream()
-                .map(this::getPath)
-                .map(path -> SerializedFileStore.deserialize(Channel.class, path))
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+                .map(this::findById)
+                .flatMap(Optional::stream)
+                .toList();
     }
 
     @Override
@@ -53,15 +60,18 @@ public class FileChannelRepository implements ChannelRepository {
                 .filter(path -> path.getFileName().toString().startsWith(PRE_FIX))
                 .filter(path -> path.getFileName().toString().endsWith(POST_FIX))
                 .map(path -> SerializedFileStore.deserialize(Channel.class, path))
-                .filter(Objects::nonNull)
+                .flatMap(Optional::stream)
                 .toList();
     }
 
     @Override
-    public boolean delete(UUID id) {
-        return SerializedFileStore.deleteFile(getPath(id));
+    public void deleteById(UUID id) {
+        ValidationUtils.requireNonNull(id, "id");
+
+        SerializedFileStore.deleteFile(getPath(id));
     }
 
+// --- Private Methods ---
     private Path getPath() {
         return DIRECTORY;
     }

@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface ReadStatusRepository {
 
-    ReadStatus save(ReadStatus entity);
+    ReadStatus save(ReadStatus readStatus);
     Optional<ReadStatus> findById(UUID id);
     List<ReadStatus> findAll();
     List<ReadStatus> findAllByUserId(UUID userId);

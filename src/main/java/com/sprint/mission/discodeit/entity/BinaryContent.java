@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.Getter;
 
 import java.io.Serial;
@@ -20,11 +21,21 @@ public class BinaryContent  implements Serializable {
     private final String contentType;
     private final byte[] bytes;
 
-    public BinaryContent(String fileName, String contentType, byte[] bytes, Instant createdAt) {
+    public BinaryContent(String fileName, String contentType, byte[] bytes) {
+        ValidationUtils.requireNonBlank(fileName, "fileName");
+        ValidationUtils.requireNonBlank(contentType, "contentType");
+        ValidationUtils.requireNonEmpty(bytes, "bytes");
+
         this.id = UUID.randomUUID();
+        this.createdAt = Instant.now();
+
         this.fileName = fileName;
         this.contentType = contentType;
-        this.bytes = bytes;
-        this.createdAt = createdAt;
+        this.bytes = bytes.clone();
+    }
+
+// --- Getter ---
+    public byte[] getBytes() {
+        return bytes.clone();
     }
 }

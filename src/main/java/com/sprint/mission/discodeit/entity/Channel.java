@@ -1,51 +1,82 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.Getter;
+import org.jspecify.annotations.Nullable;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 @Getter
 public class Channel implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
-    
+
     /// 도메인 공통 필드
     private final UUID id;
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private ChannelType type;
+    private final ChannelType type;
+    @Nullable
     private String name;
+    @Nullable
     private String description;
 
-    public Channel(ChannelType type, String name, String description, Instant createdAt) {
+    private Channel(ChannelType type, @Nullable String name, @Nullable String description) {
+        ValidationUtils.requireNonNull(type, "type");
+
         this.id = UUID.randomUUID();
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+
         this.type = type;
         this.name = name;
         this.description = description;
-        this.createdAt = createdAt;
-        this.updatedAt = this.createdAt;
     }
 
-    public Channel update(ChannelType type, String name, String serverId, Instant updatedAt) {
-        this.type = type;
+    public static Channel createPublic(String name, String description) {
+        ValidationUtils.requireNonBlank(name, "name");
+        ValidationUtils.requireNonNull(description, "description");
+
+        return new Channel(ChannelType.PUBLIC, name, description);
+    }
+
+    public static Channel createPrivate() {
+        return new Channel(ChannelType.PRIVATE, null, null);
+    }
+
+    public boolean update(String name, String description) {
+        if (this.type == ChannelType.PRIVATE) {
+            throw new IllegalStateException("PRIVATE 채널은 수정할 수 없습니다.");
+        }
+        ValidationUtils.requireNonBlank(name, "name");
+        ValidationUtils.requireNonNull(description, "description");
+
+        if (Objects.equals(this.name, name) &&
+                Objects.equals(this.description, description)) {
+            return false;
+        }
+
+        this.updatedAt = Instant.now();
+
         this.name = name;
-        this.description = serverId;
-        this.updatedAt = updatedAt;
-        return this;
+        this.description = description;
+        return true;
     }
 
     @Override
     public String toString() {
         return getClass().getSimpleName() + '{' +
-                name +
-                '(' + id + ')' + ',' +
-                " createdAt=" + createdAt + ',' +
-                " updatedAt=" + updatedAt + ',' +
-                " description=" + description + ')' +
-                "}";
+                "id=" + id +
+                ", type=" + type +
+                ", name=" + name +
+                ", description=" + description +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                '}';
     }
 }

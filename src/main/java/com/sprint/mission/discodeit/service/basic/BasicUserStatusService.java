@@ -6,43 +6,37 @@ import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
 import com.sprint.mission.discodeit.service.UserStatusService;
+import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class BasicUserStatusService implements UserStatusService {
+    // --- Fields ---
     private final UserStatusRepository userStatusRepository;
     private final UserRepository userRepository;
 
+    // --- UserStatusService Implementation ---
     @Override
     public UserStatus create(UserStatusCreateRequest request) {
-        UUID userId = request.userId();
+        ValidationUtils.requireNonNull(request, "request");
+        UUID userId = userRepository.findById(request.userId()).orElseThrow().getId();
 
-        if (userRepository.findById(userId) == null) {
-            throw new IllegalArgumentException("사용자를 찾을 수 없습니다.");
-        }
-        if (userStatusRepository.findByUserId(userId).isPresent()) {
+        userStatusRepository.findByUserId(userId).ifPresent(s -> {
             throw new IllegalArgumentException("이 사용자의 UserStatus가 이미 있습니다.");
-        }
-        if (request.lastActiveAt() == null) {
-            throw new IllegalArgumentException("마지막 접속 시간이 필요합니다.");
-        }
+        });
+        UserStatus userStatus = new UserStatus(userId, request.lastActiveAt());
 
-        return userStatusRepository.save(
-                new UserStatus(userId, request.lastActiveAt(), Instant.now())
-        );
+        return userStatusRepository.save(userStatus);
     }
 
     @Override
     public UserStatus find(UUID id) {
-        return userStatusRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("유효하지 않은 id"));
+        return userStatusRepository.findById(id).orElseThrow();
     }
 
     @Override
@@ -52,18 +46,22 @@ public class BasicUserStatusService implements UserStatusService {
 
     @Override
     public UserStatus update(UUID id, UserStatusUpdateRequest request) {
-        UserStatus entity = find(id);
-        entity.update(request.lastActiveAt());
-        return userStatusRepository.save(entity);
+        UserStatus userStatus = userStatusRepository.findById(id).orElseThrow();
+        ValidationUtils.requireNonNull(request, "request");
+
+        if (userStatus.update(request.newLastActiveAt()))
+            userStatusRepository.save(userStatus);
+        return userStatus;
     }
 
     @Override
     public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request) {
-        UserStatus entity = userStatusRepository.findByUserId(userId)
-                .orElseThrow(() -> new NoSuchElementException("유효하지 않은 userId"));
+        UserStatus userStatus = userStatusRepository.findByUserId(userId).orElseThrow();
+        ValidationUtils.requireNonNull(request, "request");
 
-        entity.update(request.lastActiveAt());
-        return userStatusRepository.save(entity);
+        if (userStatus.update(request.newLastActiveAt()))
+            userStatusRepository.save(userStatus);
+        return userStatus;
     }
 
     @Override

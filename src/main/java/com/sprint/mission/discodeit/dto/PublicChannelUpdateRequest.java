@@ -1,4 +1,10 @@
 package com.sprint.mission.discodeit.dto;
 
-public record PublicChannelUpdateRequest(String name, String description) {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+public record PublicChannelUpdateRequest(
+        @NotBlank String newName,
+        @NotNull String newDescription
+) {
 }

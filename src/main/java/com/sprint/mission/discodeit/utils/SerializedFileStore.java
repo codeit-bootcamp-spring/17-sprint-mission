@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -16,7 +17,7 @@ public final class SerializedFileStore {
     private SerializedFileStore() {
     }
 
-    public static <T extends Serializable> T serialize(T object, Path path) {
+    public static <T extends Serializable> void serialize(T object, Path path) {
         Path dir = createPath(path.getParent());
         Path temp = dir.resolve("temp_" + System.currentTimeMillis());
 
@@ -29,16 +30,14 @@ public final class SerializedFileStore {
         } catch (IOException e) {
             throw new RuntimeException("직렬화 실패: " + path, e);
         }
-
-        return object;
     }
 
-    public static <T extends Serializable> T deserialize(Class<T> objectType, Path path) {
+    public static <T extends Serializable> Optional<T> deserialize(Class<T> objectType, Path path) {
         try (FileInputStream fis = new FileInputStream(path.toFile());
              ObjectInputStream ois = new ObjectInputStream(fis)) {
-            return objectType.cast(ois.readObject());
+            return Optional.of(objectType.cast(ois.readObject()));
         } catch (NoSuchFileException | FileNotFoundException e) {
-            return null;
+            return Optional.empty();
         }
         catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException("역직렬화 실패: " + path, e);

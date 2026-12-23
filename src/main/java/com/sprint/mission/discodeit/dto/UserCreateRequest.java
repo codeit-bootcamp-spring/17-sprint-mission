@@ -1,4 +1,10 @@
 package com.sprint.mission.discodeit.dto;
 
-public record UserCreateRequest(String username, String email, String password) {
+import jakarta.validation.constraints.NotBlank;
+
+public record UserCreateRequest(
+        @NotBlank String username,
+        @NotBlank String email,
+        @NotBlank String password
+) {
 }
