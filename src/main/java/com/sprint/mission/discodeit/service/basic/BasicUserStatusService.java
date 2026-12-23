@@ -72,8 +72,8 @@ public class BasicUserStatusService implements UserStatusService {
     // 2. 유저의 UserState 조회
     UserStatus status =
         userStatusRepository
-            .findById(userId)
-            .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
+            .findByUserId(userId)
+            .orElseThrow(() -> new NoSuchElementException("사용자 상태를 찾을 수 없습니다. id=" + userId));
 
     // 3. 접속 시간을 업데이트
     return update(status.getId(), userStatusUpdateRequest);

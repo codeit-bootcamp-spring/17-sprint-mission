@@ -32,9 +32,9 @@ public class ChannelController implements ChannelApi {
   @PostMapping(path = "/private")
   @Override
   public ResponseEntity<ChannelDto> createPrivate(
-      @RequestBody PrivateChannelCreateRequest request) {
+      @RequestBody PrivateChannelCreateRequest privateChannelCreateRequest) {
 
-    ChannelDto createdChannel = channelService.create(request);
+    ChannelDto createdChannel = channelService.create(privateChannelCreateRequest);
     return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
   }
 
@@ -48,8 +48,9 @@ public class ChannelController implements ChannelApi {
   @PatchMapping(path = "/{channelId}")
   @Override
   public ResponseEntity<ChannelDto> updatePublic(
-      @PathVariable UUID channelId, @RequestBody PublicChannelUpdateRequest request) {
-    ChannelDto channel = channelService.update(channelId, request);
+      @PathVariable UUID channelId,
+      @RequestBody PublicChannelUpdateRequest publicChannelUpdateRequest) {
+    ChannelDto channel = channelService.update(channelId, publicChannelUpdateRequest);
     return ResponseEntity.ok(channel);
   }
 

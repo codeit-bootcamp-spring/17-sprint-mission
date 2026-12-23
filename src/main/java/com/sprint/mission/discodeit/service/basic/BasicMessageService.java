@@ -129,7 +129,7 @@ public class BasicMessageService implements MessageService {
         message.getUpdatedAt(),
         message.getContent(),
         message.getChannelId(),
-        message.getUserId(),
+        message.getAuthorId(),
         message.getAttachmentIds());
   }
 }

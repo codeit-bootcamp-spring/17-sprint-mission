@@ -39,9 +39,10 @@ public class BasicChannelService implements ChannelService {
   }
 
   @Override
-  public ChannelDto create(PrivateChannelCreateRequest request) {
+  public ChannelDto create(PrivateChannelCreateRequest privateChannelCreateRequest) {
 
-    if (request.participantIds() == null || request.participantIds().isEmpty()) {
+    if (privateChannelCreateRequest.participantIds() == null
+        || privateChannelCreateRequest.participantIds().isEmpty()) {
       throw new IllegalArgumentException("participantIds는 비워 둘 수 없습니다.");
     }
 
@@ -49,7 +50,7 @@ public class BasicChannelService implements ChannelService {
     Channel channel = channelRepository.save(new Channel(ChannelType.PRIVATE, null, null));
 
     // 비공개 채널의 모든 참가자들 정보를 담아 하나씩 저장
-    for (UUID userId : request.participantIds()) {
+    for (UUID userId : privateChannelCreateRequest.participantIds()) {
       readStatusRepository.save(new ReadStatus(userId, channel.getId(), channel.getCreatedAt()));
     }
     return toDto(channel);
@@ -83,12 +84,15 @@ public class BasicChannelService implements ChannelService {
   }
 
   @Override
-  public ChannelDto update(UUID channelId, PublicChannelUpdateRequest request) {
+  public ChannelDto update(UUID channelId, PublicChannelUpdateRequest publicChannelUpdateRequest) {
     Channel channel = findChannel(channelId);
     if (channel.getChannelType() == ChannelType.PRIVATE) {
       throw new IllegalArgumentException("비공개 채널은 변경할 수 없습니다.");
     }
-    channel.update(channel.getChannelType(), request.newName(), request.newDescription());
+    channel.update(
+        channel.getChannelType(),
+        publicChannelUpdateRequest.newName(),
+        publicChannelUpdateRequest.newDescription());
     channelRepository.save(channel);
     return toDto(channel);
   }
