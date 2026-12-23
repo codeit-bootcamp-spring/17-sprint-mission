@@ -100,12 +100,12 @@ public class BasicUserService implements UserService {
                 .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
     }
 
-    private UserDto toDto(User user){
-        boolean online = userStatusRepository.findByUserId(user.getId())
+    private UserDto toDto(User user) {
+        Boolean online = userStatusRepository.findByUserId(user.getId())
                 .map(UserStatus::isOnline)
                 .orElse(false);
+
         return new UserDto(user.getId(), user.getCreatedAt(), user.getUpdatedAt(),
                 user.getUsername(), user.getEmail(), user.getProfileId(), online);
     }
-
 }

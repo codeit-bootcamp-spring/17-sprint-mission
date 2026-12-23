@@ -36,4 +36,7 @@ out/
 ### VS Code ###
 .vscode/
 
-file-data/
+.idea/
+.discodeit/
+file-data-map/
+.file-data/
