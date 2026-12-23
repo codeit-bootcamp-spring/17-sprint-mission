@@ -11,14 +11,17 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface MessageService {
-  MessageDto create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments);
+  MessageDto create(
+      MessageCreateRequest messageCreateRequest, List<BinaryContentCreateRequest> attachments);
 
   MessageDto find(UUID messageId);
 
   List<MessageDto> findAllByChannelId(UUID channelId);
 
   MessageDto update(
-      UUID messageId, MessageUpdateRequest request, List<BinaryContentCreateRequest> attachments);
+      UUID messageId,
+      MessageUpdateRequest messageUpdateRequest,
+      List<BinaryContentCreateRequest> attachments);
 
   void delete(UUID messageId);
 

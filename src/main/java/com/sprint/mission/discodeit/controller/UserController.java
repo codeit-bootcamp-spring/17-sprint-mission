@@ -27,12 +27,12 @@ public class UserController implements UserApi {
   @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
   @Override
   public ResponseEntity<UserDto> create(
-      @RequestPart("request") UserCreateRequest request,
+      @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
       @RequestPart(value = "profile", required = false) MultipartFile profile) {
     // 파일이 있으면 Service가 받는 DTO로 바꿈
     Optional<BinaryContentCreateRequest> profileRequest =
         BinaryContentRequestConverter.toRequest(profile);
-    UserDto createdUser = userService.create(request, profileRequest);
+    UserDto createdUser = userService.create(userCreateRequest, profileRequest);
     return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
   }
 
@@ -48,6 +48,7 @@ public class UserController implements UserApi {
   @Override
   public ResponseEntity<UserDto> update(
       @PathVariable("userId") UUID userId,
+      // ※ API 명세에서는 UserUpdateRequest 에 newPassword 가 없어 warning 발생하지만 해당 필드는 추가 안함
       @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
       @RequestPart(value = "profile", required = false) MultipartFile profile) {
     Optional<BinaryContentCreateRequest> profileRequest =
@@ -67,8 +68,10 @@ public class UserController implements UserApi {
   @PatchMapping(path = "/{userId}/userStatus")
   @Override
   public ResponseEntity<UserStatus> updateUserStatusByUserId(
-      @PathVariable("userId") UUID userId, @RequestBody UserStatusUpdateRequest request) {
-    UserStatus updatedUserStatus = userStatusService.updateByUserId(userId, request);
+      @PathVariable("userId") UUID userId,
+      @RequestBody UserStatusUpdateRequest userStatusUpdateRequest) {
+    UserStatus updatedUserStatus =
+        userStatusService.updateByUserId(userId, userStatusUpdateRequest);
     return ResponseEntity.ok(updatedUserStatus);
   }
 }

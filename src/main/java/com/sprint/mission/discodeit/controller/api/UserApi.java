@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,13 +28,14 @@ public interface UserApi {
       description = "같은 email 또는 username를 사용하는 User가 이미 존재함. 필수 요소가 비어 있음",
       content =
           @Content(
+              mediaType = "*/*",
               examples = {
                 @ExampleObject(value = "이미 있는 username입니다: id= {username}"),
                 @ExampleObject(value = "이미 있는 email입니다: id= {userEmail}"),
                 @ExampleObject(value = "username, email, password는 비워 둘 수 없습니다.")
               }))
   ResponseEntity<UserDto> create(
-      @Parameter(description = "User 생성 정보") UserCreateRequest request,
+      @Parameter(description = "User 생성 정보") UserCreateRequest userCreateRequest,
       @Parameter(description = "User 프로필 이미지") MultipartFile profile);
 
   @Operation(summary = "User 정보 수정")
@@ -43,6 +45,7 @@ public interface UserApi {
       description = "같은 email 또는 username를 사용하는 User가 이미 존재함",
       content =
           @Content(
+              mediaType = "*/*",
               examples = {
                 @ExampleObject(value = "이미 있는 username입니다: id= {username}"),
                 @ExampleObject(value = "이미 있는 email입니다: id= {userEmail}")
@@ -53,7 +56,7 @@ public interface UserApi {
       content = @Content(examples = @ExampleObject(value = "사용자를 찾을 수 없습니다. id= {userId}")))
   ResponseEntity<UserDto> update(
       @Parameter(description = "수정할 User ID") UUID userId,
-      @Parameter(description = "수정할 User 정보") UserUpdateRequest request,
+      @Parameter(description = "수정할 User 정보") UserUpdateRequest userUpdateRequest,
       @Parameter(description = "수정할 User 프로필 이미지") MultipartFile profile);
 
   @Operation(summary = "User 삭제")
@@ -72,9 +75,10 @@ public interface UserApi {
   @ApiResponse(responseCode = "200", description = "User 온라인 상태가 성공적으로 업데이트됨")
   @ApiResponse(
       responseCode = "404",
-      description = "해당 User의 UserStatus를 찾을 수 없음",
+      description = "User를 찾을 수 없음",
       content = @Content(examples = @ExampleObject(value = "사용자를 찾을 수 없습니다. id= {userId}")))
   ResponseEntity<UserStatus> updateUserStatusByUserId(
       @Parameter(description = "상태를 변경할 User ID") UUID userId,
-      @Parameter(description = "변경할 User 온라인 상태 정보") UserStatusUpdateRequest request);
+      @Parameter(description = "변경할 User 온라인 상태 정보")
+          UserStatusUpdateRequest userStatusUpdateRequest);
 }

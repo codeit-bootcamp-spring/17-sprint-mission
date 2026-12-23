@@ -12,14 +12,16 @@ import java.util.UUID;
 
 public interface UserService {
 
-  UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile);
+  UserDto create(UserCreateRequest userCreateRequest, Optional<BinaryContentCreateRequest> profile);
 
   UserDto find(UUID userId);
 
   List<UserDto> findAll();
 
   UserDto update(
-      UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile);
+      UUID userId,
+      UserUpdateRequest userUpdateRequest,
+      Optional<BinaryContentCreateRequest> profile);
 
   void delete(UUID userId);
 }

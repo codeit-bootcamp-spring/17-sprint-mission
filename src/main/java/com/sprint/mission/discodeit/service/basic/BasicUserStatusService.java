@@ -25,17 +25,19 @@ public class BasicUserStatusService implements UserStatusService {
   private final UserRepository userRepository;
 
   @Override
-  public UserStatus create(UserStatusCreateRequest request) {
+  public UserStatus create(UserStatusCreateRequest userStatusCreateRequest) {
     userRepository
-        .findById(request.userId())
-        .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + request.userId()));
+        .findById(userStatusCreateRequest.userId())
+        .orElseThrow(() ->
+            new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userStatusCreateRequest.userId()));
 
     // 요청으로 들어온 userId 를 리파지토리에서 검색하고, 존재한다면 예외 발생
-    if (userStatusRepository.findByUserId(request.userId()).isPresent()) {
+    if (userStatusRepository.findByUserId(userStatusCreateRequest.userId()).isPresent()) {
       throw new IllegalArgumentException("사용자 상태가 이미 존재합니다.");
     }
 
-    UserStatus userStatus = new UserStatus(request.userId(), request.lastActiveAt());
+    UserStatus userStatus =
+        new UserStatus(userStatusCreateRequest.userId(), userStatusCreateRequest.lastActiveAt());
     userStatusRepository.save(userStatus);
     return userStatus;
   }
@@ -53,15 +55,15 @@ public class BasicUserStatusService implements UserStatusService {
   }
 
   @Override
-  public UserStatus update(UUID id, UserStatusUpdateRequest request) {
+  public UserStatus update(UUID id, UserStatusUpdateRequest userStatusUpdateRequest) {
 
     UserStatus status = find(id);
-    status.update(request.newLastActiveAt());
+    status.update(userStatusUpdateRequest.newLastActiveAt());
     return userStatusRepository.save(status);
   }
 
   @Override
-  public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request) {
+  public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest userStatusUpdateRequest) {
     // 1. 유저 조회
     if (!userRepository.existsById(userId)) {
       throw new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId);
@@ -74,7 +76,7 @@ public class BasicUserStatusService implements UserStatusService {
             .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
 
     // 3. 접속 시간을 업데이트
-    return update(status.getId(), request);
+    return update(status.getId(), userStatusUpdateRequest);
   }
 
   @Override

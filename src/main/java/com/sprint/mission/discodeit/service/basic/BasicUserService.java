@@ -29,26 +29,27 @@ public class BasicUserService implements UserService {
   private final BinaryContentRepository binaryContentRepository;
 
   @Override
-  public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile) {
+  public UserDto create(
+      UserCreateRequest userCreateRequest, Optional<BinaryContentCreateRequest> profile) {
 
-    String username = request.username();
-    String email = request.email();
+    String username = userCreateRequest.username();
+    String email = userCreateRequest.email();
 
     if (username == null
         || username.isBlank()
         || email == null
         || email.isBlank()
-        || request.password() == null
-        || request.password().isBlank()) {
+        || userCreateRequest.password() == null
+        || userCreateRequest.password().isBlank()) {
       throw new IllegalArgumentException("username, email, password는 비워 둘 수 없습니다.");
     }
 
     // 저장 전 이름과 이메일 중복 확인
-    if (userRepository.existsByUsername(request.username())) {
-      throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
+    if (userRepository.existsByUsername(userCreateRequest.username())) {
+      throw new IllegalArgumentException("이미 있는 username입니다: " + userCreateRequest.username());
     }
-    if (userRepository.existsByEmail(request.email())) {
-      throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
+    if (userRepository.existsByEmail(userCreateRequest.email())) {
+      throw new IllegalArgumentException("이미 있는 email입니다: " + userCreateRequest.email());
     }
     // 프로필 이미지가 있다면 BinaryContent 로 저장 후 id 를 받음
     UUID profileId = null;
@@ -62,9 +63,9 @@ public class BasicUserService implements UserService {
     User user =
         userRepository.save(
             new User(
-                request.username(),
-                request.email(),
-                request.password(),
+                userCreateRequest.username(),
+                userCreateRequest.email(),
+                userCreateRequest.password(),
                 profileId)); // 첫 생성이므로 프로필 없을 수 있음
     userStatusRepository.save(new UserStatus(user.getId(), Instant.now()));
     return toDto(user);
@@ -82,20 +83,22 @@ public class BasicUserService implements UserService {
 
   @Override
   public UserDto update(
-      UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
+      UUID userId,
+      UserUpdateRequest userUpdateRequest,
+      Optional<BinaryContentCreateRequest> profile) {
 
     User user = findUser(userId);
 
-    Optional<User> sameNameUser = userRepository.findByUsername(request.newUsername());
-    Optional<User> sameEmailUser = userRepository.findByEmail(request.newEmail());
+    Optional<User> sameNameUser = userRepository.findByUsername(userUpdateRequest.newUsername());
+    Optional<User> sameEmailUser = userRepository.findByEmail(userUpdateRequest.newEmail());
 
     // 같은 이름이 존재하고 && 타인이라면 -> 변경자의 이름과 변경하려는 이름이 다르다면
-    if (sameNameUser.isPresent() && !user.getUsername().equals(request.newUsername())) {
-      throw new IllegalArgumentException("이미 있는 username입니다: " + request.newUsername());
+    if (sameNameUser.isPresent() && !user.getUsername().equals(userUpdateRequest.newUsername())) {
+      throw new IllegalArgumentException("이미 있는 username입니다: " + userUpdateRequest.newUsername());
     }
     // 같은 이메일이 존재하고 && 타인이라면 -> 변경자의 이메일과 변경하려는 이메일이 다르다면
-    if (sameEmailUser.isPresent() && !user.getEmail().equals(request.newEmail())) {
-      throw new IllegalArgumentException("이미 있는 email입니다: " + request.newEmail());
+    if (sameEmailUser.isPresent() && !user.getEmail().equals(userUpdateRequest.newEmail())) {
+      throw new IllegalArgumentException("이미 있는 email입니다: " + userUpdateRequest.newEmail());
     }
 
     UUID profileId = user.getProfileId();
@@ -112,7 +115,7 @@ public class BasicUserService implements UserService {
         binaryContentRepository.deleteById(user.getProfileId());
       }
     }
-    user.update(request.newUsername(), request.newEmail(), profileId);
+    user.update(userUpdateRequest.newUsername(), userUpdateRequest.newEmail(), profileId);
 
     Optional<UserStatus> userStatus = userStatusRepository.findByUserId(userId);
     if (userStatus.isPresent()) {

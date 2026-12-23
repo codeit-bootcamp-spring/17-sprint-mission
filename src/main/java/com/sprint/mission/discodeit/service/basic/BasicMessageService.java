@@ -27,13 +27,13 @@ public class BasicMessageService implements MessageService {
 
   @Override
   public MessageDto create(
-      MessageCreateRequest request, List<BinaryContentCreateRequest> attachments) {
+      MessageCreateRequest messageCreateRequest, List<BinaryContentCreateRequest> attachments) {
     // 1. 채널과 작성자 존재 여부 확인
-    if (!channelRepository.existsById(request.channelId())) {
-      throw new NoSuchElementException("채널을 찾을 수 없습니다: id=" + request.channelId());
+    if (!channelRepository.existsById(messageCreateRequest.channelId())) {
+      throw new NoSuchElementException("채널을 찾을 수 없습니다: id=" + messageCreateRequest.channelId());
     }
-    if (!userRepository.existsById(request.userId())) {
-      throw new NoSuchElementException("사용자를 찾을 수 없습니다: id=" + request.userId());
+    if (!userRepository.existsById(messageCreateRequest.authorId())) {
+      throw new NoSuchElementException("사용자를 찾을 수 없습니다: id=" + messageCreateRequest.authorId());
     }
     List<UUID> attachmentIds = new ArrayList<>();
     // 2. 첨부 파일들을 하나씩 BinaryContent 로 저장해 id 를 리스트에 모음
@@ -46,7 +46,11 @@ public class BasicMessageService implements MessageService {
       attachmentIds.add(content.getId());
     }
     Message message =
-        new Message(request.content(), request.channelId(), request.userId(), attachmentIds);
+        new Message(
+            messageCreateRequest.content(),
+            messageCreateRequest.channelId(),
+            messageCreateRequest.authorId(),
+            attachmentIds);
     messageRepository.save(message);
     return toDto(message);
   }
@@ -63,7 +67,9 @@ public class BasicMessageService implements MessageService {
 
   @Override
   public MessageDto update(
-      UUID messageId, MessageUpdateRequest request, List<BinaryContentCreateRequest> attachments) {
+      UUID messageId,
+      MessageUpdateRequest messageUpdateRequest,
+      List<BinaryContentCreateRequest> attachments) {
     Message message = findMessage(messageId);
 
     List<UUID> attachmentIds = message.getAttachmentIds();
@@ -89,7 +95,7 @@ public class BasicMessageService implements MessageService {
       attachmentIds = newAttachmentIds;
     }
 
-    message.update(request.content(), attachmentIds);
+    message.update(messageUpdateRequest.content(), attachmentIds);
     messageRepository.save(message);
 
     return toDto(message);

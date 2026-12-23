@@ -10,13 +10,13 @@ import java.util.UUID;
 
 public interface ReadStatusService {
 
-  public ReadStatus create(ReadStatusCreateRequest request);
+  public ReadStatus create(ReadStatusCreateRequest readStatusCreateRequest);
 
   public ReadStatus find(UUID id);
 
   public List<ReadStatus> findAllByUserId(UUID userId);
 
-  public ReadStatus update(UUID id, ReadStatusUpdateRequest request);
+  public ReadStatus update(UUID id, ReadStatusUpdateRequest readStatusUpdateRequest);
 
   public void delete(UUID id);
 }

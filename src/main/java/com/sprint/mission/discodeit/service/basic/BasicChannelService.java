@@ -27,11 +27,14 @@ public class BasicChannelService implements ChannelService {
   private final MessageRepository messageRepository;
 
   @Override
-  public ChannelDto create(PublicChannelCreateRequest request) {
+  public ChannelDto create(PublicChannelCreateRequest publicChannelCreateRequest) {
 
     Channel channel =
         channelRepository.save(
-            new Channel(ChannelType.PUBLIC, request.channelName(), request.desc()));
+            new Channel(
+                ChannelType.PUBLIC,
+                publicChannelCreateRequest.name(),
+                publicChannelCreateRequest.description()));
     return toDto(channel);
   }
 
@@ -85,7 +88,7 @@ public class BasicChannelService implements ChannelService {
     if (channel.getChannelType() == ChannelType.PRIVATE) {
       throw new IllegalArgumentException("비공개 채널은 변경할 수 없습니다.");
     }
-    channel.update(channel.getChannelType(), request.channelName(), request.desc());
+    channel.update(channel.getChannelType(), request.newName(), request.newDescription());
     channelRepository.save(channel);
     return toDto(channel);
   }

@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.MessageApi;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageDto;
@@ -20,41 +21,46 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/messages")
 @RequiredArgsConstructor
-public class MessageController {
+public class MessageController implements MessageApi {
 
   private final MessageService messageService;
 
   @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Override
   public ResponseEntity<MessageDto> create(
-      @RequestPart("request") MessageCreateRequest request,
+      @RequestPart("messageCreateRequest") MessageCreateRequest messageCreateRequest,
       @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
 
     List<BinaryContentCreateRequest> attachmentRequests =
         BinaryContentRequestConverter.toRequests(attachments);
-    MessageDto createdMessage = messageService.create(request, attachmentRequests);
+    MessageDto createdMessage = messageService.create(messageCreateRequest, attachmentRequests);
     return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
   }
 
-  @GetMapping(path = "/{channelId}")
+  @GetMapping
+  @Override
   public ResponseEntity<List<MessageDto>> findAllByChannelId(
-      @PathVariable("channelId") UUID channelId) {
+      @RequestParam("channelId") UUID channelId) {
     List<MessageDto> messages = messageService.findAllByChannelId(channelId);
     return ResponseEntity.ok(messages);
   }
 
   @PatchMapping(path = "/{messageId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Override
   public ResponseEntity<MessageDto> update(
       @PathVariable("messageId") UUID messageId,
-      @RequestPart("request") MessageUpdateRequest request,
+      @RequestPart("request") MessageUpdateRequest messageUpdateRequest,
       @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
     // 첨부 파일 수정
     List<BinaryContentCreateRequest> attachmentRequests =
         BinaryContentRequestConverter.toRequests(attachments);
-    MessageDto updatedMessage = messageService.update(messageId, request, attachmentRequests);
+    MessageDto updatedMessage =
+        messageService.update(messageId, messageUpdateRequest, attachmentRequests);
     return ResponseEntity.ok(updatedMessage);
   }
 
   @DeleteMapping(path = "/{messageId}")
+  @Override
   public ResponseEntity<Void> delete(@PathVariable("messageId") UUID messageId) {
     messageService.delete(messageId);
     return ResponseEntity.noContent().build();
