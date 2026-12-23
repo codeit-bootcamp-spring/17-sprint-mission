@@ -115,7 +115,20 @@ public class BasicUserService implements UserService {
         binaryContentRepository.deleteById(user.getProfileId());
       }
     }
-    user.update(userUpdateRequest.newUsername(), userUpdateRequest.newEmail(), profileId);
+
+    // 수정 시 변경되지 않은 값에 null 이 들어가지 않도록 방지
+    String newName = userUpdateRequest.newUsername();
+    String newEmail = userUpdateRequest.newEmail();
+
+    if (newName == null || newName.isBlank()) {
+      newName = user.getUsername();
+    }
+    if (newEmail == null || newEmail.isBlank()) {
+      newEmail = user.getEmail();
+    }
+
+    user.update(newName, newEmail, profileId);
+    userRepository.save(user);
 
     Optional<UserStatus> userStatus = userStatusRepository.findByUserId(userId);
     if (userStatus.isPresent()) {
