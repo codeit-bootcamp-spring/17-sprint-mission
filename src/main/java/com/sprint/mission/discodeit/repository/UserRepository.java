@@ -7,19 +7,20 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserRepository {
-    User save(User user);
 
-    Optional<User> findById(UUID id);
+  User save(User user);
 
-    List<User> findAll();
+  Optional<User> findById(UUID id);
 
-    boolean existsById(UUID id);
+  Optional<User> findByUsername(String username);
 
-    void deleteById(UUID id);
+  List<User> findAll();
 
-    Optional<User> findByUsername(String username);
+  boolean existsById(UUID id);
 
-    boolean existsByUsername(String username);
+  void deleteById(UUID id);
 
-    boolean existsByEmail(String email);
+  boolean existsByEmail(String email);
+
+  boolean existsByUsername(String username);
 }
