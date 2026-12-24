@@ -24,4 +24,6 @@ public interface UserService {
       Optional<BinaryContentCreateRequest> profile);
 
   void delete(UUID userId);
+
+  UserDto toDto(User user);
 }

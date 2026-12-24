@@ -101,8 +101,10 @@ public class BasicUserService implements UserService {
       throw new IllegalArgumentException("이미 있는 email입니다: " + userUpdateRequest.newEmail());
     }
 
+    // 기존 프로필 저장
     UUID profileId = user.getProfileId();
 
+    // 수정하려는 프로필이 있다면 repository 에 저장
     if (profile.isPresent()) {
       BinaryContentCreateRequest p = profile.get();
       profileId =
@@ -162,7 +164,8 @@ public class BasicUserService implements UserService {
         .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
   }
 
-  private UserDto toDto(User user) {
+  @Override
+  public UserDto toDto(User user) {
     boolean isOnline =
         userStatusRepository.findByUserId(user.getId()).map(UserStatus::isOnline).orElse(false);
     return new UserDto(
