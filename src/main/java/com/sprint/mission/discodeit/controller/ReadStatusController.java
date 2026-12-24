@@ -22,9 +22,10 @@ public class ReadStatusController implements ReadStatusApi {
 
   @PostMapping
   @Override
-  public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request) {
+  public ResponseEntity<ReadStatus> create(
+      @RequestBody ReadStatusCreateRequest readStatusCreateRequest) {
 
-    ReadStatus createdReadStatus = readStatusService.create(request);
+    ReadStatus createdReadStatus = readStatusService.create(readStatusCreateRequest);
     return ResponseEntity.status(HttpStatus.CREATED).body(createdReadStatus);
   }
 
@@ -40,9 +41,9 @@ public class ReadStatusController implements ReadStatusApi {
   @Override
   public ResponseEntity<ReadStatus> update(
       @PathVariable("readStatusId") UUID readStatusId,
-      @RequestBody ReadStatusUpdateRequest request) {
+      @RequestBody ReadStatusUpdateRequest readStatusUpdateRequest) {
 
-    ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
+    ReadStatus updatedReadStatus = readStatusService.update(readStatusId, readStatusUpdateRequest);
     return ResponseEntity.ok(updatedReadStatus);
   }
 }

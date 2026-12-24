@@ -49,7 +49,7 @@ public class MessageController implements MessageApi {
   @Override
   public ResponseEntity<MessageDto> update(
       @PathVariable("messageId") UUID messageId,
-      @RequestPart("request") MessageUpdateRequest messageUpdateRequest,
+      @RequestPart("messageUpdateRequest") MessageUpdateRequest messageUpdateRequest,
       @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) {
     // 첨부 파일 수정
     List<BinaryContentCreateRequest> attachmentRequests =
