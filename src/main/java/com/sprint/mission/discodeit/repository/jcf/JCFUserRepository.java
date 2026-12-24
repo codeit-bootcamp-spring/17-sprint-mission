@@ -7,64 +7,58 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
-@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "jcf", matchIfMissing = true)
+@ConditionalOnProperty(
+    name = "discodeit.repository.type",
+    havingValue = "jcf",
+    matchIfMissing = true)
 @Repository
 public class JCFUserRepository implements UserRepository {
 
-    private final Map<UUID, User> data = new HashMap<>();
+  private final Map<UUID, User> data = new HashMap<>();
 
-    @Override
-    public User save(User user) {
-        data.put(user.getId(), user);
-        return user;
-    }
+  @Override
+  public User save(User user) {
+    data.put(user.getId(), user);
+    return user;
+  }
 
-    @Override
-    public boolean existsById(UUID userId) {
-        return data.containsKey(userId);
-    }
+  @Override
+  public boolean existsById(UUID userId) {
+    return data.containsKey(userId);
+  }
 
-    @Override
-    public Optional<User> findById(UUID userId) {
-        return Optional.ofNullable(data.get(userId));
-    }
+  @Override
+  public Optional<User> findById(UUID userId) {
+    return Optional.ofNullable(data.get(userId));
+  }
 
-    @Override
-    public List<User> findAll() {
-        return new ArrayList<>(data.values());
-    }
+  @Override
+  public List<User> findAll() {
+    return new ArrayList<>(data.values());
+  }
 
-    @Override
-    public User deleteById(UUID userId) {
-        return data.remove(userId);
-    }
+  @Override
+  public User deleteById(UUID userId) {
+    return data.remove(userId);
+  }
 
-    @Override
-    public Optional<User> findByUserName(String username) {
-        return findAll().stream()
-                .filter(user -> user.getUsername().equals(username))
-                .findFirst();
-    }
+  @Override
+  public Optional<User> findByUsername(String username) {
+    return findAll().stream().filter(user -> user.getUsername().equals(username)).findFirst();
+  }
 
-    @Override
-    public boolean existsByUserName(String username) {
-        return findAll().stream().anyMatch(
-                user -> user.getUsername().equals(username)
-        );
-    }
+  @Override
+  public boolean existsByUsername(String username) {
+    return findAll().stream().anyMatch(user -> user.getUsername().equals(username));
+  }
 
-    @Override
-    public Optional<User> findByUserEmail(String email) {
-        return findAll().stream()
-                .filter(user -> user.getEmail().equals(email))
-                .findFirst();
-    }
+  @Override
+  public Optional<User> findByEmail(String email) {
+    return findAll().stream().filter(user -> user.getEmail().equals(email)).findFirst();
+  }
 
-
-    @Override
-    public boolean existsByEmail(String email) {
-        return findAll().stream().anyMatch(
-                user -> user.getEmail().equals(email)
-        );
-    }
+  @Override
+  public boolean existsByEmail(String email) {
+    return findAll().stream().anyMatch(user -> user.getEmail().equals(email));
+  }
 }

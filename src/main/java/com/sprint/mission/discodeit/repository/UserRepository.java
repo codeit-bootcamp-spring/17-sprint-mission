@@ -8,14 +8,21 @@ import java.util.UUID;
 
 public interface UserRepository {
 
-    User save(User user);
-    Optional<User> findById(UUID userId);
-    List<User> findAll();
-    boolean existsById(UUID userId);
-    User deleteById(UUID userId);
+  User save(User user);
 
-    Optional<User> findByUserName(String username);
-    boolean existsByUserName(String username);
-    Optional<User> findByUserEmail(String email);
-    boolean existsByEmail(String email);
+  Optional<User> findById(UUID userId);
+
+  List<User> findAll();
+
+  boolean existsById(UUID userId);
+
+  User deleteById(UUID userId);
+
+  Optional<User> findByUsername(String username);
+
+  boolean existsByUsername(String username);
+
+  Optional<User> findByEmail(String email);
+
+  boolean existsByEmail(String email);
 }

@@ -6,6 +6,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-public record ChannelDto(UUID id, ChannelType channelType, String channelName,
-                         String desc, List<UUID> participantIds, Instant lastMessageAt) {
-}
+public record ChannelDto(
+    UUID id,
+    ChannelType type,
+    String name,
+    String description,
+    List<UUID> participantIds,
+    Instant lastMessageAt) {}

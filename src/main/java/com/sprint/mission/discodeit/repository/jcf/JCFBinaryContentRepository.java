@@ -8,35 +8,38 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
-@ConditionalOnProperty(name = "discodeit.repository.type", havingValue = "jcf", matchIfMissing = true)
+@ConditionalOnProperty(
+    name = "discodeit.repository.type",
+    havingValue = "jcf",
+    matchIfMissing = true)
 @Repository
 public class JCFBinaryContentRepository implements BinaryContentRepository {
 
-    private final Map<UUID, BinaryContent> data = new HashMap<>();
+  private final Map<UUID, BinaryContent> data = new HashMap<>();
 
-    @Override
-    public BinaryContent save(BinaryContent binaryContent) {
-        data.put(binaryContent.getId(), binaryContent);
-        return binaryContent;
-    }
+  @Override
+  public BinaryContent save(BinaryContent binaryContent) {
+    data.put(binaryContent.getId(), binaryContent);
+    return binaryContent;
+  }
 
-    @Override
-    public Optional<BinaryContent> findById(UUID binaryContentId) {
-        return Optional.ofNullable(data.get(binaryContentId));
-    }
+  @Override
+  public Optional<BinaryContent> findById(UUID binaryContentId) {
+    return Optional.ofNullable(data.get(binaryContentId));
+  }
 
-    @Override
-    public List<BinaryContent> findAll() {
-        return new ArrayList<>(data.values());
-    }
+  @Override
+  public List<BinaryContent> findAll() {
+    return new ArrayList<>(data.values());
+  }
 
-    @Override
-    public boolean existsById(UUID binaryContentId) {
-        return data.containsKey(binaryContentId);
-    }
+  @Override
+  public boolean existsById(UUID binaryContentId) {
+    return data.containsKey(binaryContentId);
+  }
 
-    @Override
-    public BinaryContent deleteById(UUID binaryContentId) {
-        return data.remove(binaryContentId);
-    }
+  @Override
+  public BinaryContent deleteById(UUID binaryContentId) {
+    return data.remove(binaryContentId);
+  }
 }
