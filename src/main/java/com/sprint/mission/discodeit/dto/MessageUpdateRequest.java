@@ -1,4 +1,8 @@
 package com.sprint.mission.discodeit.dto;
 
-public record MessageUpdateRequest(String content) {
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record MessageUpdateRequest(
+        @JsonProperty("newContent") String content
+) {
 }
