@@ -1,40 +1,43 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.dto.BinaryContentDto;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.service.BinaryContentService;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.List;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/binaryContent")
+@RestController
+@RequestMapping("/api/binaryContents")
 @RequiredArgsConstructor
 public class BinaryContentController {
+
     private final BinaryContentService binaryContentService;
 
-    //GET /api/binaryContent/find?binaryContentId=...
-    @RequestMapping(path = "/find", method = RequestMethod.GET)
-    public ResponseEntity<BinaryContent> find(
-            @RequestParam("binaryContentId") UUID binaryContentId
+    //GET /api/binaryContents/{binaryContentId}
+    @GetMapping("/{binaryContentId}")
+    public ResponseEntity<BinaryContentDto> find(
+            @PathVariable("binaryContentId") UUID binaryContentId
     ) {
         BinaryContent binaryContent = binaryContentService.find(binaryContentId);
 
-        return ResponseEntity.ok(binaryContent);
+        return ResponseEntity.ok(BinaryContentDto.from(binaryContent));
     }
 
-    //GET /api/binaryContent/findAllByIdIn?binaryContentIds=id1,id2
-    @RequestMapping(path = "/findAllByIdIn", method = RequestMethod.GET)
-    public ResponseEntity<List<BinaryContent>> findAllByIdIn(
+    //GET /api/binaryContents?binaryContentIds=id1,id2
+    @GetMapping
+    public ResponseEntity<List<BinaryContentDto>> findAllByIdIn(
             @RequestParam("binaryContentIds") List<UUID> binaryContentIds
     ) {
-        List<BinaryContent> binaryContents =
-                binaryContentService.findAllByIdIn(binaryContentIds);
+        List<BinaryContentDto> binaryContents =
+                binaryContentService.findAllByIdIn(binaryContentIds)
+                        .stream()
+                        .map(BinaryContentDto::from)
+                        .toList();
 
         return ResponseEntity.ok(binaryContents);
     }
