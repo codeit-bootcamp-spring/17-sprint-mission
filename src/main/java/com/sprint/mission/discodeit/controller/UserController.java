@@ -59,9 +59,9 @@ public class UserController {
         Optional<BinaryContentCreateRequest> profileRequest =
                 BinaryContentRequestConverter.toRequest(profile);
 
-        UserDto createUser = userService.create(userCreateRequest, profileRequest);
+        UserDto createdUser = userService.create(userCreateRequest, profileRequest);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(createUser);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
     //PUT /api/user/update?userId=...
@@ -78,13 +78,13 @@ public class UserController {
         Optional<BinaryContentCreateRequest> profileRequest =
                 BinaryContentRequestConverter.toRequest(profile);
 
-        UserDto updateUser = userService.update(
+        UserDto updatedUser = userService.update(
                 userId,
                 userUpdateRequest,
                 profileRequest
         );
 
-        return ResponseEntity.ok(updateUser);
+        return ResponseEntity.ok(updatedUser);
     }
     // DELETE /api/user/delete?userId=...
     @RequestMapping(

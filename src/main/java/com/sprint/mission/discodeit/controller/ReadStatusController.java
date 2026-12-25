@@ -38,9 +38,9 @@ public class ReadStatusController {
             @RequestParam("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
     ) {
-        ReadStatus updateReadStatus = readStatusService.update(readStatusId, request);
+        ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
 
-        return ResponseEntity.ok(updateReadStatus);
+        return ResponseEntity.ok(updatedReadStatus);
     }
 
     //GET /api/readStatus/findAllByUserId?userId=...

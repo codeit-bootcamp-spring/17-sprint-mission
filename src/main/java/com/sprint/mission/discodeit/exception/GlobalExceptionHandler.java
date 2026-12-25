@@ -29,7 +29,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<String> handleMaxUploadSizeExceeded(
             MaxUploadSizeExceededException e) {
-        return ResponseEntity.status(413)
-                .body("첨부파일 크기는 10MB를 초과할 수 없습니다.");
+        return ResponseEntity
+                .status(HttpStatus.CONTENT_TOO_LARGE)
+                .body("업로드 크기 제한을 초과했습니다."
+                + "파일당 최대 10MB, 업로드 전체 용량은 최대 30MB입니다.");
     }
 }
