@@ -9,21 +9,20 @@ import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.List;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/readStatus")
+@RestController
+@RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
 public class ReadStatusController {
+
     private final ReadStatusService readStatusService;
 
-    //POST /api/readStatus/create
-    @RequestMapping(path = "/create", method = RequestMethod.POST)
+    //POST /api/readStatuses
+    @PostMapping
     public ResponseEntity<ReadStatus> create(
             @RequestBody ReadStatusCreateRequest request
     ) {
@@ -32,10 +31,10 @@ public class ReadStatusController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdReadStatus);
     }
 
-    //PUT /api/readStatus/update?readStatusId=...
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
+    //PATCH /api/readStatuses/{readStatusId}
+    @PatchMapping("/{readStatusId}")
     public ResponseEntity<ReadStatus> update(
-            @RequestParam("readStatusId") UUID readStatusId,
+            @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
     ) {
         ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
@@ -43,8 +42,8 @@ public class ReadStatusController {
         return ResponseEntity.ok(updatedReadStatus);
     }
 
-    //GET /api/readStatus/findAllByUserId?userId=...
-    @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
+    //GET /api/readStatuses?userId=...
+    @GetMapping
     public ResponseEntity<List<ReadStatus>> findAllByUserId(
             @RequestParam("userId") UUID userId
     ) {
