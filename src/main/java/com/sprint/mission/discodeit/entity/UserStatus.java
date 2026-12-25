@@ -12,15 +12,15 @@ public class UserStatus implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private UUID id;
-    private Instant createAt;
-    private Instant updateAt;
+    private Instant createdAt;
+    private Instant updatedAt;
 
     private UUID userId;
     private Instant lastActiveAt;
 
     public UserStatus(UUID userId, Instant lastActiveAt){
         this.id = UUID.randomUUID();
-        this.createAt = Instant.now();
+        this.createdAt = Instant.now();
 
         this.userId = userId;
         this.lastActiveAt = lastActiveAt;
@@ -29,7 +29,7 @@ public class UserStatus implements Serializable {
     public void update(Instant newLastActiveAt){
         if(newLastActiveAt != null && !newLastActiveAt.equals(this.lastActiveAt)){
             this.lastActiveAt = newLastActiveAt;
-            this.updateAt = Instant.now();
+            this.updatedAt = Instant.now();
         }
     }
 

@@ -25,6 +25,7 @@ public class Message implements Serializable {
         this.createdAt = Instant.now();
         this.channelId = channelId;
         this.authorId = authorId;
+        this.content = content;
         this.attachmentIds = attachmentIds;
     }
 

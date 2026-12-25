@@ -1,6 +1,8 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ReadStatusApi;
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
+import com.sprint.mission.discodeit.dto.ReadStatusDto;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.service.ReadStatusService;
@@ -13,31 +15,35 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/readStatus")
+@RestController
+@RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
-public class ReadStatusController {
+public class ReadStatusController implements ReadStatusApi {
     private final ReadStatusService readStatusService;
 
-    @RequestMapping(path = "/create", method = RequestMethod.POST)
-    public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request) {
+    @PostMapping
+    @Override
+    public ResponseEntity<ReadStatusDto> create(@RequestBody ReadStatusCreateRequest request) {
         ReadStatus created = readStatusService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ReadStatusDto.from(created));
     }
 
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
-    public ResponseEntity<ReadStatus> update(
-            @RequestParam("readStatusId") UUID readStatusId,
+    @PatchMapping(path = "/{readStatusId}")
+    @Override
+    public ResponseEntity<ReadStatusDto> update(
+            @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
     ) {
         ReadStatus updated = readStatusService.update(readStatusId, request);
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(ReadStatusDto.from(updated));
     }
 
-    @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
-    public ResponseEntity<List<ReadStatus>> findAllByUserId(@RequestParam("userId") UUID userId) {
-        List<ReadStatus> readStatuses = readStatusService.findAllByUserId(userId);
+    @GetMapping
+    @Override
+    public ResponseEntity<List<ReadStatusDto>> findAllByUserId(@RequestParam("userId") UUID userId) {
+        List<ReadStatusDto> readStatuses = readStatusService.findAllByUserId(userId).stream()
+                .map(ReadStatusDto::from)
+                .toList();
         return ResponseEntity.ok(readStatuses);
     }
 }

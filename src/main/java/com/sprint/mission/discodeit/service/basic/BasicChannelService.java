@@ -8,6 +8,7 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.ReadStatus;
+import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
@@ -25,6 +26,7 @@ public class BasicChannelService implements ChannelService {
     private final ChannelRepository channelRepository;
     private final ReadStatusRepository readStatusRepository;
     private final MessageRepository messageRepository;
+    private final BinaryContentRepository binaryContentRepository;
 
     @Override
     public ChannelDto createPublic(PublicChannelCreateRequest request){
@@ -84,8 +86,17 @@ public class BasicChannelService implements ChannelService {
             throw new NoSuchElementException("Channel with id " + channelId + " not found");
         }
 
-        messageRepository.deleteById(channelId);
-        readStatusRepository.deleteById(channelId);
+        messageRepository.findAll().stream()
+                .filter(message -> message.getChannelId().equals(channelId))
+                .forEach(
+                        message ->
+                        {message.getAttachmentIds().forEach(id -> binaryContentRepository.deleteById(id));
+                                messageRepository.deleteById(message.getId());}
+
+                );
+        readStatusRepository.findAll().stream()
+                .filter(readStatus -> readStatus.getChannelId().equals(channelId))
+                .forEach(readStatus -> readStatusRepository.deleteById(readStatus.getId()));
         channelRepository.deleteById(channelId);
     }
 

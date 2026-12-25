@@ -1,6 +1,9 @@
 package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.dto.ErrorResponseDto;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -24,20 +27,18 @@ public final class BinaryContentRequestConverter {
             );
             return Optional.of(request);
         }catch (IOException e){
-            throw new RuntimeException(e);
+            throw new IllegalStateException("파일을 읽는 중 오류가 발생했습니다: " + file.getOriginalFilename(), e);
         }
     }
 
     public static List<BinaryContentCreateRequest> toRequests(List<MultipartFile> files){
-        List<BinaryContentCreateRequest> requests = new ArrayList<>();
-        if(files == null){
-            return requests;
+        if(files == null || files.isEmpty()){
+            return List.of();
         }
 
-        for(MultipartFile file : files){
-            toRequest(file).ifPresent(requests::add);
-        }
-        return requests;
+        return files.stream()
+                .map(BinaryContentRequestConverter::toRequest)
+                .flatMap(Optional::stream)
+                .toList();
     }
-
 }

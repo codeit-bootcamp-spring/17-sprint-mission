@@ -64,10 +64,10 @@ public class BasicUserService implements UserService {
         User user = findUser(userId);
 
         if(!user.getUsername().equals(request.username()) && userRepository.existsByUsername(request.username())){
-          throw new IllegalStateException("이미 있는 username입니다: " + request.username());
+          throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
         }
         if(!user.getEmail().equals(request.email()) && userRepository.existsByEmail(request.email())){
-            throw new IllegalStateException("이미 있는 email입니다: " + request.email());
+            throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
         }
 
         UUID profileId = user.getProfileId();

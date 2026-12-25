@@ -12,8 +12,8 @@ public class ReadStatus implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private UUID id;
-    private Instant createAt;
-    private Instant updateAt;
+    private Instant createdAt;
+    private Instant updatedAt;
 
     private UUID userId;
     private UUID channelId;
@@ -21,7 +21,7 @@ public class ReadStatus implements Serializable {
 
     public ReadStatus(UUID userId, UUID channelId, Instant lastReadAt){
         this.id = UUID.randomUUID();
-        this.createAt = Instant.now();
+        this.createdAt = Instant.now();
 
         this.userId = userId;
         this.channelId = channelId;
@@ -31,12 +31,7 @@ public class ReadStatus implements Serializable {
     public void update(Instant newLastReadAt){
         if(newLastReadAt != null && !newLastReadAt.equals(this.lastReadAt)){
             this.lastReadAt = newLastReadAt;
-            this.updateAt = Instant.now();
+            this.updatedAt = Instant.now();
         }
-    }
-
-    public boolean isOnline(){
-        Instant fiveMinutesAgo = Instant.now().minus(Duration.ofMinutes(5));
-        return lastReadAt.isAfter(fiveMinutesAgo);
     }
 }
