@@ -50,3 +50,6 @@ data/
 
 # Discodeit File Repository
 .discodeit/
+
+# Discodeit File Repository Backup
+.discodeit-backup-*/
