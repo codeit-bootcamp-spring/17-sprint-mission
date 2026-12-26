@@ -57,7 +57,7 @@ public class FileUserStatusRepository implements UserStatusRepository{
     }
 
     @Override
-    public UserStatus save(UserStatus userStatus) {
+    public synchronized UserStatus save(UserStatus userStatus) {
         Map<UUID, UserStatus> data  = load();
 
         data.put(userStatus.getId(), userStatus);
@@ -67,22 +67,22 @@ public class FileUserStatusRepository implements UserStatusRepository{
     }
 
     @Override
-    public Optional<UserStatus> findById(UUID id) {
+    public synchronized Optional<UserStatus> findById(UUID id) {
         return Optional.ofNullable(load().get(id));
     }
 
     @Override
-    public List<UserStatus> findAll() {
+    public synchronized List<UserStatus> findAll() {
         return new ArrayList<>(load().values());
     }
 
     @Override
-    public boolean existsById(UUID id) {
+    public synchronized boolean existsById(UUID id) {
         return load().containsKey(id);
     }
 
     @Override
-    public void deleteById(UUID id) {
+    public synchronized void deleteById(UUID id) {
         Map<UUID, UserStatus> data = load();
 
         data.remove(id);
@@ -90,14 +90,14 @@ public class FileUserStatusRepository implements UserStatusRepository{
     }
 
     @Override
-    public Optional<UserStatus> findByUserId(UUID userId) {
+    public synchronized Optional<UserStatus> findByUserId(UUID userId) {
         return findAll().stream()
                 .filter(userStatus -> userStatus.getUserId().equals(userId))
                 .findFirst();
     }
 
     @Override
-    public void deleteByUserId(UUID userId) {
+    public synchronized void deleteByUserId(UUID userId) {
         findByUserId(userId).ifPresent(userStatus -> deleteById(userStatus.getId()));
     }
 }
