@@ -1,4 +1,9 @@
 package com.sprint.mission.discodeit.dto;
 
-public record PublicChannelUpdateRequest(String name, String description) {
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record PublicChannelUpdateRequest(
+        @JsonProperty("newName") String name,
+        @JsonProperty("newDescription") String description
+) {
 }

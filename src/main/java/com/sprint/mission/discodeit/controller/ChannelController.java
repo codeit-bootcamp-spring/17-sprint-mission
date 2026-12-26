@@ -1,30 +1,30 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ChannelApi;
 import com.sprint.mission.discodeit.dto.ChannelDto;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 
 import com.sprint.mission.discodeit.service.ChannelService;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.List;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/channel")
+@RestController
+@RequestMapping("/api/channels")
 @RequiredArgsConstructor
-public class ChannelController {
+public class ChannelController implements ChannelApi {
+
     private final ChannelService channelService;
 
-    // POST /api/channel/createPublic
-    @RequestMapping(path = "/createPublic", method = RequestMethod.POST)
+    // POST /api/channels/public
+    @Override
+    @PostMapping("/public")
     public ResponseEntity<ChannelDto> createPublic(
             @RequestBody PublicChannelCreateRequest request
     ) {
@@ -33,8 +33,9 @@ public class ChannelController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
-    //POST /api/channel/createPrivate
-    @RequestMapping(path = "/createPrivate", method = RequestMethod.POST)
+    //POST /api/channels/private
+    @Override
+    @PostMapping("/private")
     public ResponseEntity<ChannelDto> createPrivate(
             @RequestBody PrivateChannelCreateRequest request
     ) {
@@ -43,10 +44,11 @@ public class ChannelController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdChannel);
     }
 
-    //PUT /api/channel/update?channelId=...
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
+    //PATCH /api/channels/{channelId}
+    @Override
+    @PatchMapping("/{channelId}")
     public ResponseEntity<ChannelDto> update(
-            @RequestParam("channelId") UUID channelId,
+            @PathVariable("channelId") UUID channelId,
             @RequestBody PublicChannelUpdateRequest request
     ) {
         ChannelDto updatedChannel = channelService.update(channelId, request);
@@ -54,18 +56,20 @@ public class ChannelController {
         return ResponseEntity.ok(updatedChannel);
     }
 
-    //DELETE /api/channel/delete?channelId=...
-    @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
+    //DELETE /api/channels/{channelId}
+    @Override
+    @DeleteMapping("/{channelId}")
     public ResponseEntity<Void> delete(
-            @RequestParam("channelId") UUID channelId
+            @PathVariable("channelId") UUID channelId
     ) {
         channelService.delete(channelId);
 
         return ResponseEntity.noContent().build();
     }
 
-    //GET /api/channel/findAll?userId=....
-    @RequestMapping(path = "/findAll", method = RequestMethod.GET)
+    //GET /api/channels?userId=...
+    @Override
+    @GetMapping
     public ResponseEntity<List<ChannelDto>> findAll(
             @RequestParam("userId") UUID userId
     ) {
