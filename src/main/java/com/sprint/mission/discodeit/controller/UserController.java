@@ -11,6 +11,8 @@ import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
 
+import com.sprint.mission.discodeit.controller.api.UserApi;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
@@ -34,19 +36,21 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApi {
 
     private final UserService userService;
     private final UserStatusService userStatusService;
 
     //GET /api/users
+    @Override
     @GetMapping
     public ResponseEntity<List<UserDto>> findAll() {
-        List <UserDto> users = userService.findAll();
+        List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
     }
 
     //POST /api/users
+    @Override
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> create(
             @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
@@ -61,6 +65,7 @@ public class UserController {
     }
 
     //PATCH /api/users/{userId}
+    @Override
     @PatchMapping(
             path = "/{userId}",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -82,6 +87,7 @@ public class UserController {
         return ResponseEntity.ok(updatedUser);
     }
     // DELETE /api/users/{userId}
+    @Override
     @DeleteMapping("/{userId}")
     public ResponseEntity<Void> delete(
             @PathVariable("userId") UUID userId
@@ -91,7 +97,8 @@ public class UserController {
     }
 
     //PATCH /api/users/{userId}/userStatus
-   @PatchMapping("/{userId}/userStatus")
+    @Override
+    @PatchMapping("/{userId}/userStatus")
     public ResponseEntity<UserStatusDto> updateUserStatusByUserId(
             @PathVariable("userId") UUID userId,
             @RequestBody UserStatusUpdateRequest request
