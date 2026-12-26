@@ -77,20 +77,31 @@ public class BasicUserService implements UserService {
     public UserDto update(UUID userId, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
         //1. 사용자 조회
         User user = findUser(userId);
-        //2. 필수 입력값 검증
-        validateUserFields(
-                request.username(),
-                request.email(),
-                request.password()
-        );
+
+        //2. 변경 요청이 없는 항목은 기존 값 유지
+        String username = request.username() != null
+                ? request.username()
+                : user.getUsername();
+
+        String email = request.email() != null
+                ? request.email()
+                : user.getEmail();
+
+        String password = request.password() != null
+                ? request.password()
+                : user.getPassword();
+
+
+        //필수 입력값 검증
+        validateUserFields(username, email, password);
         //3. username, email 중복 확인
-        if (!user.getUsername().equals(request.username())
-                && userRepository.existsByUsername(request.username())) {
-            throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
+        if (!user.getUsername().equals(username)
+                && userRepository.existsByUsername(username)) {
+            throw new IllegalArgumentException("이미 있는 username입니다: " + username);
         }
-        if (!user.getEmail().equals(request.email())
-                && userRepository.existsByEmail(request.email())) {
-            throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
+        if (!user.getEmail().equals(email)
+                && userRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("이미 있는 email입니다: " + email);
         }
         //4. 새 프로필 이미지 저장 및 기존 프로필 삭제
         UUID profileId = user.getProfileId();
@@ -108,7 +119,7 @@ public class BasicUserService implements UserService {
             profileId = newProfileId;
         }
         //5. User 수정 후 다시 저장
-        user.update(request.username(), request.email(), request.password(), profileId);
+        user.update(username, email, password, profileId);
         userRepository.save(user);
 
         return  toDto(user);
