@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.MessageApi;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
@@ -20,11 +21,12 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/messages")
 @RequiredArgsConstructor
-public class MessageController {
+public class MessageController implements MessageApi {
 
     private final MessageService messageService;
 
     //POST /api/messages
+    @Override
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Message> create(
             @RequestPart("messageCreateRequest") MessageCreateRequest messageCreateRequest,
@@ -42,6 +44,7 @@ public class MessageController {
     }
 
     //PATCH /api/messages/{messageId}
+    @Override
     @PatchMapping("/{messageId}")
     public ResponseEntity<Message> update(
             @PathVariable("messageId") UUID messageId,
@@ -53,6 +56,7 @@ public class MessageController {
     }
 
     //DELETE /api/messages/{messageId}
+    @Override
     @DeleteMapping("/{messageId}")
     public ResponseEntity<Void> delete(
             @PathVariable("messageId") UUID messageId
@@ -62,6 +66,7 @@ public class MessageController {
         return ResponseEntity.noContent().build();
     }
     // GET /api/messages?channelId=...
+    @Override
     @GetMapping
     public ResponseEntity<List<Message>> findAllByChannelId(
             @RequestParam("channelId") UUID channelId
