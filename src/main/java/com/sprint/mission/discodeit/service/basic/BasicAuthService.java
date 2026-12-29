@@ -22,9 +22,9 @@ public class BasicAuthService implements AuthService {
     @Override
     public UserDto login(LoginRequest request){
         User user = userRepository.findAll().stream()
-                .filter(u -> request.userName().equals(u.getUserName()))
+                .filter(u -> request.username().equals(u.getUserName()))
                 .findFirst()
-                .orElseThrow(() -> new NoSuchElementException("존재하지 않는 사용자 입니다." + request.userName()));
+                .orElseThrow(() -> new NoSuchElementException("존재하지 않는 사용자 입니다." + request.username()));
 
         UserStatus userStatus = userStatusRepository.findByUserId(user.getId())
                 .orElseThrow(() -> new NoSuchElementException("유저 상태를 찾을 수 없습니다."));
