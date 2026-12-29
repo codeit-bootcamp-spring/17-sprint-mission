@@ -7,4 +7,11 @@ spring:
       max-request-size: 30MB
 
 server:
-  port: 8080
+  port: ${PORT:8080}
+
+springdoc:
+  override-with-generic-response: false
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

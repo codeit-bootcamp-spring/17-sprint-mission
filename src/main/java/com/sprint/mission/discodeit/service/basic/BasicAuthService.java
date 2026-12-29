@@ -4,6 +4,7 @@ import com.sprint.mission.discodeit.dto.request.LoginRequest;
 import com.sprint.mission.discodeit.dto.response.UserDto;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
+import com.sprint.mission.discodeit.exception.AuthenticationFailedException;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
 import com.sprint.mission.discodeit.service.AuthService;
@@ -27,7 +28,7 @@ public class BasicAuthService implements AuthService {
 
         // 비밀번호 비교
         if (!user.getPassword().equals(loginRequest.password())) {
-            throw new IllegalArgumentException("username 또는 password가 올바르지 않습니다.");
+            throw new AuthenticationFailedException("username 또는 password가 올바르지 않습니다.");
         }
 
         // UserDto로 바꿔서 돌려주기

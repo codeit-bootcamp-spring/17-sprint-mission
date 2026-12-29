@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ChannelRepository {
-    Channel save(Channel user);
+    Channel save(Channel channel);
     Optional<Channel> findById(UUID id);
     List<Channel> findAll();
     boolean existsById(UUID id);

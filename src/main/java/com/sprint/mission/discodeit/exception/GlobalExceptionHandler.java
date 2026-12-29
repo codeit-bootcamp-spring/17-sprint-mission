@@ -22,7 +22,13 @@ public class GlobalExceptionHandler {
         return toResponse(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
-    // 400: 요청 내용이 규칙 위반 (중복, PRIVATE 채널 수정, 로그인 실패 등)
+    // 401: 로그인 실패 (사용자 없음·비밀번호 틀림을 구분하지 않음)
+    @ExceptionHandler(AuthenticationFailedException.class)
+    public ResponseEntity<ErrorResponse> handleUnauthorized(AuthenticationFailedException e) {
+        return toResponse(HttpStatus.UNAUTHORIZED, e.getMessage());
+    }
+
+    // 400: 요청 내용이 규칙 위반 (중복, PRIVATE 채널 수정)
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleBadRequest(IllegalArgumentException e) {
         return toResponse(HttpStatus.BAD_REQUEST, e.getMessage());

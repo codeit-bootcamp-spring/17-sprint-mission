@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.controller;
+package com.sprint.mission.discodeit.converter;
 
 import com.sprint.mission.discodeit.dto.request.BinaryContentCreateRequest;
 import org.springframework.web.multipart.MultipartFile;

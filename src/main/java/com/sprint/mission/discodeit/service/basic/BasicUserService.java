@@ -28,15 +28,17 @@ public class BasicUserService implements UserService {
     private final UserStatusRepository userStatusRepository;
 
     @Override
-    // 이전 코드
-//    public User create(String username, String email, String password) {
-//        User user = new User(username, email, password, null);
-//        return userRepository.save(user);
-//    }
     public UserDto create(UserCreateRequest userCreateRequest,
                        Optional<BinaryContentCreateRequest> profileCreateRequest) {
         String username = userCreateRequest.username();
         String email = userCreateRequest.email();
+
+        // 추가: 필수 값이 비어 있으면 저장하기 전에 막는다. 전역 예외 처리가 400으로 바꾼다.
+        if (username == null || username.isBlank()
+                || email == null || email.isBlank()
+                || userCreateRequest.password() == null || userCreateRequest.password().isBlank()) {
+            throw new IllegalArgumentException("username, email, password는 비워 둘 수 없습니다.");
+        }
 
         // 중복 검사 (저장보다 먼저)
         if (userRepository.existsByUsername(username)) {
