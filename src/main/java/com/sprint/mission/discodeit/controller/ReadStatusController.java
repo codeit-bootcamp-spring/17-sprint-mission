@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ReadStatusApi;
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 
@@ -9,21 +10,21 @@ import com.sprint.mission.discodeit.service.ReadStatusService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.List;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/readStatus")
+@RestController
+@RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
-public class ReadStatusController {
+public class ReadStatusController implements ReadStatusApi {
+
     private final ReadStatusService readStatusService;
 
-    //POST /api/readStatus/create
-    @RequestMapping(path = "/create", method = RequestMethod.POST)
+    //POST /api/readStatuses
+    @Override
+    @PostMapping
     public ResponseEntity<ReadStatus> create(
             @RequestBody ReadStatusCreateRequest request
     ) {
@@ -32,19 +33,21 @@ public class ReadStatusController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdReadStatus);
     }
 
-    //PUT /api/readStatus/update?readStatusId=...
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
+    //PATCH /api/readStatuses/{readStatusId}
+    @Override
+    @PatchMapping("/{readStatusId}")
     public ResponseEntity<ReadStatus> update(
-            @RequestParam("readStatusId") UUID readStatusId,
+            @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
     ) {
-        ReadStatus updateReadStatus = readStatusService.update(readStatusId, request);
+        ReadStatus updatedReadStatus = readStatusService.update(readStatusId, request);
 
-        return ResponseEntity.ok(updateReadStatus);
+        return ResponseEntity.ok(updatedReadStatus);
     }
 
-    //GET /api/readStatus/findAllByUserId?userId=...
-    @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
+    //GET /api/readStatuses?userId=...
+    @Override
+    @GetMapping
     public ResponseEntity<List<ReadStatus>> findAllByUserId(
             @RequestParam("userId") UUID userId
     ) {
