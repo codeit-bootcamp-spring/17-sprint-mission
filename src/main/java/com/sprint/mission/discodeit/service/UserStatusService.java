@@ -9,10 +9,15 @@ import java.util.UUID;
 
 public interface UserStatusService {
 
-    public UserStatus create(UserStatusCreateRequest request);
-    public UserStatus find(UUID id);
-    public List<UserStatus> findAll();
-    public UserStatus update(UUID id, UserStatusUpdateRequest request);
-    public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request);
-    public void delete(UUID id);
+  public UserStatus create(UserStatusCreateRequest request);
+
+  public UserStatus find(UUID id);
+
+  public List<UserStatus> findAll();
+
+  public UserStatus update(UUID id, UserStatusUpdateRequest request);
+
+  public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request);
+
+  public void delete(UUID id);
 }

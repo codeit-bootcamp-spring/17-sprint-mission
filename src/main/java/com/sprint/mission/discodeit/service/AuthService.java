@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface AuthService {
 
-    UserDto login(LoginRequest request);
+  UserDto login(LoginRequest request);
 }

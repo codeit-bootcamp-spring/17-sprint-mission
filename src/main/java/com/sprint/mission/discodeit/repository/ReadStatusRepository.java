@@ -8,13 +8,19 @@ import java.util.UUID;
 
 public interface ReadStatusRepository {
 
-    ReadStatus save(ReadStatus readStatus);
-    Optional<ReadStatus> findById(UUID readStatusId);
-    List<ReadStatus> findAll();
-    List<ReadStatus> findAllByUserId(UUID userId);
-    List<ReadStatus> findAllByChannelId(UUID channelId);
-    boolean existsById(UUID readStatusId);
-    ReadStatus deleteById(UUID readStatusId);
-    void deleteAllByChannelId(UUID channelId);
+  ReadStatus save(ReadStatus readStatus);
 
+  Optional<ReadStatus> findById(UUID readStatusId);
+
+  List<ReadStatus> findAll();
+
+  List<ReadStatus> findAllByUserId(UUID userId);
+
+  List<ReadStatus> findAllByChannelId(UUID channelId);
+
+  boolean existsById(UUID readStatusId);
+
+  ReadStatus deleteById(UUID readStatusId);
+
+  void deleteAllByChannelId(UUID channelId);
 }

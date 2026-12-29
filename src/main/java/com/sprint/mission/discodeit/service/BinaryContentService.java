@@ -8,8 +8,11 @@ import java.util.UUID;
 
 public interface BinaryContentService {
 
-    public BinaryContent create(BinaryContentCreateRequest request);
-    public BinaryContent find(UUID id);
-    public List<BinaryContent> findAllIdIn(List<UUID> ids);
-    public void delete(UUID id);
+  public BinaryContent create(BinaryContentCreateRequest request);
+
+  public BinaryContent find(UUID id);
+
+  public List<BinaryContent> findAllIdIn(List<UUID> ids);
+
+  public void delete(UUID id);
 }

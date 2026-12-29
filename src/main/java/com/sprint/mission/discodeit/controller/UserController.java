@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.UserApi;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
@@ -9,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,59 +17,61 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/user")
+@RestController
+@RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
-    private final UserService userService;
-    private final UserStatusService userStatusService;
+public class UserController implements UserApi {
+  private final UserService userService;
+  private final UserStatusService userStatusService;
 
-    @RequestMapping(path="/create", method = RequestMethod.POST,
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<UserDto> create(
-            @RequestPart("request") UserCreateRequest request,
-            @RequestPart(value="profile", required = false) MultipartFile profile
-    ){
-        // 파일이 있으면 Service가 받는 DTO로 바꿈
-        Optional<BinaryContentCreateRequest> profileRequest =
-                BinaryContentRequestConverter.toRequest(profile);
-        UserDto createdUser = userService.create(request, profileRequest);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
-    }
+  @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Override
+  public ResponseEntity<UserDto> create(
+      @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
+      @RequestPart(value = "profile", required = false) MultipartFile profile) {
+    // 파일이 있으면 Service가 받는 DTO로 바꿈
+    Optional<BinaryContentCreateRequest> profileRequest =
+        BinaryContentRequestConverter.toRequest(profile);
+    UserDto createdUser = userService.create(userCreateRequest, profileRequest);
+    return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+  }
 
-    @RequestMapping(path="/findAll", method = RequestMethod.GET)
-    public ResponseEntity<List<UserDto>> findAll(){
-        List<UserDto> users = userService.findAll();
+  @GetMapping
+  @Override
+  public ResponseEntity<List<UserDto>> findAll() {
+    List<UserDto> users = userService.findAll();
 
-        return ResponseEntity.ok(users);
-    }
+    return ResponseEntity.ok(users);
+  }
 
-    @RequestMapping(path="/update", method=RequestMethod.PUT,
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<UserDto> update(
-            @RequestParam("userId") UUID userId,
-            @RequestPart("userUpdateRequest")UserUpdateRequest userUpdateRequest,
-            @RequestPart(value="profile", required = false) MultipartFile profile
-            ){
-            Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
-            UserDto updatedUser = userService.update(userId, userUpdateRequest, profileRequest);
+  @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Override
+  public ResponseEntity<UserDto> update(
+      @PathVariable("userId") UUID userId,
+      // ※ API 명세에서는 UserUpdateRequest 에 newPassword 가 없어 warning 발생하지만 해당 필드는 추가 안함
+      @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
+      @RequestPart(value = "profile", required = false) MultipartFile profile) {
+    Optional<BinaryContentCreateRequest> profileRequest =
+        BinaryContentRequestConverter.toRequest(profile);
+    UserDto updatedUser = userService.update(userId, userUpdateRequest, profileRequest);
 
-            return ResponseEntity.ok(updatedUser);
-    }
+    return ResponseEntity.ok(updatedUser);
+  }
 
-    @RequestMapping(path="/delete", method=RequestMethod.DELETE)
-    public ResponseEntity<Void> delete(@RequestParam("userId") UUID userId){
-        userService.delete(userId);
-        return ResponseEntity.noContent().build();
-    }
+  @DeleteMapping(path = "/{userId}")
+  @Override
+  public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
+    userService.delete(userId);
+    return ResponseEntity.noContent().build();
+  }
 
-    @RequestMapping(path="/updateUserStatusByUserId", method = RequestMethod.PUT)
-    public ResponseEntity<UserStatus> updateUserStatusByUserId(
-            @RequestParam("userId") UUID userId,
-            @RequestBody UserStatusUpdateRequest request
-    ){
-        UserStatus updatedUserStatus = userStatusService.updateByUserId(userId, request);
-        return ResponseEntity.ok(updatedUserStatus);
-    }
+  @PatchMapping(path = "/{userId}/userStatus")
+  @Override
+  public ResponseEntity<UserStatus> updateUserStatusByUserId(
+      @PathVariable("userId") UUID userId,
+      @RequestBody UserStatusUpdateRequest userStatusUpdateRequest) {
+    UserStatus updatedUserStatus =
+        userStatusService.updateByUserId(userId, userStatusUpdateRequest);
+    return ResponseEntity.ok(updatedUserStatus);
+  }
 }
