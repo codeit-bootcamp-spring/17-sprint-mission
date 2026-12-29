@@ -7,17 +7,18 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserStatusRepository {
-    UserStatus save(UserStatus userStatus);
 
-    Optional<UserStatus> findById(UUID id);
+  UserStatus save(UserStatus userStatus);
 
-    List<UserStatus> findAll();
+  Optional<UserStatus> findById(UUID id);
 
-    boolean existsById(UUID id);
+  Optional<UserStatus> findByUserId(UUID userId);
 
-    void deleteById(UUID id);
+  List<UserStatus> findAll();
 
-    Optional<UserStatus> findByUserId(UUID userId);
+  boolean existsById(UUID id);
 
-    void deleteByUserId(UUID userId);
+  void deleteById(UUID id);
+
+  void deleteByUserId(UUID userId);
 }
