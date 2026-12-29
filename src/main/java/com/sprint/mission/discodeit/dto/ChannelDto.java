@@ -7,9 +7,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-public record ChannelDto(UUID id, Instant createdAt, Instant updatedAt, ChannelType type, String name, String description, Instant lastMessageAt, List<UUID> userList) {
-    public static ChannelDto of(Channel channel, Instant lastMessageAt, List<UUID> userList){
+public record ChannelDto(UUID id, Instant createdAt, Instant updatedAt, ChannelType type, String name, String description, Instant lastMessageAt, List<UUID> participantIds) {
+    public static ChannelDto of(Channel channel, Instant lastMessageAt, List<UUID> participantIds){
         return new ChannelDto(
-                channel.getId(),channel.getCreatedAt(),channel.getUpdatedAt(),channel.getType(),channel.getName(),channel.getDescription(), lastMessageAt, userList);
+                channel.getId(),channel.getCreatedAt(),channel.getUpdatedAt(),channel.getType(),channel.getName(),channel.getDescription(), lastMessageAt, participantIds);
     }
 }

@@ -29,11 +29,11 @@ public class BasicMessageService implements MessageService {
 
     private void validateId(UUID userId, UUID channelId){
         if (userRepository.findById(userId).isEmpty()) {
-            throw new IllegalArgumentException("존재하지 않는 사용자입니다." + userId);
+            throw new NoSuchElementException("존재하지 않는 사용자입니다." + userId);
         }
 
         if (channelRepository.findById(channelId).isEmpty()) {
-            throw new IllegalArgumentException("존재하지 않는 채널입니다." + channelId);
+            throw new NoSuchElementException("존재하지 않는 채널입니다." + channelId);
         }
     }
 
@@ -48,11 +48,11 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public MessageDto create(MessageCreateRequest req) {
-        validateId(req.userId(), req.channelId());
-        List<UUID> attachmentIds = resolveBinaryContentsRequest(req.attachments());
+    public MessageDto create(MessageCreateRequest req, List<BinaryContentRequest> binaryContentRequests) {
+        validateId(req.authorId(), req.channelId());
+        List<UUID> attachmentIds = resolveBinaryContentsRequest(binaryContentRequests);
 
-        Message message = new Message(req.userId(), req.channelId(), attachmentIds, req.text());
+        Message message = new Message(req.authorId(), req.channelId(), attachmentIds, req.content());
         return MessageDto.of(messageRepository.save(message));
     }
 
@@ -75,17 +75,26 @@ public class BasicMessageService implements MessageService {
                 .toList();
     }
 
+    //스펙의 patch는 텍스트 수정 기능이 없어서 나중에 복구하게 될 수 있으니 지우지 않고 주석처리
+//    @Override
+//    public void update(MessageUpdateRequest req) {
+//        Message message = messageRepository.findById(req.messageId()).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + req.messageId()));
+//        if(!message.getAuthorId().equals(req.userId())) throw new IllegalStateException("작성자만 수정할 수 있습니다.");
+//
+//        if(req.text() != null && !req.text().isBlank() && !req.text().equals(message.getText())){
+//            message.updateText(req.text());
+//        }
+//        if(req.attachments() != null){
+//            message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
+//            message.updateContents(resolveBinaryContentsRequest(req.attachments()));
+//        }
+//        messageRepository.save(message);
+//    }
     @Override
-    public void update(MessageUpdateRequest req) {
-        Message message = messageRepository.findById(req.messageId()).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + req.messageId()));
-        if(!message.getAuthorId().equals(req.userId())) throw new IllegalStateException("작성자만 수정할 수 있습니다.");
-
-        if(req.text() != null && !req.text().isBlank() && !req.text().equals(message.getText())){
-            message.updateText(req.text());
-        }
-        if(req.attachments() != null){
-            message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
-            message.updateContents(resolveBinaryContentsRequest(req.attachments()));
+    public void update(MessageUpdateRequest req, UUID messageId) {
+        Message message = messageRepository.findById(messageId).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + messageId));
+        if (req.newContent() != null && !req.newContent().isBlank() && !req.newContent().equals(message.getContent())) {
+            message.updateText(req.newContent());
         }
         messageRepository.save(message);
     }

@@ -71,18 +71,19 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public void update(UserUpdateRequest req, BinaryContentRequest profile) {
-        User user = userRepository.findById(req.id()).orElseThrow(() -> new NoSuchElementException("유저를 찾을 수 없습니다: "+ req.id()));
+    public void update(UUID id, UserUpdateRequest req, BinaryContentRequest profile) {
+        User user = userRepository.findById(id).orElseThrow(() -> new NoSuchElementException("유저를 찾을 수 없습니다: "+ id));
 
-        if(req.username() != null && !req.username().isBlank() && !user.getName().equals(req.username())) {
-            if(userRepository.existsName(req.username())) throw new IllegalArgumentException("이미 존재하는 이름입니다: "+req.username());
-            user.updateName(req.username());
+
+        if(req.newUsername() != null && !req.newUsername().isBlank() && !user.getName().equals(req.newUsername())) {
+            if(userRepository.existsName(req.newUsername())) throw new IllegalArgumentException("이미 존재하는 이름입니다: "+req.newUsername());
+            user.updateName(req.newUsername());
         }
-        if(req.email() != null && !req.email().isBlank() && !user.getEmail().equals(req.email())) {
-            if(userRepository.existsEmail(req.email())) throw new IllegalArgumentException("이미 존재하는 메일입니다: "+req.email());
-            user.updateEmail(req.email());
+        if(req.newEmail() != null && !req.newEmail().isBlank() && !user.getEmail().equals(req.newEmail())) {
+            if(userRepository.existsEmail(req.newEmail())) throw new IllegalArgumentException("이미 존재하는 메일입니다: "+req.newEmail());
+            user.updateEmail(req.newEmail());
         }
-        if(req.password() != null && !req.password().isBlank()) user.updatePassword(req.password());
+        if(req.newPassword() != null && !req.newPassword().isBlank()) user.updatePassword(req.newPassword());
         if(profile != null){
             if(user.getProfileId() != null){
                 binaryContentRepository.deleteById(user.getProfileId());

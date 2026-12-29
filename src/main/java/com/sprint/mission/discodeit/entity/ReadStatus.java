@@ -7,6 +7,7 @@ import java.util.UUID;
 
 @Getter
 public class ReadStatus extends Entity{
+    private static final long serialVersionUID = 1L;
 
     private final UUID userId;
     private final UUID channelId;

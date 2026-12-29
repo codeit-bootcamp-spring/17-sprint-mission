@@ -54,4 +54,9 @@ public class FileBinaryContentRepository implements BinaryContentRepository {
     public void deleteById(UUID id) {
         IOUtils.delete(IOUtils.getFilePath(directory,id));
     }
+
+    @Override
+    public void deleteAll(){
+        IOUtils.deleteAll(directory);
+    }
 }

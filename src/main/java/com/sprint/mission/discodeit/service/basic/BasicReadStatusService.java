@@ -29,7 +29,7 @@ public class BasicReadStatusService implements ReadStatusService {
         List<ReadStatus> statuses = readStatusRepository.findAllByChannelId(req.channelId());
         if(statuses.stream().anyMatch(x -> x.getUserId().equals(req.userId()))) throw new IllegalStateException("이미 동일한 Status가 존재합니다.");
 
-        return readStatusRepository.save(new ReadStatus(req.userId(), req.channelId(), Instant.now()));
+        return readStatusRepository.save(new ReadStatus(req.userId(), req.channelId(), req.lastReadAt()));
     }
 
     @Override
@@ -48,9 +48,9 @@ public class BasicReadStatusService implements ReadStatusService {
     }
 
     @Override
-    public void update(ReadStatusUpdateRequest req) {
-        ReadStatus status = findByUserIdAndChannelId(req.userId(), req.channelId());
-        status.updateLastReadAt(Instant.now());
+    public void update(ReadStatusUpdateRequest req, UUID readStatusId) {
+        ReadStatus status = find(readStatusId);
+        status.updateLastReadAt(req.newLastReadAt());
         readStatusRepository.save(status);
     }
 

@@ -20,4 +20,6 @@ public interface MessageRepository {
     void deleteById(UUID id);
 
     void deleteByChannelId(UUID channelId);
+
+    void deleteAll();
 }

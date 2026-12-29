@@ -64,4 +64,9 @@ public class FileUserRepository implements UserRepository {
     public boolean existsEmail(String email) {
         return findAll().stream().anyMatch(x -> x.getEmail().equals(email));
     }
+
+    @Override
+    public void deleteAll(){
+        IOUtils.deleteAll(directory);
+    }
 }

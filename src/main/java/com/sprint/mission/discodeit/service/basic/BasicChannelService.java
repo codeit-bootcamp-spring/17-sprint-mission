@@ -1,7 +1,7 @@
 package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.dto.ChannelDto;
-import com.sprint.mission.discodeit.dto.ChannelUpdateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.entity.ChannelType;
@@ -41,7 +41,7 @@ public class BasicChannelService implements ChannelService {
     public ChannelDto createPrivate(PrivateChannelCreateRequest req) {
         //참여자만 참가할 수 있음.
         Channel channel = channelRepository.save(new Channel(ChannelType.PRIVATE, null, null));
-        for (UUID userId : req.userList()) {
+        for (UUID userId : req.participantIds()) {
             readStatusRepository.save(new ReadStatus(userId, channel.getId(), channel.getCreatedAt()));
         }
         return toDto(channel);
@@ -84,16 +84,16 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public void update(ChannelUpdateRequest req) {
-        Channel channel = channelRepository.findById(req.channelId()).orElseThrow(() -> new NoSuchElementException("채널을 찾을 수 없습니다: " + req.channelId()));
+    public void update(PublicChannelUpdateRequest req, UUID channelId) {
+        Channel channel = channelRepository.findById(channelId).orElseThrow(() -> new NoSuchElementException("채널을 찾을 수 없습니다: " + channelId));
         if(channel.getType() == ChannelType.PRIVATE){
             throw new IllegalStateException("Private 채널은 수정이 불가능합니다.");
         }
-        if(req.name() != null && !req.name().isBlank() && !req.name().equals(channel.getName())){
-            channel.updateName(req.name());
+        if(req.newName() != null && !req.newName().isBlank() && !req.newName().equals(channel.getName())){
+            channel.updateName(req.newName());
         }
-        if(req.description() != null && !req.description().isBlank() && !req.description().equals(channel.getDescription())){
-            channel.updateDescription(req.description());
+        if(req.newDescription() != null && !req.newDescription().isBlank() && !req.newDescription().equals(channel.getDescription())){
+            channel.updateDescription(req.newDescription());
         }
         channelRepository.save(channel);
     }

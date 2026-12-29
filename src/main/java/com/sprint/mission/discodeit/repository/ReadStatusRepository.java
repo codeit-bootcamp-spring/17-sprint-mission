@@ -22,4 +22,6 @@ public interface ReadStatusRepository {
 
     void deleteById(UUID id);
     void deleteByChannelId(UUID channelId);
+
+    void deleteAll();
 }
