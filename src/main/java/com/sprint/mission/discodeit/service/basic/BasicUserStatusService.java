@@ -1,8 +1,11 @@
 package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.dto.UserStatusCreateRequest;
+import com.sprint.mission.discodeit.dto.UserStatusDto;
 import com.sprint.mission.discodeit.dto.UserStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.UserStatus;
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
 import com.sprint.mission.discodeit.service.UserStatusService;
@@ -22,50 +25,67 @@ public class BasicUserStatusService implements UserStatusService {
 
     // --- UserStatusService Implementation ---
     @Override
-    public UserStatus create(UserStatusCreateRequest request) {
+    public UserStatusDto create(UserStatusCreateRequest request) {
         ValidationUtils.requireNonNull(request, "request");
-        UUID userId = userRepository.findById(request.userId()).orElseThrow().getId();
+        UUID userId = userRepository.findById(request.userId())
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_NOT_FOUND))
+                .getId();
 
         userStatusRepository.findByUserId(userId).ifPresent(s -> {
-            throw new IllegalArgumentException("이 사용자의 UserStatus가 이미 있습니다.");
+            throw new BusinessException(BusinessErrorCode.DUPLICATE_USER_STATUS);
         });
         UserStatus userStatus = new UserStatus(userId, request.lastActiveAt());
-
-        return userStatusRepository.save(userStatus);
+        userStatusRepository.save(userStatus);
+        return toDto(userStatus);
     }
 
     @Override
-    public UserStatus find(UUID id) {
-        return userStatusRepository.findById(id).orElseThrow();
+    public UserStatusDto find(UUID id) {
+        UserStatus userStatus = userStatusRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_STATUS_NOT_FOUND));
+
+        return toDto(userStatus);
     }
 
     @Override
-    public List<UserStatus> findAll() {
-        return userStatusRepository.findAll();
+    public List<UserStatusDto> findAll() {
+        return userStatusRepository.findAll().stream().map(this::toDto).toList();
     }
 
     @Override
-    public UserStatus update(UUID id, UserStatusUpdateRequest request) {
-        UserStatus userStatus = userStatusRepository.findById(id).orElseThrow();
+    public UserStatusDto update(UUID id, UserStatusUpdateRequest request) {
+        UserStatus userStatus = userStatusRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_STATUS_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         if (userStatus.update(request.newLastActiveAt()))
             userStatusRepository.save(userStatus);
-        return userStatus;
+        return toDto(userStatus);
     }
 
     @Override
-    public UserStatus updateByUserId(UUID userId, UserStatusUpdateRequest request) {
-        UserStatus userStatus = userStatusRepository.findByUserId(userId).orElseThrow();
+    public UserStatusDto updateByUserId(UUID userId, UserStatusUpdateRequest request) {
+        UserStatus userStatus = userStatusRepository.findByUserId(userId)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_STATUS_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         if (userStatus.update(request.newLastActiveAt()))
             userStatusRepository.save(userStatus);
-        return userStatus;
+        return toDto(userStatus);
     }
 
     @Override
     public void delete(UUID id) {
         userStatusRepository.deleteById(id);
+    }
+
+// --- Private Methods ---
+    private UserStatusDto toDto(UserStatus userStatus) {
+        return new UserStatusDto(
+                userStatus.getId(),
+                userStatus.getCreatedAt(),
+                userStatus.getUpdatedAt(),
+                userStatus.getUserId(),
+                userStatus.getLastActiveAt());
     }
 }

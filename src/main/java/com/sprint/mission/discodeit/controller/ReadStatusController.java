@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.ReadStatusApi;
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusDto;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
@@ -8,22 +9,21 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping(path = "/api/readStatus")
+@RestController
+@RequestMapping(path = "/api/readStatuses")
 @RequiredArgsConstructor
-public class ReadStatusController {
+public class ReadStatusController implements ReadStatusApi {
 
     private final ReadStatusService readStatusService;
 
-    /// 특정채널의 메시지 수신 정보 생성
-    @RequestMapping(path = "/create", method = RequestMethod.POST)
+    // ---  POST    /api/readStatuses : Message 읽음 상태 생성 ---
+    @PostMapping
+    @Override
     public ResponseEntity<ReadStatusDto> create(
             @RequestBody @Valid ReadStatusCreateRequest request
     ) {
@@ -31,22 +31,24 @@ public class ReadStatusController {
         return ResponseEntity.status(HttpStatus.CREATED).body(readStatusDto);
     }
 
-    /// 특정 채널의 메시지 수신 정보 수정
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
-    public ResponseEntity<ReadStatusDto> update(
-            @RequestParam("readStatusId") UUID readStatusId,
-            @RequestBody @Valid ReadStatusUpdateRequest request
-    ) {
-        ReadStatusDto readStatusDto = readStatusService.update(readStatusId, request);
-        return ResponseEntity.ok(readStatusDto);
-    }
-
-    /// 특정 사용자의 메시지 수신 정보 조회
-    @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
+    // ---  GET     /api/readStatuses?userId= : User의 Message 읽음 상태 목록 조회 ---
+    @GetMapping
+    @Override
     public ResponseEntity<List<ReadStatusDto>> findAllByUserId(
             @RequestParam("userId") UUID userId
     ) {
         List<ReadStatusDto> readStatusDtos = readStatusService.findAllByUserId(userId);
         return ResponseEntity.ok(readStatusDtos);
+    }
+
+    // ---  PATCH   /api/readStatuses/{readStatusId} : Message 읽음 상태 수정 ---
+    @PatchMapping(path = "/{readStatusId}")
+    @Override
+    public ResponseEntity<ReadStatusDto> update(
+            @PathVariable ("readStatusId") UUID readStatusId,
+            @RequestBody @Valid ReadStatusUpdateRequest request
+    ) {
+        ReadStatusDto readStatusDto = readStatusService.update(readStatusId, request);
+        return ResponseEntity.ok(readStatusDto);
     }
 }

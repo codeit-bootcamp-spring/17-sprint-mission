@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.MessageApi;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageCreateRequest;
 import com.sprint.mission.discodeit.dto.MessageDto;
@@ -10,23 +11,22 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping(path = "/api/message")
+@RestController
+@RequestMapping(path = "/api/messages")
 @RequiredArgsConstructor
-public class MessageController {
+public class MessageController implements MessageApi {
 
     private final MessageService messageService;
 
-    /// 메시지 보내기
-    @RequestMapping(path = "/create", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // ---  POST    /api/messages : Message 생성 ---
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<MessageDto> create(
             @Valid @RequestPart("messageCreateRequest") MessageCreateRequest request,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments
@@ -36,27 +36,20 @@ public class MessageController {
         return ResponseEntity.status(HttpStatus.CREATED).body(messageDto);
     }
 
-    /// 메시지 수정
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
+    // ---  PATCH   /api/messages/{messageId} : Message 내용 수정 ---
+    @PatchMapping(path = "/{messageId}")
+    @Override
     public ResponseEntity<MessageDto> update(
-            @RequestParam("messageId") UUID messageId,
+            @PathVariable ("messageId") UUID messageId,
             @RequestBody @Valid MessageUpdateRequest request
     ) {
         MessageDto messageDto = messageService.update(messageId, request);
         return ResponseEntity.ok(messageDto);
     }
 
-    /// 메시지 삭제
-    @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
-    public ResponseEntity<Void> delete(
-            @RequestParam("messageId") UUID messageId
-    ) {
-        messageService.delete(messageId);
-        return ResponseEntity.noContent().build();
-    }
-
-    /// 특정 채널의 메시지 목록 조회
-    @RequestMapping(path = "/findAllByChannelId", method = RequestMethod.GET)
+    // ---  GET     /api/messages?channelId= : Channel의 Message 목록 조회 ---
+    @GetMapping
+    @Override
     public ResponseEntity<List<MessageDto>> findAllByChannelId(
             @RequestParam("channelId") UUID channelId
     ) {
@@ -64,4 +57,13 @@ public class MessageController {
         return ResponseEntity.ok(messageDtos);
     }
 
+    // ---  DELETE  /api/messages/{messageId} : Message 삭제 ---
+    @DeleteMapping(path = "/{messageId}")
+    @Override
+    public ResponseEntity<Void> delete(
+            @PathVariable ("messageId") UUID messageId
+    ) {
+        messageService.delete(messageId);
+        return ResponseEntity.noContent().build();
+    }
 }

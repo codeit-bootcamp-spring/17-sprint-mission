@@ -1,5 +1,7 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
@@ -51,7 +53,7 @@ public class Channel implements Serializable {
 
     public boolean update(String name, String description) {
         if (this.type == ChannelType.PRIVATE) {
-            throw new IllegalStateException("PRIVATE 채널은 수정할 수 없습니다.");
+            throw new BusinessException(BusinessErrorCode.PRIVATE_CHANNEL_UPDATE_NOT_ALLOWED);
         }
         ValidationUtils.requireNonBlank(name, "name");
         ValidationUtils.requireNonNull(description, "description");

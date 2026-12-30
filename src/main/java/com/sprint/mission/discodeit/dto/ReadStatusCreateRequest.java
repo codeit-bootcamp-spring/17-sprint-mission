@@ -1,16 +1,23 @@
 package com.sprint.mission.discodeit.dto;
 
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.UUID;
 
+@Schema(description = "Message 읽음 상태 생성 정보")
 public record ReadStatusCreateRequest(
-        @NotNull UUID userId,
-        @NotNull UUID channelId,
-        @Nullable @PastOrPresent Instant lastReadAt
+
+        @NotNull
+        UUID userId,
+
+        @NotNull
+        UUID channelId,
+
+        @Nullable
+        Instant lastReadAt
 ) {
 }

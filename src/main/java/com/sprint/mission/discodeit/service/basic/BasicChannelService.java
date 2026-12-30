@@ -8,18 +8,24 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.ReadStatus;
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
+import com.sprint.mission.discodeit.utils.DefaultValueUtils;
 import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.*;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -39,7 +45,7 @@ public class BasicChannelService implements ChannelService {
         Channel channel = Channel.createPublic(request.name(), request.description());
         channelRepository.save(channel);
 
-        return toDto(channel, null, null);
+        return toDto(channel, List.of(), null);
     }
 
     @Override
@@ -50,11 +56,12 @@ public class BasicChannelService implements ChannelService {
                 .stream().distinct().toList();
 
         // userId 검증
-        participantIds.forEach(userId -> userRepository.findById(userId).orElseThrow());
+        participantIds.forEach(userId -> userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_NOT_FOUND)));
 
         Channel channel = Channel.createPrivate();
         List<ReadStatus> readStatuses = participantIds.stream()
-                .map(userId-> new ReadStatus(userId, channel.getId(), null))
+                .map(userId -> new ReadStatus(userId, channel.getId(), null))
                 .toList();
 
         readStatuses.forEach(readStatusRepository::save);
@@ -65,14 +72,16 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto find(UUID id) {
-        Channel channel = channelRepository.findById(id).orElseThrow();
+        Channel channel = channelRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.CHANNEL_NOT_FOUND));
 
         return toDto(channel);
     }
 
     @Override
     public List<ChannelDto> findAllByUserId(UUID userId) {
-        userRepository.findById(userId).orElseThrow();
+        userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_NOT_FOUND));
 
         Set<UUID> joinedChannelIds = readStatusRepository.findAllByUserId(userId).stream()
                 .map(ReadStatus::getChannelId)
@@ -87,10 +96,14 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto update(UUID id, PublicChannelUpdateRequest request) {
-        Channel channel = channelRepository.findById(id).orElseThrow();
+        Channel channel = channelRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.CHANNEL_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
-        if (channel.update(request.newName(), request.newDescription()))
+        String newName = DefaultValueUtils.defaultIfBlank(request.newName(), channel.getName());
+        String newDescription = DefaultValueUtils.defaultIfEmpty(request.newDescription(), channel.getDescription());
+
+        if (channel.update(newName, newDescription))
             channelRepository.save(channel);
 
         return toDto(channel);
@@ -98,7 +111,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public void delete(UUID id) {
-        channelRepository.findById(id).orElseThrow();
+        channelRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.CHANNEL_NOT_FOUND));
 
         messageRepository.findAllByChannelId(id)
                 .forEach(message -> messageRepository.deleteById(message.getId()));
@@ -110,7 +124,7 @@ public class BasicChannelService implements ChannelService {
     }
 
     // --- Private Methods ---
-    private ChannelDto toDto(Channel channel, @Nullable List<UUID> participantIds, @Nullable Instant lastMessageAt) {
+    private ChannelDto toDto(Channel channel, List<UUID> participantIds, @Nullable Instant lastMessageAt) {
         return new ChannelDto(channel.getId(), channel.getType(), channel.getName(),
                 channel.getDescription(), participantIds, lastMessageAt);
     }
@@ -118,12 +132,12 @@ public class BasicChannelService implements ChannelService {
     private ChannelDto toDto(Channel channel) {
         UUID channelId = channel.getId();
 
-        List<UUID> participantIds = null;
-        if (channel.getType() == ChannelType.PRIVATE) {
-            participantIds = readStatusRepository.findAllByChannelId(channelId).stream()
+        List<UUID> participantIds = switch (channel.getType()) {
+            case PUBLIC -> List.of();
+            case PRIVATE -> readStatusRepository.findAllByChannelId(channelId).stream()
                     .map(ReadStatus::getUserId)
                     .toList();
-        }
+        };
 
         Instant lastMessageAt = messageRepository.findAllByChannelId(channelId).stream()
                 .map(Message::getCreatedAt)

@@ -4,6 +4,8 @@ import com.sprint.mission.discodeit.dto.LoginRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
 import com.sprint.mission.discodeit.service.AuthService;
@@ -25,7 +27,7 @@ public class BasicAuthService implements AuthService {
 
         User user = userRepository.findByUsername(request.username()).orElse(null);
         if(user == null || !user.getPassword().equals(request.password())){
-            throw new IllegalArgumentException("username 혹은 password가 올바르지 않습니다.");
+            throw new BusinessException(BusinessErrorCode.INVALID_CREDENTIALS);
         }
 
         return toDto(user);
