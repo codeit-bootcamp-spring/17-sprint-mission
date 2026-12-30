@@ -75,28 +75,13 @@ public class BasicMessageService implements MessageService {
                 .toList();
     }
 
-    //스펙의 patch는 텍스트 수정 기능이 없어서 나중에 복구하게 될 수 있으니 지우지 않고 주석처리
-//    @Override
-//    public void update(MessageUpdateRequest req) {
-//        Message message = messageRepository.findById(req.messageId()).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + req.messageId()));
-//        if(!message.getAuthorId().equals(req.userId())) throw new IllegalStateException("작성자만 수정할 수 있습니다.");
-//
-//        if(req.text() != null && !req.text().isBlank() && !req.text().equals(message.getText())){
-//            message.updateText(req.text());
-//        }
-//        if(req.attachments() != null){
-//            message.getAttachmentIds().forEach(binaryContentRepository::deleteById);
-//            message.updateContents(resolveBinaryContentsRequest(req.attachments()));
-//        }
-//        messageRepository.save(message);
-//    }
     @Override
-    public void update(MessageUpdateRequest req, UUID messageId) {
+    public MessageDto update(MessageUpdateRequest req, UUID messageId) {
         Message message = messageRepository.findById(messageId).orElseThrow(() -> new NoSuchElementException("메시지를 찾을 수 없습니다: " + messageId));
         if (req.newContent() != null && !req.newContent().isBlank() && !req.newContent().equals(message.getContent())) {
             message.updateText(req.newContent());
         }
-        messageRepository.save(message);
+        return MessageDto.of(messageRepository.save(message));
     }
 
     @Override

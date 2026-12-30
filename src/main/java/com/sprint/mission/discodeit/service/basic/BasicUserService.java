@@ -71,7 +71,7 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public void update(UUID id, UserUpdateRequest req, BinaryContentRequest profile) {
+    public UserDto update(UUID id, UserUpdateRequest req, BinaryContentRequest profile) {
         User user = userRepository.findById(id).orElseThrow(() -> new NoSuchElementException("유저를 찾을 수 없습니다: "+ id));
 
 
@@ -91,7 +91,7 @@ public class BasicUserService implements UserService {
             BinaryContent content = binaryContentRepository.save(new BinaryContent(profile.fileName(), profile.contentType(), profile.bytes()));
             user.updateProfile(content.getId());
         }
-        userRepository.save(user);
+        return UserDto.of(userRepository.save(user),userStatusRepository.findByUserId(id).orElseThrow(() -> new NoSuchElementException("유저의 Status를 찾을 수 없습니다: " + id)));
     }
 
     @Override

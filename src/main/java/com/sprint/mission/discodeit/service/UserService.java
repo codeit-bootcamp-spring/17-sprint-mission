@@ -14,6 +14,6 @@ public interface UserService {
     UserDto find(UUID id);
     List<UserDto> findAll();
     UserDto findByName(String name);
-    void update(UUID id, UserUpdateRequest req, BinaryContentRequest profile);
+    UserDto update(UUID id, UserUpdateRequest req, BinaryContentRequest profile);
     void delete(UUID id);
 }

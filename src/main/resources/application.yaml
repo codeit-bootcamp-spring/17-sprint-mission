@@ -7,4 +7,4 @@ spring:
       max-request-size: 30MB
 discodeit:
   dev-api:
-    enabled: true
+    enabled: false

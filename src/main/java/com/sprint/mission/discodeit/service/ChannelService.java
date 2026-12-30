@@ -15,6 +15,6 @@ public interface ChannelService {
     List<ChannelDto> findAll();
     List<ChannelDto> findAllByUserId(UUID userId);
     List<ChannelDto> findAllPublic();
-    void update(PublicChannelUpdateRequest req, UUID channelId);
+    ChannelDto update(PublicChannelUpdateRequest req, UUID channelId);
     void delete(UUID id);
 }

@@ -84,7 +84,7 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public void update(PublicChannelUpdateRequest req, UUID channelId) {
+    public ChannelDto update(PublicChannelUpdateRequest req, UUID channelId) {
         Channel channel = channelRepository.findById(channelId).orElseThrow(() -> new NoSuchElementException("채널을 찾을 수 없습니다: " + channelId));
         if(channel.getType() == ChannelType.PRIVATE){
             throw new IllegalStateException("Private 채널은 수정이 불가능합니다.");
@@ -95,7 +95,7 @@ public class BasicChannelService implements ChannelService {
         if(req.newDescription() != null && !req.newDescription().isBlank() && !req.newDescription().equals(channel.getDescription())){
             channel.updateDescription(req.newDescription());
         }
-        channelRepository.save(channel);
+        return toDto(channelRepository.save(channel));
     }
 
     @Override
