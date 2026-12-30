@@ -40,9 +40,7 @@ public class ChannelController implements ChannelApi {
     @PatchMapping(path = "/{channelId}")
     @Override
     public ResponseEntity<ChannelDto> update(@PathVariable("channelId") UUID channelId, @RequestBody PublicChannelUpdateRequest req){
-        channelService.update(req, channelId);
-        ChannelDto channel = channelService.find(channelId);
-        return ResponseEntity.ok(channel);
+        return ResponseEntity.ok(channelService.update(req, channelId));
     }
 
     @DeleteMapping(path = "/{channelId}")

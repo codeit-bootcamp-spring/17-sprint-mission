@@ -41,9 +41,7 @@ public class UserController implements UserApi {
             @RequestPart("userUpdateRequest") UserUpdateRequest req,
             @RequestPart(value = "profile", required = false) MultipartFile profile) {
         BinaryContentRequest profileRequest = BinaryContentRequest.of(profile);
-        userService.update(userId, req,profileRequest);
-        UserDto user = userService.find(userId);
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(userService.update(userId, req,profileRequest));
     }
 
     @PatchMapping(path = "/{userId}/userStatus")

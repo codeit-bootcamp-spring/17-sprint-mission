@@ -12,7 +12,7 @@ public interface MessageService {
     MessageDto find(UUID id);
     List<MessageDto> findAll();
     List<MessageDto> findAllByChannelId(UUID channelId);
-    void update(MessageUpdateRequest req, UUID messageId);
+    MessageDto update(MessageUpdateRequest req, UUID messageId);
     void delete(UUID id);
     List<MessageDto> findByText(String text);
 }

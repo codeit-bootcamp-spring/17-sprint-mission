@@ -44,31 +44,10 @@ public class MessageController implements MessageApi {
         return ResponseEntity.status(HttpStatus.CREATED).body(message);
     }
 
-    //스펙의 patch는 텍스트 수정 기능이 없어서 나중에 복구하게 될 수 있으니 지우지 않고 주석처리
-//    @RequestMapping(path = "/api/messages", method = RequestMethod.PATCH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-//    @ResponseBody
-//    public ResponseEntity<MessageDto> updateMessage(
-//            @RequestPart("message")  MessageUpdateRequest req,
-//            @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments) throws IOException {
-//        List<BinaryContentRequest> binaryContentRequests = null;
-//        if(attachments != null){
-//            binaryContentRequests = new ArrayList<>();
-//            for (MultipartFile x : attachments) {
-//                if (x.isEmpty()) continue;
-//                binaryContentRequests.add(new BinaryContentRequest(x.getOriginalFilename(), x.getContentType(), x.getBytes()));
-//            }
-//        }
-//
-//        messageService.update(new MessageUpdateRequest(req.messageId(), req.userId(), binaryContentRequests, req.text()));
-//        MessageDto message = messageService.find(req.messageId());
-//        return ResponseEntity.ok(message);
-//    }
-
     @PatchMapping(path = "/{messageId}")
     @Override
     public ResponseEntity<MessageDto> update(@PathVariable("messageId") UUID messageId, @RequestBody MessageUpdateRequest req){
-        messageService.update(req, messageId);
-        return ResponseEntity.ok(messageService.find(messageId));
+        return ResponseEntity.ok(messageService.update(req, messageId));
     }
 
     @DeleteMapping(path = "/{messageId}")
